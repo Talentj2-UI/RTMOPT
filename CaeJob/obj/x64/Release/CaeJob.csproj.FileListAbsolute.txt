@@ -1,0 +1,16 @@
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\CaeJob.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\CaeJob.pdb
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\CaeGlobals.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\NCalc.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\UnitsNet.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\System.ValueTuple.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\CaeGlobals.pdb
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\CaeGlobals.dll.config
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\UnitsNet.pdb
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\UnitsNet.xml
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\bin\x64\Release\System.ValueTuple.xml
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\obj\x64\Release\CaeJob.csproj.AssemblyReference.cache
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\obj\x64\Release\CaeJob.csproj.CoreCompileInputs.cache
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\obj\x64\Release\CaeJob.csproj.Up2Date
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\obj\x64\Release\CaeJob.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\CaeJob\obj\x64\Release\CaeJob.pdb
