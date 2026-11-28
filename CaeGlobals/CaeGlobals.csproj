@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{104CAEBC-0761-4850-A97D-3FC59116C5B6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CaeGlobals</RootNamespace>
+    <AssemblyName>CaeGlobals</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="NCalc, Version=1.3.8.0, Culture=neutral, PublicKeyToken=973cde3f1cafed03, processorArchitecture=MSIL">
+      <HintPath>..\packages\ncalc.1.3.8\lib\NCalc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing.Design" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Serialization" />
+    <Reference Include="UnitsNet, Version=4.0.0.0, Culture=neutral, PublicKeyToken=f8601875a1f041da, processorArchitecture=MSIL">
+      <HintPath>..\packages\UnitsNet.4.89.1\lib\net40\UnitsNet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CenterWinDialog.cs" />
+    <Compile Include="CommonClasses\DataExchange\CellsExchangeData.cs" />
+    <Compile Include="CommonClasses\DataExchange\NodesExchangeData.cs" />
+    <Compile Include="CommonClasses\DataExchange\PartExchangeData.cs" />
+    <Compile Include="CommonClasses\EmptyNamedClass.cs" />
+    <Compile Include="CommonClasses\EventArgs.cs" />
+    <Compile Include="CommonClasses\Geometry.cs" />
+    <Compile Include="CommonClasses\MatrixInverse.cs" />
+    <Compile Include="CommonClasses\OrderedDictionary.cs" />
+    <Compile Include="Comparers\CompareDoubleArray.cs" />
+    <Compile Include="Comparers\CompareIntArray.cs" />
+    <Compile Include="DynamicTypeDescriptor\CustomComponentModel.cs" />
+    <Compile Include="DynamicTypeDescriptor\DynamicTypeDescriptor.cs" />
+    <Compile Include="DynamicTypeDescriptor\StandardValueEditorUI.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DynamicTypeDescriptor\StandardValueEditorUI.designer.cs">
+      <DependentUpon>StandardValueEditorUI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ExceptionTools.cs" />
+    <Compile Include="Extensions.cs" />
+    <Compile Include="Editors\FilteredFileNameEditor.cs" />
+    <Compile Include="IMasterSlaveMultiRegion.cs" />
+    <Compile Include="IMultiRegion.cs" />
+    <Compile Include="KeyboardHook.cs" />
+    <Compile Include="MessageBoxManager.cs" />
+    <Compile Include="Octree\BoundsOctree.cs" />
+    <Compile Include="Octree\BoundsOctreeNode.cs" />
+    <Compile Include="Octree\Data\BoundingBox.cs" />
+    <Compile Include="Octree\Data\PointCloud.cs" />
+    <Compile Include="Octree\Data\IIntersect.cs" />
+    <Compile Include="Octree\Data\MathExtensions.cs" />
+    <Compile Include="Octree\Data\Plane.cs" />
+    <Compile Include="Octree\Data\Point.cs" />
+    <Compile Include="Octree\Data\Ray.cs" />
+    <Compile Include="Octree\PointOctree.cs" />
+    <Compile Include="Octree\PointOctreeNode.cs" />
+    <Compile Include="ReadWrite.cs" />
+    <Compile Include="Selection\Enums\vtkSelectBy.cs" />
+    <Compile Include="Selection\Enums\vtkSelectionMode.cs" />
+    <Compile Include="Selection\Enums\vtkSelectItem.cs" />
+    <Compile Include="Selection\Enums\vtkSelectOperation.cs" />
+    <Compile Include="Selection\Selection.cs" />
+    <Compile Include="Selection\SelectionNode.cs" />
+    <Compile Include="Selection\SelectionNodeIds.cs" />
+    <Compile Include="Selection\SelectionNodeInvert.cs" />
+    <Compile Include="Selection\SelectionNodeMouse.cs" />
+    <Compile Include="OrderedDisplayNameAttribute.cs" />
+    <Compile Include="CommonClasses\RegionType.cs" />
+    <Compile Include="CommonClasses\NamedClass.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StringCompressor.cs" />
+    <Compile Include="StringSplitter.cs" />
+    <Compile Include="MessageBoxes.cs" />
+    <Compile Include="Tools.cs" />
+    <Compile Include="Comparers\CompareObjects.cs" />
+    <Compile Include="CommonClasses\UniqueQueue.cs" />
+    <Compile Include="CommonClasses\Vec3D.cs" />
+    <Compile Include="UnitSystem\MyNCalc.cs" />
+    <Compile Include="UnitSystem\MyUnit.cs" />
+    <Compile Include="UnitSystem\StringForceTimePerLengthConverter.cs" />
+    <Compile Include="UnitSystem\StringFrequencyDefaultConverter.cs" />
+    <Compile Include="UnitSystem\StringIntegerDefaultConverter.cs" />
+    <Compile Include="UnitSystem\StringIntegerConverter.cs" />
+    <Compile Include="UnitSystem\StringFrequencyConverter.cs" />
+    <Compile Include="UnitSystem\StringReciprocalTimeConverter.cs" />
+    <Compile Include="UnitSystem\StringVelocityConverter.cs" />
+    <Compile Include="UnitSystem\StringAccelerationConverter.cs" />
+    <Compile Include="UnitSystem\StringDoubleDefaultConverter.cs" />
+    <Compile Include="UnitSystem\StringStringDefaultConverter.cs" />
+    <Compile Include="UnitSystem\StringHeatTransferCoefficientConverter.cs" />
+    <Compile Include="UnitSystem\StringHeatTransferCoefficientFromConverter.cs" />
+    <Compile Include="UnitSystem\StringDoubleConverter.cs" />
+    <Compile Include="UnitSystem\StringMassConverter.cs" />
+    <Compile Include="UnitSystem\StringPowerConverter.cs" />
+    <Compile Include="UnitSystem\StringNewtonGravityUndefinedConverter.cs" />
+    <Compile Include="UnitSystem\StringPowerPerVolumeConverter.cs" />
+    <Compile Include="UnitSystem\StringStefanBoltzmannUndefinedConverter.cs" />
+    <Compile Include="UnitSystem\StringSpecificHeatConverter.cs" />
+    <Compile Include="UnitSystem\StringTemperatureUndefinedConverter.cs" />
+    <Compile Include="UnitSystem\StringPowerPerAreaConverter.cs" />
+    <Compile Include="UnitSystem\StringThermalConductivityConverter.cs" />
+    <Compile Include="UnitSystem\StringThermalExpansionConverter.cs" />
+    <Compile Include="UnitSystem\StringAngleConverter.cs" />
+    <Compile Include="UnitSystem\StringAngleDegConverter.cs" />
+    <Compile Include="UnitSystem\StringAngleDOFConverter.cs" />
+    <Compile Include="UnitSystem\StringAngleFixedDOFConverter.cs" />
+    <Compile Include="UnitSystem\StringAreaConverter.cs" />
+    <Compile Include="UnitSystem\StringDensityConverter.cs" />
+    <Compile Include="UnitSystem\StringForcePerLenghtConverter.cs" />
+    <Compile Include="UnitSystem\StringForceConverter.cs" />
+    <Compile Include="UnitSystem\StringEnergyPerVolumeConverter.cs" />
+    <Compile Include="UnitSystem\StringForcePerVolumeConverter.cs" />
+    <Compile Include="UnitSystem\StringForcePerVolumeDefaultConverter.cs" />
+    <Compile Include="UnitSystem\StringEnergyConverter.cs" />
+    <Compile Include="UnitSystem\StringDensityFromConverter.cs" />
+    <Compile Include="UnitSystem\StringThermalConductivityFromConverter.cs" />
+    <Compile Include="UnitSystem\StringSpecificHeatFromConverter.cs" />
+    <Compile Include="UnitSystem\StringThermalExpansionFromConverter.cs" />
+    <Compile Include="UnitSystem\StringTemperatureFromConverter.cs" />
+    <Compile Include="UnitSystem\StringTemperatureConverter.cs" />
+    <Compile Include="UnitSystem\StringVolumeConverter.cs" />
+    <Compile Include="UnitSystem\StringLengthConverter.cs" />
+    <Compile Include="UnitSystem\StringLengthDefaultConverter.cs" />
+    <Compile Include="UnitSystem\StringLengthDOFConverter.cs" />
+    <Compile Include="UnitSystem\StringLengthFixedDOFConverter.cs" />
+    <Compile Include="UnitSystem\StringLengthFromConverter.cs" />
+    <Compile Include="UnitSystem\StringMomentConverter.cs" />
+    <Compile Include="UnitSystem\StringLengthPixelConverter.cs" />
+    <Compile Include="UnitSystem\StringPressureConverter.cs" />
+    <Compile Include="UnitSystem\StringPressureFromConverter.cs" />
+    <Compile Include="UnitSystem\StringRotationalSpeedConverter.cs" />
+    <Compile Include="UnitSystem\StringTimeConverter.cs" />
+    <Compile Include="UnitSystem\UnitSystem.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="DynamicTypeDescriptor\StandardValueEditorUI.resx">
+      <DependentUpon>StandardValueEditorUI.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
