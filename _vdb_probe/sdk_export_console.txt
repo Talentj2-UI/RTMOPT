@@ -1,0 +1,14 @@
+==========================================
+           Visual-SDK Batch             
+  Built With Visual-Environment 18.0  
+      (c) Copyright ESI GROUP 2022      
+==========================================
+System environment :
+==========================================
+Windows Version : Windows 10 Home China
+Windows Type    : Architecture Intel64, Version 10.0.26200.9974, Revision 1
+Processor Type  : Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz (8 cores)
+==========================================
+The system cannot find the path specified.
+The system cannot find the path specified.
+The system cannot find the path specified.

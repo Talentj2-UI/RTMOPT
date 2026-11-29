@@ -593,14 +593,10 @@ namespace PrePoMax
             else if (extension == ".hdf5" || extension == ".erfh5" || extension == ".h5") OpenErfHdf5(fileName);
             else if (extension == ".vdb")
             {
-                // Open companion ERF results when present; otherwise import mesh into the model.
-                string erf = FileInOut.Input.VdbFileReader.FindCompanionErf(fileName);
-                if (erf != null) OpenErfHdf5(erf);
-                else
-                {
-                    ImportFile(fileName, false);
-                    OpenedFileName = fileName;
-                }
+                // .vdb is a Visual-RTM / Visual-Environment preprocessing model.
+                // Always import into the FE Model (parts/objects), never as results.
+                ImportFile(fileName, false);
+                OpenedFileName = fileName;
             }
             else throw new NotSupportedException();
             // Check validity
@@ -1736,10 +1732,21 @@ namespace PrePoMax
 
         public void ExportToUNV(string fileName)
         {
+            if (_model == null || _model.Mesh == null)
+                throw new CaeException("No FE model mesh is loaded. Open/import a .vdb (or mesh) first.");
             InpToUnvConverter converter = new InpToUnvConverter(_model, fileName);
             converter.AConvert();
             //
-            _form.WriteDataToOutput("Model exported to file: " + fileName);
+            _form.WriteDataToOutput("Mesh exported to UNV file: " + fileName);
+        }
+
+        public void ExportToDTF(string fileName)
+        {
+            if (_model == null)
+                throw new CaeException("No FE model is loaded. Open/import a .vdb (or mesh) first.");
+            DtfFileWriter.Write(_model, fileName);
+            //
+            _form.WriteDataToOutput("Calculation properties exported to DTF file: " + fileName);
         }
 
         public void ExportCADGeometryPartsAsStep(string[] partNames, string fileName)
