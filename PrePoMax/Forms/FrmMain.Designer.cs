@@ -119,6 +119,7 @@
             this.tsmiExportToDeformedStl = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiExportToNUV = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiExportToDtf = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiDividerFile3 = new System.Windows.Forms.ToolStripSeparator();
             this.tsmiCloseCurrentResult = new System.Windows.Forms.ToolStripMenuItem();
             this.tsmiCloseAllResults = new System.Windows.Forms.ToolStripMenuItem();
@@ -1228,7 +1229,8 @@
             this.tsmiExportToDeformedInp,
             this.tsmiExportToDeformedStl,
             this.toolStripSeparator4,
-            this.tsmiExportToNUV});
+            this.tsmiExportToNUV,
+            this.tsmiExportToDtf});
             this.tsmiExport.Image = global::PrePoMax.Properties.Resources.Export;
             this.tsmiExport.Name = "tsmiExport";
             this.tsmiExport.Size = new System.Drawing.Size(253, 22);
@@ -1309,8 +1311,15 @@
             // 
             this.tsmiExportToNUV.Name = "tsmiExportToNUV";
             this.tsmiExportToNUV.Size = new System.Drawing.Size(237, 22);
-            this.tsmiExportToNUV.Text = "RTM网格 *.unv";
+            this.tsmiExportToNUV.Text = "RTM mesh *.unv";
             this.tsmiExportToNUV.Click += new System.EventHandler(this.tsmiExportToNUV_Click);
+            // 
+            // tsmiExportToDtf
+            // 
+            this.tsmiExportToDtf.Name = "tsmiExportToDtf";
+            this.tsmiExportToDtf.Size = new System.Drawing.Size(237, 22);
+            this.tsmiExportToDtf.Text = "RTM properties *.dtf";
+            this.tsmiExportToDtf.Click += new System.EventHandler(this.tsmiExportToDtf_Click);
             // 
             // tsmiDividerFile3
             // 
@@ -4336,6 +4345,7 @@
         private System.Windows.Forms.ToolStripMenuItem tsmiAppendResults;
         private System.Windows.Forms.ToolStripSeparator tsmiDividerResults3;
         private System.Windows.Forms.ToolStripMenuItem tsmiExportToNUV;
+        private System.Windows.Forms.ToolStripMenuItem tsmiExportToDtf;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
         public System.Windows.Forms.ToolStripMenuItem tsmiFile;
     }

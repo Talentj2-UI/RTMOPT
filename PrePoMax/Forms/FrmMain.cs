@@ -182,6 +182,8 @@ namespace PrePoMax
             this.tsmiSave.Text = "保存";
             this.tsmiSaveAs.Text = "另存为";
             this.tsmiExport.Text = "输出";
+            this.tsmiExportToNUV.Text = "导出RTM网格 *.unv";
+            this.tsmiExportToDtf.Text = "导出计算属性 *.dtf";
             this.tsmiCloseCurrentResult.Text = "清空最近的文件";
             this.tsmiCloseAllResults.Text = "清空所有的文件";
             this.tsmiExit.Text = "退出";
@@ -9235,15 +9237,46 @@ namespace PrePoMax
                 {
                     using (SaveFileDialog saveFileDialog = new SaveFileDialog())
                     {
-                        saveFileDialog.Filter = "RTM网格 files | *.unv";
+                        saveFileDialog.Filter = "RTM mesh (*.unv)|*.unv";
                         if (_controller.OpenedFileName != null)
-                           saveFileDialog.FileName = Path.GetFileNameWithoutExtension(_controller.OpenedFileName) + ".unv";
+                            saveFileDialog.FileName = Path.GetFileNameWithoutExtension(_controller.OpenedFileName) + ".unv";
                         if (saveFileDialog.ShowDialog() == DialogResult.OK)
                         {
-                            string unvFile = saveFileDialog.FileName;
-                            _controller.ExportToUNV(unvFile);
+                            SetStateWorking(Globals.ExportingText);
+                            _controller.ExportToUNV(saveFileDialog.FileName);
                         }
-                    }                    
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ExceptionTools.Show(this, ex);
+            }
+            finally
+            {
+                SetStateReady(Globals.ExportingText);
+            }
+        }
+
+        private void tsmiExportToDtf_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _controller.CurrentView = ViewGeometryModelResults.Model;
+                //
+                if (CheckValiditiy())
+                {
+                    using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+                    {
+                        saveFileDialog.Filter = "RTM properties (*.dtf)|*.dtf";
+                        if (_controller.OpenedFileName != null)
+                            saveFileDialog.FileName = Path.GetFileNameWithoutExtension(_controller.OpenedFileName) + ".dtf";
+                        if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                        {
+                            SetStateWorking(Globals.ExportingText);
+                            _controller.ExportToDTF(saveFileDialog.FileName);
+                        }
+                    }
                 }
             }
             catch (Exception ex)

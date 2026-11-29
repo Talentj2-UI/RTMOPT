@@ -1,0 +1,23 @@
+==========================================
+           Visual-SDK Batch             
+  Built With Visual-Environment 18.0  
+      (c) Copyright ESI GROUP 2022      
+==========================================
+System environment :
+==========================================
+Windows Version : Windows 10 Home China
+Windows Type    : Architecture Intel64, Version 10.0.26200.9974, Revision 1
+Processor Type  : Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz (8 cores)
+==========================================
+The system cannot find the path specified.
+The system cannot find the path specified.
+The system cannot find the path specified.
+loading D:\08-Benchmark\01-Composites\01-RTM\01-Visual-RTM-2018\DATA_Case01\Reference\01b\Case_01b.vdb
+flag 0 -> Vista Object ID = 4 Class Name=CrashDBClass  Object Pointer = 000001F6383CFBD0  parts=(3, ['1/PART_1', '2/PART_2', '3/PART_3']) ext=(Vista 3D Point = 0.000000 0.000000 0.000000, Vista 3D Point = 0.000000 0.000000 0.000000)
+flag 1 -> None parts=(3, ['1/PART_1', '2/PART_2', '3/PART_3']) ext=(Vista 3D Point = 0.000000 0.000000 0.000000, Vista 3D Point = 0.000000 0.000000 0.000000)
+
+
+
+File lsdkwhelp.dbs not foundflag 2 -> Vista Object ID = 2 Class Name=CrashDBClass  Object Pointer = 000001F6383D05C0  parts=(0, []) ext=(Vista 3D Point = 0.000000 0.000000 0.000000, Vista 3D Point = 0.000000 0.000000 0.000000)
+ PASS No. = 1 
+flag 5 -> Vista Object ID = 3 Class Name=CrashDBClass  Object Pointer = 000001F6383D0270  parts=(0, []) ext=(Vista 3D Point = 0.000000 0.000000 0.000000, Vista 3D Point = 0.000000 0.000000 0.000000)

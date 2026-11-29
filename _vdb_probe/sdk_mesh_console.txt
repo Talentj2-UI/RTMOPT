@@ -1,0 +1,34 @@
+==========================================
+           Visual-SDK Batch             
+  Built With Visual-Environment 18.0  
+      (c) Copyright ESI GROUP 2022      
+==========================================
+System environment :
+==========================================
+Windows Version : Windows 10 Home China
+Windows Type    : Architecture Intel64, Version 10.0.26200.9974, Revision 1
+Processor Type  : Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz (8 cores)
+==========================================
+The system cannot find the path specified.
+The system cannot find the path specified.
+The system cannot find the path specified.
+LoadFile...
+model=Vista Object ID = 4 Class Name=CrashDBClass  Object Pointer = 000001A0258A0CF0  extra=None
+current=Vista Object ID = 4 Class Name=CrashDBClass  Object Pointer = 000001A0258A0CF0 
+extents (Vista 3D Point = 0.000000 0.000000 0.000000, Vista 3D Point = 0.000000 0.000000 0.000000)
+ExportFile doc try
+ExportFile(path,1) EXC ExportFile expected 4 arguments, got 2
+ExportFile(model,path,1) EXC ExportFile expected 4 arguments, got 3
+ExportModel EXC ExportModel expected 3 arguments, got 2
+active nodes type <class 'tuple'> len? 3
+ModelGetObjectList(NODE) -> <class 'tuple'> count=2
+ModelGetObjectList(Node) -> <class 'tuple'> count=2
+ModelGetObjectList(FeNode) -> <class 'tuple'> count=2
+ModelGetObjectList(SHELL) -> <class 'tuple'> count=2
+ModelGetObjectList(ELEMENT) -> <class 'tuple'> count=2
+ModelGetObjectList(PART) -> <class 'tuple'> count=2
+ModelGetObjectList(FePart) -> <class 'tuple'> count=2
+GetEntityList NODE EXC GetEntityList expected 3 arguments, got 2
+GetEntityList ELEMENT EXC GetEntityList expected 3 arguments, got 2
+GetEntityList PART EXC GetEntityList expected 3 arguments, got 2
+part names (3, ['1/PART_1', '2/PART_2', '3/PART_3'])
