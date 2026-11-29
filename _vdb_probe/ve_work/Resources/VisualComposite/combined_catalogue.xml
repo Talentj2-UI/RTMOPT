@@ -1,0 +1,4582 @@
+<?xml version="1.0"?>
+<MTXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:noNamespaceSchemaLocation="../MTX/mtxml.xsd" Version="2.1">
+  <Definitions>
+    <Classifications>
+      <Classification ID="VisualComposite" Name="All">
+        <Metadata>
+          <Name>Composite Records</Name>
+          <ObjectType>Records</ObjectType>
+        </Metadata>
+        <Class ID="Resin" Name="Resin"/>
+        <Class ID="Fiber" Name="Fiber"/>
+        <Class ID="Reinforcement" Name="Reinforcement"/>
+        <Class ID="Ply" Name="Ply"/>
+        <Class ID="Core" Name="Core"/>
+        <Class ID="Mold" Name="Mold"/>
+        <Class ID="Membrane" Name="Membrane"/>
+      </Classification>
+      <Classification ID="domain" Name="Domain">
+        <Metadata>
+          <Name>Composite Domains</Name>
+          <ObjectType>Domains</ObjectType>
+        </Metadata>
+        <Class ID="Visual-RTM" Name="Visual RTM"/>
+        <Class ID="Visual-Form" Name="Visual Form"/>
+        <Class ID="Visual-SYSTUS" Name="Visual Distortion"/>
+      </Classification>
+    </Classifications>
+  </Definitions>
+  <AttributeCatalog ID="Visual_Composite">
+    <Metadata>
+      <Name>Visual Composite</Name>
+    </Metadata>
+    <Attribute ID="CoefThermalExpansion1">
+      <Metadata>
+        <Name>Coeff of thermal expansion [11]</Name>
+        <ShortName>CTE1</ShortName>
+        <Description>Coeff of thermal expansion [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoefThermalExpansion2">
+      <Metadata>
+        <Name>Coeff of thermal expansion [22]</Name>
+        <ShortName>CTE2</ShortName>
+        <Description>Coeff of thermal expansion [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoefThermalExpansion3">
+      <Metadata>
+        <Name>Coeff of thermal expansion [33]</Name>
+        <ShortName>CTE3</ShortName>
+        <Description>Coeff of thermal expansion [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreCoefThermalExpansion1">
+      <Metadata>
+        <Name>Coeff of thermal expansion [11]</Name>
+        <ShortName>CTE1</ShortName>
+        <Description>Coeff of thermal expansion [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldCoefThermalExpansion1">
+      <Metadata>
+        <Name>Coeff of thermal expansion [11]</Name>
+        <ShortName>CTE1</ShortName>
+        <Description>Coeff of thermal expansion [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreCoefThermalExpansion2">
+      <Metadata>
+        <Name>Coeff of thermal expansion [22]</Name>
+        <ShortName>CTE2</ShortName>
+        <Description>Coeff of thermal expansion [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldCoefThermalExpansion2">
+      <Metadata>
+        <Name>Coeff of thermal expansion [22]</Name>
+        <ShortName>CTE2</ShortName>
+        <Description>Coeff of thermal expansion [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreCoefThermalExpansion3">
+      <Metadata>
+        <Name>Coeff of thermal expansion [33]</Name>
+        <ShortName>CTE3</ShortName>
+        <Description>Coeff of thermal expansion [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="MoldCoefThermalExpansion3">
+      <Metadata>
+        <Name>Coeff of thermal expansion [33]</Name>
+        <ShortName>CTE3</ShortName>
+        <Description>Coeff of thermal expansion [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberYoungsModulusInLengthDirection">
+      <Metadata>
+        <Name>Young's modulus in the fiber direction [11]</Name>
+        <ShortName>Young's modulus in the fiber direction [11]</ShortName>
+        <Description>Young's modulus in the fiber direction [11]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberYoungsModulusInTransverseDirection">
+      <Metadata>
+        <Name>Young's modulus in the transverse direction [22,33]</Name>
+        <ShortName>Young's modulus in the transverse direction [22,33]</ShortName>
+        <Description>Young's modulus in the transverse direction [22,33]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberShearModulusInLengthDirection">
+      <Metadata>
+        <Name>Shear modulus in the length of the fiber [12,13]</Name>
+        <ShortName>Shear modulus in the length of the fiber [12,13]</ShortName>
+        <Description>Shear modulus in the length of the fiber [12,13]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberShearModulusInTransverseDirection">
+      <Metadata>
+        <Name>Shear modulus in the section of the fiber [23]</Name>
+        <ShortName>Shear modulus in the section of the fiber [23]</ShortName>
+        <Description>Shear modulus in the section of the fiber [23]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberPoissonsRatioInLengthDirection">
+      <Metadata>
+        <Name>Poisson's ratio in the length of the fiber [12,13]</Name>
+        <ShortName>Poisson's ratio in the length of the fiber [12,13]</ShortName>
+        <Description>Poisson's ratio in the length of the fiber [12,13]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberPoissonsRatioInTransverseDirection">
+      <Metadata>
+        <Name>Poisson's ratio in the section of the fiber [23]</Name>
+        <ShortName>Poisson's ratio in the section of the fiber [23]</ShortName>
+        <Description>Poisson's ratio in the section of the fiber [23]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberCoefThermalExpansionInLengthDirection">
+      <Metadata>
+        <Name>Coeff of thermal expansion in the fiber direction [11]</Name>
+        <ShortName>Coeff of thermal expansion in the fiber direction [11]</ShortName>
+        <Description>Coeff of thermal expansion in the fiber direction [11]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FiberCoefThermalExpansionInTransverseDirection">
+      <Metadata>
+        <Name>Coeff of thermal expansion in the transverse direction [22,33]</Name>
+        <ShortName>Coeff of thermal expansion in the transverse direction [22,33]</ShortName>
+        <Description>Coeff of thermal expansion in the transverse direction [22,33]</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinGlassyTensileYoungsModulus">
+      <Metadata>
+        <Name>Young's modulus</Name>
+        <ShortName>Young's modulus</ShortName>
+        <Description>Young's modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinRubberyTensileYoungsModulus">
+      <Metadata>
+        <Name>Young's modulus</Name>
+        <ShortName>Young's modulus</ShortName>
+        <Description>Young's modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensileYoungsModulus">
+      <Metadata>
+        <Name>Young's modulus</Name>
+        <ShortName>Young's modulus</ShortName>
+        <Description>Young's modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensileYoungsModulus">
+      <Metadata>
+        <Name>Young's modulus</Name>
+        <ShortName>Young's modulus</ShortName>
+        <Description>Young's modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinGlassyShearModulus">
+      <Metadata>
+        <Name>Shear modulus</Name>
+        <ShortName>Shear modulus</ShortName>
+        <Description>Shear modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinRubberyShearModulus">
+      <Metadata>
+        <Name>Shear modulus</Name>
+        <ShortName>Shear modulus</ShortName>
+        <Description>Shear modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreShearModulus">
+      <Metadata>
+        <Name>Shear modulus</Name>
+        <ShortName>Shear modulus</ShortName>
+        <Description>Shear modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldShearModulus">
+      <Metadata>
+        <Name>Shear modulus</Name>
+        <ShortName>Shear modulus</ShortName>
+        <Description>Shear modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="ResinGlassyPoissonsRatio">
+      <Metadata>
+        <Name>Poisson's ratio</Name>
+        <ShortName>Poisson's ratio</ShortName>
+        <Description>Poisson's ratio</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinRubberyPoissonsRatio">
+      <Metadata>
+        <Name>Poisson's ratio</Name>
+        <ShortName>Poisson's ratio</ShortName>
+        <Description>Poisson's ratio</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CorePoissonsRatio">
+      <Metadata>
+        <Name>Poisson's ratio</Name>
+        <ShortName>Poisson's ratio</ShortName>
+        <Description>Poisson's ratio</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldPoissonsRatio">
+      <Metadata>
+        <Name>Poisson's ratio</Name>
+        <ShortName>Poisson's ratio</ShortName>
+        <Description>Poisson's ratio</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="ResinGlassyCoefThermalExpansion">
+      <Metadata>
+        <Name>Coeff of thermal expansion</Name>
+        <ShortName>Coeff of thermal expansion</ShortName>
+        <Description>Coeff of thermal expansion</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinRubberyCoefThermalExpansion">
+      <Metadata>
+        <Name>Coeff of thermal expansion</Name>
+        <ShortName>Coeff of thermal expansion</ShortName>
+        <Description>Coeff of thermal expansion</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreCoefThermalExpansion">
+      <Metadata>
+        <Name>Coeff of thermal expansion</Name>
+        <ShortName>Coeff of thermal expansion</ShortName>
+        <Description>Coeff of thermal expansion</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldCoefThermalExpansion">
+      <Metadata>
+        <Name>Coeff of thermal expansion</Name>
+        <ShortName>Coeff of thermal expansion</ShortName>
+        <Description>Coeff of thermal expansion</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="AutoComputeRubberyProperties">
+      <Metadata>
+        <Name>Auto Compute Rubbery Properties</Name>
+        <Description>If true rubbery properties will be computed automatically</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="TensileYoungsModulus1">
+      <Metadata>
+        <Name>Young's modulus [11]</Name>
+        <ShortName>E11</ShortName>
+        <Description>Young's modulus [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensileYoungsModulus1">
+      <Metadata>
+        <Name>Young's modulus [11]</Name>
+        <ShortName>E11</ShortName>
+        <Description>Young's modulus [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensileYoungsModulus1">
+      <Metadata>
+        <Name>Young's modulus [11]</Name>
+        <ShortName>E11</ShortName>
+        <Description>Young's modulus [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensileYoungsModulus2">
+      <Metadata>
+        <Name>Young's modulus [22]</Name>
+        <ShortName>E22</ShortName>
+        <Description>Young's modulus [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensileYoungsModulus3">
+      <Metadata>
+        <Name>Young's modulus [33]</Name>
+        <ShortName>E33</ShortName>
+        <Description>Young's modulus [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensileShearModulus12">
+      <Metadata>
+        <Name>Shear modulus [12]</Name>
+        <ShortName>G12</ShortName>
+        <Description>Shear modulus [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensileShearModulus23">
+      <Metadata>
+        <Name>Shear modulus [23]</Name>
+        <ShortName>G23</ShortName>
+        <Description>Shear modulus [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensileShearModulus13">
+      <Metadata>
+        <Name>Shear modulus [13]</Name>
+        <ShortName>G13</ShortName>
+        <Description>Shear modulus [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensilePoissonsRatio12">
+      <Metadata>
+        <Name>Poisson's ratio [12]</Name>
+        <ShortName>NU12</ShortName>
+        <Description>Poisson's ratio [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensilePoissonsRatio23">
+      <Metadata>
+        <Name>Poisson's ratio [23]</Name>
+        <ShortName>NU23</ShortName>
+        <Description>Poisson's ratio [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensilePoissonsRatio13">
+      <Metadata>
+        <Name>Poisson's ratio [13]</Name>
+        <ShortName>NU13</ShortName>
+        <Description>Poisson's ratio [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensileYoungsModulus2">
+      <Metadata>
+        <Name>Young's modulus [22]</Name>
+        <ShortName>E22</ShortName>
+        <Description>Young's modulus [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensileYoungsModulus2">
+      <Metadata>
+        <Name>Young's modulus [22]</Name>
+        <ShortName>E22</ShortName>
+        <Description>Young's modulus [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensileYoungsModulus3">
+      <Metadata>
+        <Name>Young's modulus [33]</Name>
+        <ShortName>E33</ShortName>
+        <Description>Young's modulus [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensileYoungsModulus3">
+      <Metadata>
+        <Name>Young's modulus [33]</Name>
+        <ShortName>E33</ShortName>
+        <Description>Young's modulus [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensileShearModulus12">
+      <Metadata>
+        <Name>Shear modulus [12]</Name>
+        <ShortName>G12</ShortName>
+        <Description>Shear modulus [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensileShearModulus12">
+      <Metadata>
+        <Name>Shear modulus [12]</Name>
+        <ShortName>G12</ShortName>
+        <Description>Shear modulus [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensileShearModulus23">
+      <Metadata>
+        <Name>Shear modulus [23]</Name>
+        <ShortName>G23</ShortName>
+        <Description>Shear modulus [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensileShearModulus23">
+      <Metadata>
+        <Name>Shear modulus [23]</Name>
+        <ShortName>G23</ShortName>
+        <Description>Shear modulus [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensileShearModulus13">
+      <Metadata>
+        <Name>Shear modulus [13]</Name>
+        <ShortName>G13</ShortName>
+        <Description>Shear modulus [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensileShearModulus13">
+      <Metadata>
+        <Name>Shear modulus [13]</Name>
+        <ShortName>G13</ShortName>
+        <Description>Shear modulus [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensilePoissonsRatio12">
+      <Metadata>
+        <Name>Poisson's ratio [12]</Name>
+        <ShortName>NU12</ShortName>
+        <Description>Poisson's ratio [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensilePoissonsRatio12">
+      <Metadata>
+        <Name>Poisson's ratio [12]</Name>
+        <ShortName>NU12</ShortName>
+        <Description>Poisson's ratio [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensilePoissonsRatio23">
+      <Metadata>
+        <Name>Poisson's ratio [23]</Name>
+        <ShortName>NU23</ShortName>
+        <Description>Poisson's ratio [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MoldTensilePoissonsRatio23">
+      <Metadata>
+        <Name>Poisson's ratio [23]</Name>
+        <ShortName>NU23</ShortName>
+        <Description>Poisson's ratio [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreTensilePoissonsRatio13">
+      <Metadata>
+        <Name>Poisson's ratio [13]</Name>
+        <ShortName>NU13</ShortName>
+        <Description>Poisson's ratio [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="MoldTensilePoissonsRatio13">
+      <Metadata>
+        <Name>Poisson's ratio [13]</Name>
+        <ShortName>NU13</ShortName>
+        <Description>Poisson's ratio [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cofchemicalshrinkage1">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage [11]</Name>
+        <ShortName>CCE1</ShortName>
+        <Description>Coeff of chemical shrinkage [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cofchemicalshrinkage2">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage [22]</Name>
+        <ShortName>CCE2</ShortName>
+        <Description>Coeff of chemical shrinkage [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cofchemicalshrinkage3">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage [33]</Name>
+        <ShortName>CCE3</ShortName>
+        <Description>Coeff of chemical shrinkage [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rubberycofthermalexpansion1">
+      <Metadata>
+        <Name>Coeff of thermal expansion [11]</Name>
+        <ShortName>CTE1</ShortName>
+        <Description>Coeff of thermal expansion [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rubberycofthermalexpansion2">
+      <Metadata>
+        <Name>Coeff of thermal expansion [22]</Name>
+        <ShortName>CTE2</ShortName>
+        <Description>Coeff of thermal expansion [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rubberycofthermalexpansion3">
+      <Metadata>
+        <Name>Coeff of thermal expansion [33]</Name>
+        <ShortName>CTE3</ShortName>
+        <Description>Coeff of thermal expansion [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensileYoungsModulus1">
+      <Metadata>
+        <Name>Young's modulus [11]</Name>
+        <ShortName>E11</ShortName>
+        <Description>Young's modulus [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensileYoungsModulus2">
+      <Metadata>
+        <Name>Young's modulus [22]</Name>
+        <ShortName>E22</ShortName>
+        <Description>Young's modulus [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensileYoungsModulus3">
+      <Metadata>
+        <Name>Young's modulus [33]</Name>
+        <ShortName>E33</ShortName>
+        <Description>Young's modulus [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensileShearModulus12">
+      <Metadata>
+        <Name>Shear modulus [12]</Name>
+        <ShortName>G12</ShortName>
+        <Description>Shear modulus [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensileShearModulus23">
+      <Metadata>
+        <Name>Shear modulus [23]</Name>
+        <ShortName>G23</ShortName>
+        <Description>Shear modulus [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensileShearModulus13">
+      <Metadata>
+        <Name>Shear modulus [13]</Name>
+        <ShortName>G13</ShortName>
+        <Description>Shear modulus [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensilePoissonsRatio12">
+      <Metadata>
+        <Name>Poisson's ratio [12]</Name>
+        <ShortName>NU12</ShortName>
+        <Description>Poisson's ratio [12]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensilePoissonsRatio23">
+      <Metadata>
+        <Name>Poisson's ratio [23]</Name>
+        <ShortName>NU23</ShortName>
+        <Description>Poisson's ratio [23]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyTensilePoissonsRatio13">
+      <Metadata>
+        <Name>Poisson's ratio [13]</Name>
+        <ShortName>NU13</ShortName>
+        <Description>Poisson's ratio [13]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+          <IsOfClass ClassName="Core" ClassificationID="composite"/>
+          <IsOfClass ClassName="Mold" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rubberycofchemicalshrinkage1">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage [11]</Name>
+        <ShortName>CCE1</ShortName>
+        <Description>Coeff of chemical shrinkage [11]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rubberycofchemicalshrinkage2">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage [22]</Name>
+        <ShortName>CCE2</ShortName>
+        <Description>Coeff of chemical shrinkage [22]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rubberycofchemicalshrinkage3">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage [33]</Name>
+        <ShortName>CCE3</ShortName>
+        <Description>Coeff of chemical shrinkage [33]</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="RubberyChemicalShrinkage">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage</Name>
+        <ShortName>Coeff of chemical shrinkage</ShortName>
+        <Description>Coeff of chemical shrinkage</Description>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="GlassyChemicalShrinkage">
+      <Metadata>
+        <Name>Coeff of chemical shrinkage</Name>
+        <ShortName>Coeff of chemical shrinkage</ShortName>
+        <Description>Coeff of chemical shrinkage</Description>
+      </Metadata>
+      <Float>
+        <Units/>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="glass_transition_temperature_options">
+      <Metadata>
+        <Name>Glass transition temperature options</Name>
+        <ShortName>Tg</ShortName>
+        <Description>Glass transition temperature options</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <StringChoice>
+        <!--<ChoiceItem Name="Constant"/>-->
+        <ChoiceItem Name="Di Benedetto"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="Resin_glass_transition_temperature_options">
+      <Metadata>
+        <Name>Glass transition temperature options</Name>
+        <ShortName>Tg</ShortName>
+        <Description>Glass transition temperature options</Description>
+        <Classification>
+          <IsOfClass ClassName="Resin" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <StringChoice>
+        <!--<ChoiceItem Name="Constant"/>-->
+        <ChoiceItem Name="Di Benedetto"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="DistortionChemicalGlasstransitiontemperature">
+      <Metadata>
+        <Name>Tg</Name>
+        <ShortName>Tg</ShortName>
+        <Description>Glass transition temperature</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinChemicalGlasstransitiontemperature">
+      <Metadata>
+        <Name>Tg</Name>
+        <ShortName>Tg</ShortName>
+        <Description>Glass transition temperature</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Tg0">
+      <Metadata>
+        <Name>Tg0</Name>
+        <ShortName>Tg0</ShortName>
+        <Description>Tg0</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Tginf">
+      <Metadata>
+        <Name>Tginf</Name>
+        <ShortName>Tginf</ShortName>
+        <Description>Tginf</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Lambda">
+      <Metadata>
+        <Name>Lambda</Name>
+        <ShortName>Lambda</ShortName>
+        <Description>Lambda</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Resin_Tg0">
+      <Metadata>
+        <Name>Tg0</Name>
+        <ShortName>Tg0</ShortName>
+        <Description>Tg0</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Resin_Tginf">
+      <Metadata>
+        <Name>Tginf</Name>
+        <ShortName>Tginf</ShortName>
+        <Description>Tginf</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Resin_Lambda">
+      <Metadata>
+        <Name>Lambda</Name>
+        <ShortName>Lambda</ShortName>
+        <Description>Lambda</Description>
+        <Classification>
+          <IsOfClass ClassName="Ply" ClassificationID="composite"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="Degreeofcureatgelation">
+      <Metadata>
+        <Name>Degree of cure at gelation</Name>
+        <ShortName>Xgel</ShortName>
+        <Description>Degree of cure at gelation</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinChemicalDegreeofcureatgelation">
+      <Metadata>
+        <Name>Degree of cure at gelation</Name>
+        <ShortName>Xgel</ShortName>
+        <Description>Degree of cure at gelation</Description>
+      </Metadata>
+      <Float>
+        <Units>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Constant"/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="mat_name">
+      <Metadata>
+        <Name>Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_description">
+      <Metadata>
+        <Name>Description</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_owner_name">
+      <Metadata>
+        <Name>Owner Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_last_modified_by">
+      <Metadata>
+        <Name>Last Modified By</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_last_modified">
+      <Metadata>
+        <Name>Last Modified</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="param_SqueezeFlow">
+      <Metadata>
+        <Name>Squeeze Flow</Name>
+        <ShortName>Squeeze Flow</ShortName>
+        <Description>Squeeze Flow</Description>
+        <Classification>
+          <IsOfClass ClassName="MechanicsParameters" ClassificationID="MechanicsParameters"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ALPHA2">
+      <Metadata>
+        <Name>Initial angle between fibers</Name>
+        <Classification>
+          <IsOfClass ClassName="FiberDirection" ClassificationID="FiberDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ANGLE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="YoungsModulusDirA">
+      <Metadata>
+        <Name>Tension and Compression Behavior (E1)</Name>
+        <Classification>
+          <IsOfClass ClassName="FiberDirection" ClassificationID="FiberDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="True Stress - True Strain curve">
+            <ParameterAxis IDref="True Strain"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TENSILE_FIBER1">
+      <Metadata>
+        <Name>Tension-Compression Stiffness</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Stress-strain curve">
+            <ParameterAxis IDref="STRAIN"/>
+          </Curve>
+          <Curve Label="Stress-strain curves at different strain rate (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="STRAIN_RATE" />
+          </Curve>
+          <Curve Label="Stress-strain curves at different temperature (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+          <Curve Label="Stress-strain curves at different strain rate and temperature (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="STRAIN_RATE" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TENSILE_FIBER2">
+      <Metadata>
+        <Name>Tension-Compression Stiffness</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Stress-strain curve">
+            <ParameterAxis IDref="STRAIN"/>
+          </Curve>
+          <Curve Label="Stress-strain curves at different strain rate (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="STRAIN_RATE" />
+          </Curve>
+          <Curve Label="Stress-strain curves at different temperature (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+          <Curve Label="Stress-strain curves at different strain rate and temperature (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="STRAIN_RATE" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="BENDING_FIBER1">
+      <Metadata>
+        <Name>Bending Stiffness</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="Bending stiffness as a function of curvature">
+            <Attribute IDref="CURVATURE"/>
+          </Curve>
+          <Curve Label="Bending stiffness as a function of temperature">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="Bending stiffness as a function of curvature and temperature (look-up table)">
+            <ParameterAxis IDref="CURVATURE" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>          
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="BENDING_FIBER2">
+      <Metadata>
+        <Name>Bending Stiffness</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="Bending stiffness as a function of curvature">
+            <Attribute IDref="CURVATURE"/>
+          </Curve>
+          <Curve Label="Bending stiffness as a function of temperature">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="Bending stiffness as a function of curvature and temperature (look-up table)">
+            <ParameterAxis IDref="CURVATURE" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="PLANE_SHEAR">
+      <Metadata>
+        <Name>In-plane Shear</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Stress-strain curve">
+            <ParameterAxis IDref="STRAIN"/>
+          </Curve>
+          <Curve Label="Stress-strain curves at different strain rate (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="STRAIN_RATE" />
+          </Curve>
+          <Curve Label="Stress-strain curves at different temperature (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+          <Curve Label="Stress-strain curves at different strain rate and temperature (look-up table)">
+            <ParameterAxis IDref="STRAIN" />
+            <ParameterFixed IDref="STRAIN_RATE" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="Fb1">
+      <Metadata>
+        <Name>Bending Factor (Fb1)</Name>
+        <Classification>
+          <IsOfClass ClassName="FiberDirection" ClassificationID="FiberDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fs1">
+      <Metadata>
+        <Name>Out-of-Plane Shear Factor (Fs1)</Name>
+        <Classification>
+          <IsOfClass ClassName="FiberDirection" ClassificationID="FiberDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="B1">
+      <Metadata>
+        <Name>Bending Stiffness (B1)</Name>
+        <Classification>
+          <IsOfClass ClassName="FiberDirection" ClassificationID="FiberDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_alpha_2">
+      <Metadata>
+        <Name>alpha_2</Name>
+        <Classification>
+          <IsOfClass ClassName="TransverseDirection" ClassificationID="TransverseDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="YoungsModulusDirB">
+      <Metadata>
+        <Name>Tension and Compression Behavior (E2)</Name>
+        <Classification>
+          <IsOfClass ClassName="TransverseDirection" ClassificationID="TransverseDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="True Stress - True Strain curve">
+            <ParameterAxis IDref="True Strain"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fb2">
+      <Metadata>
+        <Name>Bending Factor (Fb2)</Name>
+        <Classification>
+          <IsOfClass ClassName="TransverseDirection" ClassificationID="TransverseDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fs2">
+      <Metadata>
+        <Name>Out-of-Plane Shear Factor (Fs2)</Name>
+        <Classification>
+          <IsOfClass ClassName="TransverseDirection" ClassificationID="TransverseDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="B2">
+      <Metadata>
+        <Name>Bending Stiffness (B2)</Name>
+        <Classification>
+          <IsOfClass ClassName="TransverseDirection" ClassificationID="TransverseDirection"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_G">
+      <Metadata>
+        <Name>Shear Modulus (G)</Name>
+        <Classification>
+          <IsOfClass ClassName="ShearCoupling" ClassificationID="ShearCoupling"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="G.cos(theta) = F(cos(theta))">
+            <ParameterAxis IDref="G.cos(theta) = F(cos(theta))"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_PoissonsRationNu">
+      <Metadata>
+        <Name>Poisson's Ratio (Nu)</Name>
+        <Classification>
+          <IsOfClass ClassName="ShearCoupling" ClassificationID="ShearCoupling"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fbm">
+      <Metadata>
+        <Name>Fbm</Name>
+        <Classification>
+          <IsOfClass ClassName="ShearCoupling" ClassificationID="ShearCoupling"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fsm">
+      <Metadata>
+        <Name>Fsm</Name>
+        <Classification>
+          <IsOfClass ClassName="ShearCoupling" ClassificationID="ShearCoupling"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_alpha_lock">
+      <Metadata>
+        <Name>alpha_lock</Name>
+        <Classification>
+          <IsOfClass ClassName="ShearCoupling" ClassificationID="ShearCoupling"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="G_lock">
+      <Metadata>
+        <Name>G_lock</Name>
+        <Classification>
+          <IsOfClass ClassName="ShearCoupling" ClassificationID="ShearCoupling"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="SRFIL">
+      <Metadata>
+        <Name>SRFIL</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_ViscosityNu">
+      <Metadata>
+        <Name>Nu (Viscosity)</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_Zeta_n">
+      <Metadata>
+        <Name>Zeta_n</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_Zeta_12">
+      <Metadata>
+        <Name>Zeta_12</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_dZeta_12_by_dt">
+      <Metadata>
+        <Name>dZeta_12 / dt</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_m1">
+      <Metadata>
+        <Name>m1</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_T0">
+      <Metadata>
+        <Name>T0</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_mn">
+      <Metadata>
+        <Name>mn</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_T_option">
+      <Metadata>
+        <Name>T</Name>
+        <ShortName>T</ShortName>
+        <Description>T</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="param_T">
+      <Metadata>
+        <Name>T</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_A_dash">
+      <Metadata>
+        <Name>A'</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_A_dash_dash">
+      <Metadata>
+        <Name>A''</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_B_dash">
+      <Metadata>
+        <Name>B'</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_B_dash_dash">
+      <Metadata>
+        <Name>B''</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_m">
+      <Metadata>
+        <Name>m</Name>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_Material_law">
+      <Metadata>
+        <Name>Material law</Name>
+        <ShortName>Material law</ShortName>
+        <Description>Material law</Description>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Fabric"/>
+        <ChoiceItem Name="UD"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="param_Form_Thickness_Type">
+      <Metadata>
+        <Name>Thickness</Name>
+        <ShortName>Thickness</ShortName>
+        <Description>Thickness</Description>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="InitialThickness"/>
+        <ChoiceItem Name="ThicknessDependency"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="param_EnableInitialThickness">
+      <Metadata>
+        <Name>Initial Thickness</Name>
+        <ShortName>Initial Thickness</ShortName>
+        <Description>Initial Thickness</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="param_Thickness_Dependency">
+      <Metadata>
+        <Name>Thickness Dependency</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="LENGTH"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const. (Initial Thickness)"/>
+          <Curve Label="Function of gamma">
+            <Attribute IDref="SHEAR_ANGLE"/>
+          </Curve>
+          <Curve Label="Function of pressure">
+            <Attribute IDref="param_pressure"/>
+          </Curve>
+          <Curve Label="Function of gamma and pressure (look-up table)">
+            <ParameterAxis IDref="SHEAR_ANGLE" />
+            <ParameterFixed IDref="param_pressure" />
+          </Curve>          
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="param_Bending">
+      <Metadata>
+        <Name>Bending</Name>
+        <ShortName>Bending</ShortName>
+        <Description>Bending</Description>
+        <Classification>
+          <IsOfClass ClassName="Mechanics" ClassificationID="Mechanics"/>
+        </Classification>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Stiffness"/>
+        <ChoiceItem Name="Factor"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="param_Viscosity">
+      <Metadata>
+        <Name>Viscosity</Name>
+        <ShortName>Viscosity</ShortName>
+        <Description>Viscosity</Description>
+        <Classification>
+          <IsOfClass ClassName="Viscosity" ClassificationID="Viscosity"/>
+        </Classification>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="No"/>
+        <ChoiceItem Name="Const."/>
+        <ChoiceItem Name="Power Law"/>
+        <ChoiceItem Name="Cross Equation"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="PlyType">
+      <Metadata>
+        <Name>Ply Type</Name>
+        <ShortName>Ply Type</ShortName>
+        <Description>Ply Type</Description>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Reinforcement-Resin"/>
+        <ChoiceItem Name="Prepreg"/>
+        <ChoiceItem Name="Adhesive"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="param_DissipationFactor">
+      <Metadata>
+        <Name>Dissipation Factor</Name>
+        <Classification>
+          <IsOfClass ClassName="Thermal" ClassificationID="Thermal"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_ThermalDensity">
+      <Metadata>
+        <Name>Thermal Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="THERMAL_DENSITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_Enthalpy_Defn_Type">
+      <Metadata>
+        <Name>Enthalpy Definition</Name>
+        <ShortName>Enthalpy Definition</ShortName>
+        <Description>Enthalpy Definition</Description>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Cp and Href"/>
+        <ChoiceItem Name="Enthalpy"/>
+      </StringChoice>
+    </Attribute>    
+    <Attribute ID="param_EnthalpyReference">
+      <Metadata>
+        <Name>Enthalpy Reference</Name>
+        <Classification>
+          <IsOfClass ClassName="Thermal" ClassificationID="Thermal"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_Enthalpy">
+      <Metadata>
+        <Name>Enthalpy</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ENTHALPY"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="param_EnableDic">
+      <Metadata>
+        <Name>DIC</Name>
+        <ShortName>DIC</ShortName>
+        <Description>DIC</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="param_EnableDic_a0">
+      <Metadata>
+        <Name>a0</Name>
+        <Classification>
+          <IsOfClass ClassName="MechanicsParameters" ClassificationID="MechanicsParameters"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_EnableDic_b0">
+      <Metadata>
+        <Name>b0</Name>
+        <Classification>
+          <IsOfClass ClassName="MechanicsParameters" ClassificationID="MechanicsParameters"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_EnableDic_w0">
+      <Metadata>
+        <Name>w0</Name>
+        <Classification>
+          <IsOfClass ClassName="MechanicsParameters" ClassificationID="MechanicsParameters"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_EnableDic_Phi">
+      <Metadata>
+        <Name>Phi</Name>
+        <Classification>
+          <IsOfClass ClassName="MechanicsParameters" ClassificationID="MechanicsParameters"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_SRFIL">
+      <Metadata>
+        <Name>SRFIL</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>    
+    <Attribute ID="param_angle">
+      <Metadata>
+        <Name>Angle</Name>
+        <Classification>
+          <IsOfClass ClassName="MechanicsParameters" ClassificationID="MechanicsParameters"/>
+        </Classification>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ANGLE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="param_pressure">
+      <Metadata>
+        <Name>Pressure</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="SHEAR_ANGLE">
+      <Metadata>
+        <Name>Gamma</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ANGLE"/>
+        </Units>
+      </Float>
+    </Attribute>    
+    <Attribute ID="Thermal_conductivity">
+      <Metadata>
+        <Name>Conductivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Core_Thermal_conductivity">
+      <Metadata>
+        <Name>Conductivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreMatmlProp_2_THERMAL_CONDUCTIVITY">
+      <Metadata>
+        <Name>Conductivity, 2nd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CoreMatmlProp_3_THERMAL_CONDUCTIVITY">
+      <Metadata>
+        <Name>Conductivity, 3rd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FORM_Thermal_conductivity">
+      <Metadata>
+        <Name>Conductivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>    
+    <Attribute ID="Resin_Thermal_conductivity">
+      <Metadata>
+        <Name>Conductivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="F(T,alpha)">
+            <ParameterAxis IDref="ALPHA" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TIME"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Dist_Gen_Resin_Density">
+      <Metadata>
+        <Name>Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Density">
+      <Metadata>
+        <Name>Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Core_Density">
+      <Metadata>
+        <Name>Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Resin_Density">
+      <Metadata>
+        <Name>Resin Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Resin_Specific_Heat">
+      <Metadata>
+        <Name>Specific Heat</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="F(T,alpha)">
+            <ParameterAxis IDref="ALPHA" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Specific_heat_capacity">
+      <Metadata>
+        <Name>Specific Heat</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Core_Specific_heat_capacity">
+      <Metadata>
+        <Name>Specific Heat</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FORM_Specific_heat_capacity">
+      <Metadata>
+        <Name>Specific Heat</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Enthalpy">
+      <Metadata>
+        <Name>Enthalpy</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ENTHALPY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinEnthalpy">
+      <Metadata>
+        <Name>Enthalpy</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ENTHALPY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Kinetic">
+      <Metadata>
+        <Name>Kinetic</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+		  <Curve Label="F(T,alpha)">
+            <ParameterAxis IDref="ALPHA" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+		  <Function Label="Kamal-Sourour">
+            <Expression DefaultValue="f(T,a) = (A1.exp(-E1/T)+A2.exp(-E2/T).(a^m)).(B-a)^n;Unit: SI " Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="a"/>
+            <Constant Editable="true" Name="A1"/>
+            <Constant Editable="true" Name="A2"/>
+            <Constant Editable="true" Name="E1"/>
+            <Constant Editable="true" Name="E2"/>
+            <Constant Editable="true" Name="m"/>
+            <Constant Editable="true" Name="n"/>
+            <Constant Editable="true" Name="B"/>
+          </Function>
+          <Function Label="Modified-Kamal-Sourour">
+            <Expression DefaultValue="f(T,alpha) = (A1.exp(-E1/T) + A2.exp(-E2/T).(a^m)).(B-a)^n;m(T) = m0 + m1.T + m2.T^2;n(T) = n0 + n1.T + n2.T^2;B(T) = b0 + b1.T + b2.T^2;Unit: SI" Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="alpha"/>
+            <Constant Editable="true" Name="A1"/>
+            <Constant Editable="true" Name="A2"/>
+            <Constant Editable="true" Name="E1"/>
+            <Constant Editable="true" Name="E2"/>
+            <Constant Editable="true" Name="m0"/>
+            <Constant Editable="true" Name="m1"/>
+            <Constant Editable="true" Name="m2"/>
+            <Constant Editable="true" Name="n0"/>
+            <Constant Editable="true" Name="n1"/>
+            <Constant Editable="true" Name="n2"/>
+            <Constant Editable="true" Name="b0"/>
+            <Constant Editable="true" Name="b1"/>
+            <Constant Editable="true" Name="b2"/>
+          </Function>
+          <Function Label="Autocatalytic">
+            <Expression DefaultValue="f(T,a) = A1.exp(-E1/T).(a^m).(1-a)^n " Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="a"/>
+            <Constant Editable="true" Name="A1"/>
+            <Constant Editable="true" Name="E1"/>
+            <Constant Editable="true" Name="m"/>
+            <Constant Editable="true" Name="n"/>
+          </Function>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinKinetic">
+      <Metadata>
+        <Name>Kinetic</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T,alpha)">
+            <ParameterAxis IDref="ALPHA" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+          <Function Label="Kamal-Sourour">
+            <Expression DefaultValue="f(T,a) = (A1.exp(-E1/T)+A2.exp(-E2/T).(a^m)).(B-a)^n;Unit: SI " Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="a"/>
+            <Constant Editable="true" Name="A1"/>
+            <Constant Editable="true" Name="A2"/>
+            <Constant Editable="true" Name="E1"/>
+            <Constant Editable="true" Name="E2"/>
+            <Constant Editable="true" Name="m"/>
+            <Constant Editable="true" Name="n"/>
+            <Constant Editable="true" Name="B"/>
+          </Function>
+          <Function Label="Modified-Kamal-Sourour">
+            <Expression DefaultValue="f(T,alpha) = (A1.exp(-E1/T) + A2.exp(-E2/T).(a^m)).(B-a)^n;m(T) = m0 + m1.T + m2.T^2;n(T) = n0 + n1.T + n2.T^2;B(T) = b0 + b1.T + b2.T^2;Unit: SI" Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="alpha"/>
+            <Constant Editable="true" Name="A1"/>
+            <Constant Editable="true" Name="A2"/>
+            <Constant Editable="true" Name="E1"/>
+            <Constant Editable="true" Name="E2"/>
+            <Constant Editable="true" Name="m0"/>
+            <Constant Editable="true" Name="m1"/>
+            <Constant Editable="true" Name="m2"/>
+            <Constant Editable="true" Name="n0"/>
+            <Constant Editable="true" Name="n1"/>
+            <Constant Editable="true" Name="n2"/>
+            <Constant Editable="true" Name="b0"/>
+            <Constant Editable="true" Name="b1"/>
+            <Constant Editable="true" Name="b2"/>
+          </Function>
+          <Function Label="Autocatalytic">
+            <Expression DefaultValue="f(T,a) = A1.exp(-E1/T).(a^m).(1-a)^n " Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="a"/>
+            <Constant Editable="true" Name="A1"/>
+            <Constant Editable="true" Name="E1"/>
+            <Constant Editable="true" Name="m"/>
+            <Constant Editable="true" Name="n"/>
+          </Function>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_VISC_LAW">
+      <Metadata>
+        <Name>Viscosity</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="Dynamic_viscosity">
+      <Metadata>
+        <Name>Newtonian Viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+		  <Curve Label="F(T,alpha)">
+            <ParameterAxis IDref="ALPHA" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+          <Curve Label="F(t)">
+            <Attribute IDref="TIME"/>
+          </Curve>
+          <Curve Label="F(Mat Age)">
+            <Attribute IDref="Material_Age"/>
+          </Curve>
+          <Function Label="Lee Model">
+            <Expression DefaultValue = "mu(T,alpha) = (mu0.exp(A/T).exp(K.alpha);Unit: SI" Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="alpha"/>
+            <Constant Editable="true" Name="mu0"/>
+            <Constant Editable="true" Name="A"/>
+            <Constant Editable="true" Name="K"/>
+          </Function>
+          <Function Label="Castro-Macosko model">
+            <Expression DefaultValue = "mu(T,alpha) = mu(T).( alpha_gel / ( alpha_gel - alpha ) )^( C1 + C2.alpha );mu(T)= C_tau.exp( Tg/T );Unit: SI" Editable="false"/>
+            <Attribute IDref="TEMP" NameInExpression="T"/>
+            <Attribute IDref="ALPHA" NameInExpression="alpha"/>
+            <Constant Editable="true" Name="C_tau"/>
+            <Constant Editable="true" Name="Tg"/>
+            <Constant Editable="true" Name="alpha_gel"/>
+            <Constant Editable="true" Name="C1"/>
+            <Constant Editable="true" Name="C2"/>
+          </Function>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Permeability">
+      <Metadata>
+        <Name>Permeability, 1st principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="AREA"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+	          <Curve Label="F(Vf)">
+            <Attribute IDref="Fiber_Content"/>
+          </Curve> 
+		  <Curve Label="F(Shear Angle, Vf0)">
+            <ParameterAxis IDref="Shear_Angle" />
+            <ParameterFixed IDref="Initial_Fiber_Content" />
+          </Curve> 
+        </Dependencies>
+      </Float>
+    </Attribute>
+	
+	<Attribute ID="Compress_Fiber_Content">
+      <Metadata>
+        <Name>Fiber Content</Name>
+      </Metadata>
+      <Float>
+	  <Dependencies>
+  		   <Curve Label="F(Shear Angle, Vf0)">
+            <ParameterAxis IDref="Shear_Angle" />
+            <ParameterFixed IDref="Initial_Fiber_Content" />
+          </Curve> 
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Permeability_Angle">
+      <Metadata>
+        <Name>Permeability Angle</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ANGLE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(Vf)">
+            <Attribute IDref="Fiber_Content"/>
+          </Curve>
+          <Curve Label="F(Shear Angle, Vf0)">
+            <ParameterAxis IDref="Shear_Angle" />
+            <ParameterFixed IDref="Initial_Fiber_Content" />
+          </Curve> 
+          <!--           <Curve Label="F(Vf)">
+            <Attribute IDref="Fiber_Content"/>
+          </Curve> -->
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Flow_rate">
+      <Metadata>
+        <Name>Flow Rate</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VELOCITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ANISO_2_PERMEABILITY">
+      <Metadata>
+        <Name>Permeability, 2nd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="AREA"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(Vf)">
+            <Attribute IDref="Fiber_Content"/>
+          </Curve> 
+		   <Curve Label="F(Shear Angle, Vf0)">
+            <ParameterAxis IDref="Shear_Angle" />
+            <ParameterFixed IDref="Initial_Fiber_Content" />
+          </Curve> 
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ANISO_3_PERMEABILITY">
+      <Metadata>
+        <Name>Permeability, 3rd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="AREA"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(Vf)">
+            <Attribute IDref="Fiber_Content"/>
+          </Curve> 
+		   <Curve Label="F(Shear Angle, Vf0)">
+            <ParameterAxis IDref="Shear_Angle" />
+            <ParameterFixed IDref="Initial_Fiber_Content" />
+          </Curve> 
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_2_THERMAL_CONDUCTIVITY">
+      <Metadata>
+        <Name>Conductivity, 2nd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_3_THERMAL_CONDUCTIVITY">
+      <Metadata>
+        <Name>Conductivity, 3rd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <!--<Attribute ID="Thermal_Conductivity_Angle">
+      <Metadata>
+        <Name>Conductivity Angle</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ANGLE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>-->
+    <Attribute ID="ResinKinetic_IsoConvertion_C">
+      <Metadata>
+        <Name>C</Name>
+        <Description>C</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="C(alpha)">
+            <Attribute IDref="ALPHA"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="ResinKinetic_IsoConvertion_E">
+      <Metadata>
+        <Name>E/R</Name>
+        <Description>E/R</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="E/R(alpha)">
+            <Attribute IDref="ALPHA"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Kinetic_IsoConvertion_C">
+      <Metadata>
+        <Name>C</Name>
+        <Description>C</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+         <Dependencies>
+            <Curve Label="C(alpha)">
+               <Attribute IDref="ALPHA"/>
+            </Curve>
+         </Dependencies>
+      </Float>
+    </Attribute>
+	<Attribute ID="Kinetic_IsoConvertion_E">
+      <Metadata>
+        <Name>E/R</Name>
+        <Description>E/R</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+         <Dependencies>
+            <Curve Label="E/R(alpha)">
+               <Attribute IDref="ALPHA"/>
+            </Curve> 
+         </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TEMP">
+      <Metadata>
+        <Name>Temperature</Name>
+        <Description>Temperature</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="STRAIN">
+      <Metadata>
+        <Name>Strain</Name>
+        <Description>Strain</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ENGINEERING_STRAIN">
+      <Metadata>
+        <Name>Eng. Strain</Name>
+        <Description>Eng. Strain</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="STRAIN_RATE">
+      <Metadata>
+        <Name>Strain Rate</Name>
+        <Description>Strain Rate</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="STRESS_STRAIN">
+      <Metadata>
+        <Name>Stress-strain</Name>
+        <Description>Stress-strain</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>    
+    <Attribute ID="CURVATURE">
+      <Metadata>
+        <Name>Curvature</Name>
+        <Description>Curvature</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ALPHA">
+      <Metadata>
+        <Name>Degree of Cure</Name>
+        <Description>Degree_of_Cure</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="TIME">
+      <Metadata>
+        <Name>Time</Name>
+        <Description>Time</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Material_Age">
+      <Metadata>
+        <Name>Material Age</Name>
+        <Description>Material_Age</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fiber_Content">
+      <Metadata>
+        <Name>Fiber Content</Name>
+        <Description>Fiber_Content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>   
+	<Attribute ID="Initial_Fiber_Content">
+      <Metadata>
+        <Name>Initial Fiber Content</Name>
+        <Description>Initial_Fiber_Content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute> 
+
+	<Attribute ID="Shear_Angle">
+      <Metadata>
+        <Name>Shear Angle</Name>
+        <Description>Shear Angle</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    
+    <Attribute ID="Stress-Strain Tension">
+      <Metadata>
+        <Name>Tension</Name>
+        <Description>Tension Curve</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Eng. Stress-strain curve">
+            <Attribute IDref="ENGINEERING_STRAIN"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    
+    <Attribute ID="Stress-Strain Compression">
+      <Metadata>
+        <Name>Compression</Name>
+        <Description>Compression Curve</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Eng. Stress-strain curve">
+            <Attribute IDref="ENGINEERING_STRAIN"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    
+    <Attribute ID="mat_short_name">
+      <Metadata>
+        <Name>Short Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_other_name">
+      <Metadata>
+        <Name>Other Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>        
+    <Attribute ID="mat_source">
+      <Metadata>
+        <Name>Source</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_analysis_type">
+      <Metadata>
+        <Name>Analysis Type</Name>
+      </Metadata>
+      <String/>
+    </Attribute>    
+    <Attribute ID="mat_reason_to_modify">
+      <Metadata>
+        <Name>Reason To Modify</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_version_info">
+      <Metadata>
+        <Name>Version Info</Name>
+      </Metadata>
+      <String/>
+    </Attribute>   
+    <Attribute ID="Material_type">
+      <Metadata>
+        <Name>Material Type</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="CoreType">
+      <Metadata>
+        <Name>Core Type</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Isotropic Core"/>
+        <ChoiceItem Name="Orthotropic Core"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="MoldType">
+      <Metadata>
+        <Name>Mold Type</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Isotropic Mold"/>
+        <ChoiceItem Name="Orthotropic Mold"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="DefineRTMCoreType">
+      <Metadata>
+        <Name>Core Type</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Isotropic Core"/>
+        <ChoiceItem Name="Orthotropic Core"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="DefineRTMMoldType">
+      <Metadata>
+        <Name>Mold Type</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Isotropic Mold"/>
+        <ChoiceItem Name="Orthotropic Mold"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="FORM_Fiber_Content">
+      <Metadata>
+        <Name>Fiber Content</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Distorotion_Fiber_Content">
+      <Metadata>
+        <Name>Fiber Content</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Distorotion_Knock_Down_Factor">
+      <Metadata>
+        <Name>Knockdown factor</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ReinforcementArchitecture">
+      <Metadata>
+        <Name>Reinforcement</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="UD"/>
+        <ChoiceItem Name="Fabric"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="FormMembraneMechYoungsModulus">
+      <Metadata>
+        <Name>Young's modulus</Name>
+        <Description>Young's modulus</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MATERIAL_MODULUS"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FormMembraneMechPoissonsRatio">
+      <Metadata>
+        <Name>Poisson's ratio</Name>
+        <Description>Poisson's ratio</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FormMembraneMechDensity">
+      <Metadata>
+        <Name>Density</Name>
+        <Description>Density</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute> 
+    <Attribute ID="PlasticStrain">
+      <Metadata>
+        <Name>Plastic Strain</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>    
+    <Attribute ID="FormMembraneMechHardening">
+      <Metadata>
+        <Name>Hardening curve</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="STRESS"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Strain rate dependent (look-up table)">
+            <ParameterAxis IDref="PlasticStrain"/>
+            <ParameterFixed IDref="STRAIN_RATE"/>
+          </Curve>
+          <Curve Label="Temperature dependent (look-up table)">
+            <ParameterAxis IDref="PlasticStrain"/>
+            <ParameterFixed IDref="TEMP"/>
+          </Curve>
+          <Curve Label="Strain rate and temperature dependent (look-up table)">
+            <ParameterAxis IDref="PlasticStrain"/>
+            <ParameterFixed IDref="STRAIN_RATE"/>
+            <ParameterFixed IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="KineticTemperatureInput">
+      <Metadata>
+        <Name>Temperature Input</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Range"/>
+        <ChoiceItem Name="Table"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="KineticTemperatureMax">
+      <Metadata>
+        <Name>Temperature Max</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="KineticTemperatureMin">
+      <Metadata>
+        <Name>Temperature Min</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="KineticTimeMax">
+      <Metadata>
+        <Name>Time</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="KineticCure">
+      <Metadata>
+        <Name>Kinetic Cure</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T,t)">
+            <ParameterAxis IDref="TIME" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="KineticCureRate">
+      <Metadata>
+        <Name>Kinetic Curing Rate</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T,t)">
+            <ParameterAxis IDref="TIME" />
+            <ParameterFixed IDref="TEMP" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="KineticTemperatureStep">
+      <Metadata>
+        <Name>Temperature Step</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="KineticTemperatureTable">
+      <Metadata>
+        <Name>Temperature(K)</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Kinetic_Data_Table">
+      <Metadata>
+        <Name>Temperature Data</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Table">
+            <Attribute IDref="KineticTemperatureTable"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="UserDefinedCFuntionPath">
+      <Metadata>
+        <Name>C Function File Path</Name>
+      </Metadata>
+      <FILE Filters="c Source Files|*.c|" DefaultExtension="*.c"/>
+    </Attribute>
+  </AttributeCatalog>
+  <TableCatalog>
+    <TableType ID="Visual_Composite">
+      <Metadata>
+        <Name>Visual Composite</Name>
+      </Metadata>
+      <Model ID="CompositeModel">
+        <Metadata>
+          <Name>Composite Model</Name>
+        </Metadata>
+        <SubModelSequence Label="Composite Model">
+          <Model ID="RTM_General">
+            <Metadata>
+              <Name>General</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfDomainIs IDref="Visual-RTM" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="PlyType"/>
+              <Attribute Condition="PlyType == Adhesive || PlyType == Prepreg" IDref="Resin_Density"/>
+              <Attribute Condition="PlyType == Prepreg" IDref="Density">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Change Name</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateDensityPropertyNames</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Density"/>
+            </AttribSequence>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Mold" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="DefineRTMMoldType">
+              <InputData>
+                <DataGenerator>
+                  <Label>Lable_Update_Composite_CoreType</Label>
+                  <API>
+                    <LibraryName>ESIMTXCompute</LibraryName>
+                    <FunctionName>UpdateMatPropType</FunctionName>
+                  </API>
+                </DataGenerator>
+              </InputData>
+              </Attribute>
+              <Attribute IDref="Density"/>
+            </AttribSequence>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Density">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Lable_Update_RTM_ResinDensity</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateResinDensity</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>            
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Core" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="DefineRTMCoreType">
+              <InputData>
+                <DataGenerator>
+                  <Label>Lable_Update_Composite_CoreType</Label>
+                  <API>
+                    <LibraryName>ESIMTXCompute</LibraryName>
+                    <FunctionName>UpdateMatPropType</FunctionName>
+                  </API>
+                </DataGenerator>
+              </InputData>
+              </Attribute>
+              <Attribute IDref="Core_Density"/>
+            </AttribSequence>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Dynamic_viscosity"/>
+            </AttribSequence>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Permeability"/>
+              <Attribute IDref="MatmlProp_ANISO_2_PERMEABILITY"/>
+              <Attribute IDref="MatmlProp_ANISO_3_PERMEABILITY"/>
+              <Attribute IDref="Permeability_Angle"/>
+            </AttribSequence>
+            <SubModelSequence Label="Compressibility Model">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              </Cardinality>              
+              <Model ID="Compressibilty_Model">
+                <Metadata>
+                  <Name>Compressibilty</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Compress_Fiber_Content"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>            
+          </Model>
+          <Model ID="Distortion_General">
+            <Metadata>
+              <Name>General</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Fiber" ThenValueIs="1..1"/>
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+                <IfInClass IDref="Core" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Density">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Lable_Update_Dist_PlyDensity</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdatePlyDensity</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <AttribSequence Label="General Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Dist_Gen_Resin_Density">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Lable_Update_Dist_ResinDensity</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateResinDensity</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <SubModelSequence Label="Fiber Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Model ID="Distortion_rein_fiber_reference">
+                <Metadata>
+                  <Name> </Name>
+                </Metadata>
+                <Constituents>
+                  <RecGroup GroupID="rein_resin_selection" Name="Select Resin">
+                    <SelectRec>
+                      <Cardinality Value="1..1"/>
+                      <ClassFilter>
+                        <AllowList>
+                          <ClassIDref>Resin</ClassIDref>
+                        </AllowList>
+                      </ClassFilter>
+                    </SelectRec>
+                  </RecGroup>
+                  <RecGroup GroupID="rein_fiber_selection" Name="Select Fiber">
+                    <SelectRec>
+                      <Cardinality Value="1..1"/>
+                      <ClassFilter>
+                        <AllowList>
+                          <ClassIDref>Fiber</ClassIDref>
+                        </AllowList>
+                      </ClassFilter>
+                    </SelectRec>
+                  </RecGroup>
+                </Constituents>
+              </Model>
+            </SubModelSequence>
+            <AttribSequence Label="real parameters">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Distorotion_Fiber_Content"/>
+            </AttribSequence>
+            <AttribSequence Label="reinforcement architecture">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="ReinforcementArchitecture"/>
+              <Attribute Condition="ReinforcementArchitecture == Fabric" IDref="Distorotion_Knock_Down_Factor"/>
+            </AttribSequence>            
+            <SubModelSequence Label="LaminaCharacterizationMacro">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>              
+              <Model ID="LaminaCharacterizationMacro">
+                <Metadata/>
+                <DataGenerator>
+                  <Label>Compute properties...</Label>
+                  <API>
+                    <LibraryName>VCompUtils</LibraryName>
+                    <FunctionName>ExecuteLaminaCharacterizationMacro</FunctionName>
+                  </API>
+                </DataGenerator>
+              </Model>
+            </SubModelSequence>   
+          </Model>
+          <Model ID="FORM_General">
+            <Metadata>
+              <Name>General</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfDomainIs IDref="Visual-Form" ThenValueIs="1..1"/>
+              <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="Form Material Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="param_Material_law">
+                <InputData>
+                  <DataGenerator>
+                    <Label>UpdateInitialAngleBasedOnMaterialLaw</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>FormInitialAngleBasedOnMaterialLaw</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="FORM_Fiber_Content"/>
+              <Attribute IDref="Density"/>
+              <Attribute IDref="ALPHA2"/>
+            </AttribSequence>
+            <SubModelSequence Label="Form Properties (Sub Model Sequence)">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Model ID="form_thickness">
+                <Metadata>
+                  <Name>Thickness</Name>
+                </Metadata>
+                <AttribSequence Label="Form Thickness Properties">
+                  <Attribute IDref="param_InitialThickness"/>
+                  <Attribute IDref="param_Thickness_Dependency"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="form_fiber_direction_1">
+                <Metadata>
+                  <Name>Fiber direction 1</Name>
+                </Metadata>
+                <AttribSequence>
+                  <Attribute IDref="TENSILE_FIBER1"/>
+                  <Attribute IDref="BENDING_FIBER1"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="form_fiber_direction_2">
+                <Metadata>
+                  <Name>Fiber direction 2</Name>
+                </Metadata>
+                <AttribSequence>
+                  <Attribute IDref="TENSILE_FIBER2"/>
+                  <Attribute IDref="BENDING_FIBER2"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="form_in_plane_shear">
+                <Metadata>
+                  <Name>In-plane Shear</Name>
+                </Metadata>
+                <AttribSequence>
+                  <Attribute IDref="PLANE_SHEAR"/>
+                </AttribSequence>
+              </Model>
+              <!--<Model ID="form_viscosity">
+                <Metadata>
+                  <Name>Viscosity</Name>
+                </Metadata>
+                <AttribSequence>
+                  <Attribute IDref="param_Viscosity"/>
+                  <Attribute Condition="param_Viscosity == Const." IDref="param_ViscosityNu"/>
+                  <Attribute Condition="param_Viscosity == Power Law" IDref="param_Zeta_n"/>
+                  <Attribute Condition="param_Viscosity == Power Law" IDref="param_Zeta_12"/>
+                  <Attribute Condition="param_Viscosity == Power Law" IDref="param_dZeta_12_by_dt"/>
+                  <Attribute Condition="param_Viscosity == Power Law" IDref="param_m1"/>
+                  <Attribute Condition="param_Viscosity == Power Law" IDref="param_T0"/>
+                  <Attribute Condition="param_Viscosity == Power Law" IDref="param_mn"/>
+                  <Attribute Condition="param_Viscosity == Cross Equation" IDref="param_A_dash"/>
+                  <Attribute Condition="param_Viscosity == Cross Equation" IDref="param_B_dash"/>
+                  <Attribute Condition="param_Viscosity == Cross Equation" IDref="param_m"/>
+                  <Attribute Condition="param_Viscosity == Cross Equation" IDref="param_A_dash_dash"/>
+                  <Attribute Condition="param_Viscosity == Cross Equation" IDref="param_B_dash_dash"/>
+                  <Attribute Condition="param_Viscosity == Power Law || param_Viscosity == Cross Equation" IDref="param_T_option"/>
+                  <Attribute Condition="param_T_option == 1" IDref="param_T"/>
+                </AttribSequence>
+              </Model>-->              
+            </SubModelSequence>            
+          </Model>
+          <Model ID="composite_ply_glassy">
+            <Metadata>
+              <Name>Glassy</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="real parameters">
+              <Attribute IDref="TensileYoungsModulus1"/>
+              <Attribute IDref="TensileYoungsModulus2"/>
+              <Attribute IDref="TensileYoungsModulus3"/>
+              <Attribute IDref="TensilePoissonsRatio12"/>
+              <Attribute IDref="TensilePoissonsRatio13"/>
+              <Attribute IDref="TensilePoissonsRatio23"/>
+              <Attribute IDref="TensileShearModulus12"/>
+              <Attribute IDref="TensileShearModulus13"/>
+              <Attribute IDref="TensileShearModulus23"/>
+              <Attribute IDref="CoefThermalExpansion1"/>
+              <Attribute IDref="CoefThermalExpansion2"/>
+              <Attribute IDref="CoefThermalExpansion3"/>
+              <Attribute IDref="Cofchemicalshrinkage1"/>
+              <Attribute IDref="Cofchemicalshrinkage2"/>
+              <Attribute IDref="Cofchemicalshrinkage3"/>
+            </AttribSequence>
+          </Model>
+          <Model ID="composite_ply_rubbery">
+          <Metadata>
+            <Name>Rubbery</Name>
+          </Metadata>
+          <Cardinality Value="1..1">
+            <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+            <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+          </Cardinality>
+          <AttribSequence Label="real parameters">
+            <Attribute IDref="RubberyTensileYoungsModulus1"/>
+            <Attribute IDref="RubberyTensileYoungsModulus2"/>
+            <Attribute IDref="RubberyTensileYoungsModulus3"/>
+            <Attribute IDref="RubberyTensilePoissonsRatio12"/>
+            <Attribute IDref="RubberyTensilePoissonsRatio13"/>
+            <Attribute IDref="RubberyTensilePoissonsRatio23"/>
+            <Attribute IDref="RubberyTensileShearModulus12"/>
+            <Attribute IDref="RubberyTensileShearModulus13"/>
+            <Attribute IDref="RubberyTensileShearModulus23"/>
+            <Attribute IDref="Rubberycofthermalexpansion1"/>
+            <Attribute IDref="Rubberycofthermalexpansion2"/>
+            <Attribute IDref="Rubberycofthermalexpansion3"/>
+            <Attribute IDref="Rubberycofchemicalshrinkage1"/>
+            <Attribute IDref="Rubberycofchemicalshrinkage2"/>
+            <Attribute IDref="Rubberycofchemicalshrinkage3"/>
+          </AttribSequence>
+        </Model>
+          <Model ID="composite_ply_chemical">
+            <Metadata>
+              <Name>Chemical</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="combo parameters">
+              <Attribute IDref="Degreeofcureatgelation"/>
+              <Attribute IDref="glass_transition_temperature_options"/>
+              <Attribute Condition="glass_transition_temperature_options == Constant" IDref="DistortionChemicalGlasstransitiontemperature"/>
+              <Attribute Condition="glass_transition_temperature_options == Di Benedetto" IDref="Tg0"/>
+              <Attribute Condition="glass_transition_temperature_options == Di Benedetto" IDref="Tginf"/>
+              <Attribute Condition="glass_transition_temperature_options == Di Benedetto" IDref="Lambda"/>
+            </AttribSequence>
+          </Model>
+          <Model ID="composite_resin_glassy">
+            <Metadata>
+              <Name>Glassy</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="real parameters">
+              <Attribute IDref="ResinGlassyTensileYoungsModulus">
+                <InputData>
+                  <DataGenerator>
+                    <Label>UpdateRubberyTensileYoungsModulus</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>ComputeRubberyPropertiesOfResin</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+                </Attribute>
+              <Attribute IDref="ResinGlassyPoissonsRatio">
+                <InputData>
+                  <DataGenerator>
+                    <Label>UpdateRubberyPoissonsRatio</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>ComputeRubberyPropertiesOfResin</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="ResinGlassyShearModulus">
+                <InputData>
+                  <DataGenerator>
+                    <Label>UpdateRubberyShearModulus</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>ComputeRubberyPropertiesOfResin</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="ResinGlassyCoefThermalExpansion">
+                <InputData>
+                  <DataGenerator>
+                    <Label>UpdateRubberyCoefThermalExpansion</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>ComputeRubberyPropertiesOfResin</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="AutoComputeRubberyProperties">
+                <InputData>
+                  <DataGenerator>
+                    <Label>UpdateRubberyCoefThermalExpansion</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>ComputeRubberyPropertiesOfResin</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="GlassyChemicalShrinkage"/>
+            </AttribSequence>
+          </Model>          
+          <Model ID="composite_resin_rubbery">
+            <Metadata>
+              <Name>Rubbery</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="real parameters">
+              <Attribute IDref="ResinRubberyTensileYoungsModulus"/>
+              <Attribute IDref="ResinRubberyPoissonsRatio"/>
+              <Attribute IDref="ResinRubberyShearModulus"/>
+              <Attribute IDref="ResinRubberyCoefThermalExpansion"/>
+              <Attribute IDref="RubberyChemicalShrinkage"/>
+            </AttribSequence>
+          </Model>
+          <Model ID="composite_resin_chemical">
+            <Metadata>
+              <Name>Chemical</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="resin chemical parameters">
+              <Attribute IDref="ResinChemicalDegreeofcureatgelation"/>
+              <Attribute IDref="Resin_glass_transition_temperature_options"/>
+              <Attribute Condition="Resin_glass_transition_temperature_options == Constant" IDref="ResinChemicalGlasstransitiontemperature"/>
+              <Attribute Condition="Resin_glass_transition_temperature_options == Di Benedetto" IDref="Resin_Tg0"/>
+              <Attribute Condition="Resin_glass_transition_temperature_options == Di Benedetto" IDref="Resin_Tginf"/>
+              <Attribute Condition="Resin_glass_transition_temperature_options == Di Benedetto" IDref="Resin_Lambda"/>              
+            </AttribSequence>
+          </Model>          
+          <Model ID="composite_core_properties">
+            <Metadata>
+              <Name>Core Properties</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Core" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="real parameters">
+              <Attribute IDref="CoreType">
+              <InputData>
+                <DataGenerator>
+                  <Label>Lable_Update_Composite_CoreType</Label>
+                  <API>
+                    <LibraryName>ESIMTXCompute</LibraryName>
+                    <FunctionName>UpdateMatPropType</FunctionName>
+                  </API>
+                </DataGenerator>
+              </InputData>
+              </Attribute>
+              <Attribute Condition="CoreType == Isotropic Core" IDref="CoreTensileYoungsModulus"/>
+              <Attribute Condition="CoreType == Isotropic Core" IDref="CorePoissonsRatio"/>
+              <Attribute Condition="CoreType == Isotropic Core" IDref="CoreShearModulus"/>
+              <Attribute Condition="CoreType == Isotropic Core" IDref="CoreCoefThermalExpansion"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensileYoungsModulus1"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensileYoungsModulus2"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensileYoungsModulus3"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensilePoissonsRatio12"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensilePoissonsRatio13"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensilePoissonsRatio23"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensileShearModulus12"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensileShearModulus13"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreTensileShearModulus23"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreCoefThermalExpansion1"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreCoefThermalExpansion2"/>
+              <Attribute Condition="CoreType == Orthotropic Core" IDref="CoreCoefThermalExpansion3"/>
+            </AttribSequence>
+          </Model>
+          <Model ID="composite_mold_properties">
+            <Metadata>
+              <Name>Mold Properties</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Mold" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="real parameters">
+              <Attribute IDref="MoldType"/>
+              <Attribute Condition="MoldType == Isotropic Mold" IDref="MoldTensileYoungsModulus"/>
+              <Attribute Condition="MoldType == Isotropic Mold" IDref="MoldPoissonsRatio"/>
+              <Attribute Condition="MoldType == Isotropic Mold" IDref="MoldShearModulus"/>
+              <Attribute Condition="MoldType == Isotropic Mold" IDref="MoldCoefThermalExpansion"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensileYoungsModulus1"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensileYoungsModulus2"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensileYoungsModulus3"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensilePoissonsRatio12"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensilePoissonsRatio13"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensilePoissonsRatio23"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensileShearModulus12"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensileShearModulus13"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldTensileShearModulus23"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldCoefThermalExpansion1"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldCoefThermalExpansion2"/>
+              <Attribute Condition="MoldType == Orthotropic Mold" IDref="MoldCoefThermalExpansion3"/>
+            </AttribSequence>
+          </Model>
+          <Model ID="composite_fiber_properties">
+            <Metadata>
+              <Name>Fiber Properties</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Fiber" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-SYSTUS" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="real parameters">
+              <Attribute IDref="FiberYoungsModulusInLengthDirection"/>
+              <Attribute IDref="FiberYoungsModulusInTransverseDirection"/>
+              <Attribute IDref="FiberPoissonsRatioInLengthDirection"/>
+              <Attribute IDref="FiberPoissonsRatioInTransverseDirection"/>
+              <Attribute IDref="FiberShearModulusInLengthDirection"/>
+              <Attribute IDref="FiberShearModulusInTransverseDirection"/>
+              <Attribute IDref="FiberCoefThermalExpansionInLengthDirection"/>
+              <Attribute IDref="FiberCoefThermalExpansionInTransverseDirection"/>
+            </AttribSequence>
+          </Model>          
+          <!--<Model ID="form_advanced">
+            <Metadata>
+              <Name>Advanced</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-Form" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence>
+              <Attribute IDref="param_EnableDic"/>
+              <Attribute Condition="param_EnableDic == 1" IDref="param_EnableDic_a0"/>
+              <Attribute Condition="param_EnableDic == 1" IDref="param_EnableDic_b0"/>
+              <Attribute Condition="param_EnableDic == 1" IDref="param_EnableDic_w0"/>
+              <Attribute Condition="param_EnableDic == 1" IDref="param_EnableDic_Phi"/>
+              <Attribute IDref="param_SqueezeFlow"/>
+              <Attribute IDref="param_SRFIL"/>
+            </AttribSequence>
+          </Model>-->
+          <Model ID="RTM_Thermal">
+            <Metadata>
+              <Name>Thermal</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfDomainIs IDref="Visual-RTM" ThenValueIs="1..1"/>
+            </Cardinality>            
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Thermal_conductivity">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Change Name</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateConductivityPropertyNames</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Mold" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute Condition="DefineRTMMoldType == Isotropic Mold" IDref="Thermal_conductivity" Label="Conductivity"/>
+              <Attribute Condition="DefineRTMMoldType == Orthotropic Mold" IDref="Thermal_conductivity" Label="Conductivity, 1st principal axis"/>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Thermal_conductivity">
+                <InputData>
+                  <Dataset>
+                    <Dependencies>
+                      <SimpleValue Label="Const."/>
+                      <Curve Label="F(T)">
+                        <Attribute IDref="TEMP"/>
+                      </Curve>
+                      <Curve Label="F(T,alpha)">
+                        <ParameterAxis IDref="ALPHA" />
+                        <ParameterFixed IDref="TEMP" />
+                      </Curve>
+                      <Function Label="Function">
+                        <Attribute IDref="TIME"/>
+                      </Function>
+                    </Dependencies>
+                  </Dataset>
+                  <DataGenerator>
+                    <Label>Change Name</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateConductivityPropertyNames</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="MatmlProp_2_THERMAL_CONDUCTIVITY"/>
+              <Attribute IDref="MatmlProp_3_THERMAL_CONDUCTIVITY"/>
+              <Attribute IDref="Thermal_Conductivity_Angle"/>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Mold" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute Condition="DefineRTMMoldType == Orthotropic Mold" IDref="MatmlProp_2_THERMAL_CONDUCTIVITY"/>
+              <Attribute Condition="DefineRTMMoldType == Orthotropic Mold" IDref="MatmlProp_3_THERMAL_CONDUCTIVITY"/>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute Condition="PlyType == Adhesive || PlyType == Prepreg" IDref="Resin_Specific_Heat">
+                <InputData>
+                  <Dataset>
+                    <Dependencies>
+                      <SimpleValue Label="Const."/>
+                      <Curve Label="F(T)">
+                        <Attribute IDref="TEMP"/>
+                      </Curve>
+                      <Curve Label="F(T,alpha)">
+                        <ParameterAxis IDref="ALPHA" />
+                        <ParameterFixed IDref="TEMP" />
+                      </Curve>
+                      <Function Label="Function">
+                        <Attribute IDref="TIME"/>
+                      </Function>
+                    </Dependencies>
+                  </Dataset>
+                  <DataGenerator>
+                    <Label>Change Name</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateResinSpecificHeatPropertyNames</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute Condition="PlyType == Adhesive" IDref="Resin_Thermal_conductivity"/>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+              </Cardinality>
+              
+              <Attribute Condition="PlyType == Prepreg" IDref="Specific_heat_capacity">
+                <InputData>
+                  <Dataset>
+                    <Dependencies>
+                      <SimpleValue Label="Const."/>
+                      <Curve Label="F(T)">
+                        <Attribute IDref="TEMP"/>
+                      </Curve>
+                    </Dependencies>
+                  </Dataset>
+                  <DataGenerator>
+                    <Label>Change Name</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateSpecificHeatPropertyNames</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute Condition="PlyType == Reinforcement-Resin || PlyType == Prepreg"  IDref="Thermal_conductivity">
+                <InputData>
+                  <Dataset>
+                    <Dependencies>
+                      <SimpleValue Label="Const."/>
+                      <Curve Label="F(T)">
+                        <Attribute IDref="TEMP"/>
+                      </Curve>
+                      <Curve Label="F(T,alpha)">
+                        <ParameterAxis IDref="ALPHA" />
+                        <ParameterFixed IDref="TEMP" />
+                      </Curve>
+                      <Function Label="Function">
+                        <Attribute IDref="TIME"/>
+                      </Function>
+                    </Dependencies>
+                  </Dataset>
+                  <DataGenerator>
+                    <Label>Change Name</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateConductivityPropertyNames</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute Condition="PlyType == Reinforcement-Resin || PlyType == Prepreg" IDref="MatmlProp_2_THERMAL_CONDUCTIVITY">
+                <InputData>
+                  <Dataset>
+                    <Dependencies>
+                      <SimpleValue Label="Const."/>
+                      <Curve Label="F(T)">
+                        <Attribute IDref="TEMP"/>
+                      </Curve>
+                      <Curve Label="F(T,alpha)">
+                        <ParameterAxis IDref="ALPHA" />
+                        <ParameterFixed IDref="TEMP" />
+                      </Curve>
+                      <Function Label="Function">
+                        <Attribute IDref="TIME"/>
+                      </Function>
+                    </Dependencies>
+                  </Dataset>
+                </InputData>
+              </Attribute>
+              <Attribute Condition="PlyType == Reinforcement-Resin || PlyType == Prepreg" IDref="MatmlProp_3_THERMAL_CONDUCTIVITY">
+                <InputData>
+                  <Dataset>
+                    <Dependencies>
+                      <SimpleValue Label="Const."/>
+                      <Curve Label="F(T)">
+                        <Attribute IDref="TEMP"/>
+                      </Curve>
+                      <Curve Label="F(T,alpha)">
+                        <ParameterAxis IDref="ALPHA" />
+                        <ParameterFixed IDref="TEMP" />
+                      </Curve>
+                      <Function Label="Function">
+                        <Attribute IDref="TIME"/>
+                      </Function>
+                    </Dependencies>
+                  </Dataset>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Core" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute Condition="DefineRTMCoreType == Isotropic Core" IDref="Core_Thermal_conductivity" Label="Conductivity"/>
+              <Attribute Condition="DefineRTMCoreType == Orthotropic Core" IDref="Core_Thermal_conductivity" Label="Conductivity, 1st principal axis"/>
+              <Attribute Condition="DefineRTMCoreType == Orthotropic Core" IDref="CoreMatmlProp_2_THERMAL_CONDUCTIVITY"/>
+              <Attribute Condition="DefineRTMCoreType == Orthotropic Core" IDref="CoreMatmlProp_3_THERMAL_CONDUCTIVITY"/>
+              <Attribute IDref="Core_Specific_heat_capacity"/>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+                <IfInClass IDref="Mold" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Specific_heat_capacity"/>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Specific_heat_capacity">
+                <InputData>
+                  <Dataset>
+                    <Dependencies>
+                      <SimpleValue Label="Const."/>
+                      <Curve Label="F(T)">
+                        <Attribute IDref="TEMP"/>
+                      </Curve>
+                      <Curve Label="F(T,alpha)">
+                        <ParameterAxis IDref="ALPHA" />
+                        <ParameterFixed IDref="TEMP" />
+                      </Curve>
+                      <Function Label="Function">
+                        <Attribute IDref="TIME"/>
+                      </Function>
+                    </Dependencies>
+                  </Dataset>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+          </Model>
+          <Model ID="FORM_Thermal">
+            <Metadata>
+              <Name>Thermal</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfDomainIs IDref="Visual-Form" ThenValueIs="1..1"/>              
+              <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="Form Thermal Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="param_DissipationFactor"/>
+              <Attribute IDref="param_ThermalDensity"/>
+              <Attribute IDref="FORM_Thermal_conductivity"/>
+              <!--<Attribute IDref="param_Enthalpy_Defn_Type"/>
+              <Attribute Condition="param_Enthalpy_Defn_Type == Cp and Href" IDref="FORM_Specific_heat_capacity"/>-->
+              <Attribute IDref="FORM_Specific_heat_capacity"/>
+              <!--<Attribute Condition="param_Enthalpy_Defn_Type == Cp and Href" IDref="param_EnthalpyReference"/>
+              <Attribute Condition="param_Enthalpy_Defn_Type == Enthalpy" IDref="param_Enthalpy"/>-->
+              <!-- <Attribute IDref="param_Enthalpy"/> -->
+            </AttribSequence>
+          </Model>
+          <Model ID="FORM_Membrane_Mechanical">
+            <Metadata>
+              <Name>Mechanical</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfDomainIs IDref="Visual-Form" ThenValueIs="1..1"/>
+              <IfInClass IDref="Membrane" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="Membrane Mechanical Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Membrane" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="FormMembraneMechYoungsModulus"/>
+              <Attribute IDref="FormMembraneMechPoissonsRatio"/>
+              <Attribute IDref="FormMembraneMechDensity"/>
+            </AttribSequence>
+          </Model>
+          <Model ID="FORM_Membrane_Hardening">
+            <Metadata>
+              <Name>Hardening</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfDomainIs IDref="Visual-Form" ThenValueIs="1..1"/>
+              <IfInClass IDref="Membrane" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="Membrane Hardening Properties">
+              <Attribute IDref="FormMembraneMechHardening"/>
+            </AttribSequence>
+            </Model>
+           <Model ID="RTM_Chemical">
+              <Metadata>
+                 <Name>Chemical</Name>
+              </Metadata>
+              <Cardinality Value="1..1">
+                 <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+                 <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+                 <IfDomainIs IDref="Visual-RTM" ThenValueIs="1..1"/>
+              </Cardinality>
+              <AttribSequence Label="Chemical Properties">
+                 <Cardinality Value="0..0">
+                    <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+                 </Cardinality>
+                 <Attribute IDref="Enthalpy"/>
+                 <Attribute IDref="Kinetic"/>
+              </AttribSequence>
+              <AttribSequence Label="Chemical Properties">
+                 <Cardinality Value="0..0">
+                    <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+                 </Cardinality>
+                 <Attribute Condition="PlyType == Adhesive || PlyType == Prepreg" IDref="ResinEnthalpy"/>
+                 <Attribute Condition="PlyType == Adhesive || PlyType == Prepreg" IDref="ResinKinetic"/>
+              </AttribSequence>
+              <SubModelSequence  Label = "IsoConversionModel">
+                 <Cardinality Value="0..0">
+                   <IfInClass IDref="Ply" ThenValueIs="1..1"/>
+                 </Cardinality>
+                 <Model  Condition="PlyType == Adhesive || PlyType == Prepreg"   ID="IsoConversionModel">
+                    <Metadata>
+                       <Name>IsoConversion Kinetic Model</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="ResinKinetic_IsoConvertion_C"/>
+                      <Attribute IDref="ResinKinetic_IsoConvertion_E"/>
+                    </AttribSequence>
+                 </Model>
+              </SubModelSequence>
+             <SubModelSequence  Label = "IsoConversionModel">
+               <Cardinality Value="0..0">
+                    <IfInClass IDref="Resin" ThenValueIs="1..1"/>
+                 </Cardinality>
+                 <Model ID="IsoConversionModel">
+                    <Metadata>
+                       <Name>IsoConversion Kinetic Model</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                       <Attribute IDref="Kinetic_IsoConvertion_C"/>
+                       <Attribute IDref="Kinetic_IsoConvertion_E"/>
+                    </AttribSequence>
+                 </Model>
+               <Model ID="KineticEvolutionModel">
+                 <Metadata>
+                   <Name>Display Kinetics</Name>
+                 </Metadata>
+                 <AttribSequence Label="">
+                   <Attribute IDref="UserDefinedCFuntionPath" Condition="Kinetic == Function"/>
+                   <Attribute IDref="KineticTemperatureInput"/>
+                   <Attribute IDref="KineticTemperatureMin" Condition="KineticTemperatureInput == Range"/>
+                   <Attribute IDref="KineticTemperatureMax" Condition="KineticTemperatureInput == Range"/>
+                   <Attribute IDref="KineticTemperatureStep" Condition="KineticTemperatureInput == Range"/>
+                   <Attribute IDref="KineticTimeMax"/>
+                   <Attribute IDref="Kinetic_Data_Table" Condition="KineticTemperatureInput == Table"/>
+                   <Attribute IDref="KineticTemperatureTable">
+                     <InputData HideIfUndefined="false"/>
+                   </Attribute>
+                   <Attribute IDref="KineticCure"/>
+                   <Attribute IDref="KineticCureRate"/>
+                 </AttribSequence>
+                 <SubModelSequence Label="Kinetic Evolution Plugin">
+                   <Model ID="KineticEvolutionPlugin">
+                     <Metadata/>
+                     <DataGenerator>
+                       <Label>Compute Kinetics</Label>
+                       <Script ValidateFunction="">user_scripts/KineticEvolution.py</Script>
+                     </DataGenerator>
+                   </Model>
+                 </SubModelSequence>
+               </Model>
+              </SubModelSequence>
+           </Model>
+          <Model ID="RTM_Mechanical">
+            <Metadata>
+              <Name>Mechanical</Name>
+            </Metadata>
+            <Cardinality Value="1..1">
+              <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              <IfDomainIs IDref="Visual-RTM" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="Mechanical Properties">
+              <Cardinality Value="0..0">
+                <IfInClass IDref="Reinforcement" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Stress-Strain Tension"/>
+              <Attribute IDref="Stress-Strain Compression"/>
+            </AttribSequence>
+          </Model>
+		  <Model ID="Metadata_Distortion">
+            <Metadata>
+              <Name>Metadata</Name>
+            </Metadata>
+            <AttribSequence Label="Metadata params">
+              <Attribute IDref="mat_name"/>
+              <Attribute IDref="mat_owner_name"/>
+              <Attribute IDref="mat_modified_by"/>
+              <Attribute IDref="mat_last_modified_by"/>
+              <Attribute IDref="mat_last_modified"/>
+              <Attribute IDref="mat_description"/>
+            </AttribSequence>
+          </Model>
+        </SubModelSequence>
+      </Model>
+    </TableType>
+  </TableCatalog>
+</MTXML>

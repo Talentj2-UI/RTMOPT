@@ -25,17 +25,9 @@ namespace CaeResults
         {
             if (string.IsNullOrEmpty(fileName) || !File.Exists(fileName)) return null;
 
-            string cacheFile = Path.Combine(Path.GetDirectoryName(fileName),
-                                            Path.GetFileNameWithoutExtension(fileName) + ".ppmcache");
-
+            string cacheFile = EnsureCache(fileName);
             try
             {
-                if (!IsCacheValid(fileName, cacheFile))
-                    ExportWithPython(fileName, cacheFile);
-
-                if (!File.Exists(cacheFile))
-                    throw new CaeException("Failed to convert ERF/HDF5 results. Ensure Python 3 and h5py are installed (pip install h5py).");
-
                 return ReadCache(fileName, cacheFile);
             }
             catch (CaeException)
@@ -47,6 +39,41 @@ namespace CaeResults
                 throw new CaeException("Failed to read ERF/HDF5 file '" + Path.GetFileName(fileName) + "':" +
                                       Environment.NewLine + ex.Message);
             }
+        }
+
+        /// <summary>
+        /// Read only the mesh (nodes + elements) from an ERF/HDF5 file for model import.
+        /// </summary>
+        public static FeMesh ReadMesh(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName) || !File.Exists(fileName)) return null;
+
+            string cacheFile = EnsureCache(fileName);
+            try
+            {
+                Dictionary<int, int> lookUp;
+                return ReadMeshFromCache(cacheFile, MeshRepresentation.Mesh, out lookUp);
+            }
+            catch (CaeException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                throw new CaeException("Failed to read mesh from ERF/HDF5 file '" + Path.GetFileName(fileName) + "':" +
+                                      Environment.NewLine + ex.Message);
+            }
+        }
+
+        private static string EnsureCache(string fileName)
+        {
+            string cacheFile = Path.Combine(Path.GetDirectoryName(fileName),
+                                            Path.GetFileNameWithoutExtension(fileName) + ".ppmcache");
+            if (!IsCacheValid(fileName, cacheFile))
+                ExportWithPython(fileName, cacheFile);
+            if (!File.Exists(cacheFile))
+                throw new CaeException("Failed to convert ERF/HDF5 results. Ensure Python 3 and h5py are installed (pip install h5py).");
+            return cacheFile;
         }
 
         private static bool IsCacheValid(string hdf5File, string cacheFile)
@@ -205,6 +232,70 @@ namespace CaeResults
             }
         }
 
+        private static FeMesh ReadMeshFromCache(string cacheFile, MeshRepresentation representation,
+                                                out Dictionary<int, int> nodeIdsLookUp)
+        {
+            using (BinaryReader br = new BinaryReader(File.OpenRead(cacheFile)))
+            {
+                string magic = Encoding.ASCII.GetString(br.ReadBytes(8));
+                if (magic != CacheMagic)
+                    throw new CaeException("Invalid ERF cache file (expected " + CacheMagic + ").");
+
+                int nNodes = br.ReadInt32();
+                if (nNodes <= 0) throw new CaeException("ERF cache contains no nodes.");
+
+                Dictionary<int, FeNode> nodes = new Dictionary<int, FeNode>();
+                nodeIdsLookUp = new Dictionary<int, int>();
+                for (int i = 0; i < nNodes; i++)
+                {
+                    int id = br.ReadInt32();
+                    double x = br.ReadSingle();
+                    double y = br.ReadSingle();
+                    double z = br.ReadSingle();
+                    nodes[id] = new FeNode(id, x, y, z);
+                    nodeIdsLookUp[id] = nodeIdsLookUp.Count;
+                }
+
+                int family = br.ReadInt32(); // 1=shell, 2=tetra, 3=hexa, 4=wedge
+                int nElems = br.ReadInt32();
+                if (nElems <= 0) throw new CaeException("ERF cache contains no elements.");
+
+                Dictionary<int, FeElement> elements = new Dictionary<int, FeElement>();
+                for (int i = 0; i < nElems; i++)
+                {
+                    int eid = br.ReadInt32();
+                    int partId = br.ReadInt32();
+                    if (partId <= 0) partId = 1;
+                    int nn = br.ReadInt32();
+                    int[] nids = new int[nn];
+                    for (int k = 0; k < nn; k++) nids[k] = br.ReadInt32();
+
+                    List<int> valid = new List<int>();
+                    foreach (int nid in nids)
+                    {
+                        if (nodes.ContainsKey(nid)) valid.Add(nid);
+                    }
+
+                    if (family == FamilyShell || family == 0)
+                    {
+                        if (valid.Count == 4 && valid[2] == valid[3]) valid.RemoveAt(3);
+                        if (valid.Count == 4 && valid[0] == valid[3]) valid.RemoveAt(3);
+                    }
+
+                    FeElement el = CreateElement(family, eid, partId, valid);
+                    if (el == null) continue;
+                    elements[eid] = el;
+                }
+
+                if (elements.Count == 0)
+                    throw new CaeException("ERF cache contains no valid elements (family=" + family + ").");
+
+                FeMesh mesh = new FeMesh(nodes, elements, representation);
+                mesh.ResetPartsColor();
+                return mesh;
+            }
+        }
+
         private static FeResults ReadCache(string originalFileName, string cacheFile)
         {
             using (BinaryReader br = new BinaryReader(File.OpenRead(cacheFile)))
@@ -244,14 +335,12 @@ namespace CaeResults
                     int[] nids = new int[nn];
                     for (int k = 0; k < nn; k++) nids[k] = br.ReadInt32();
 
-                    // Keep only nodes that exist in the coordinate table
                     List<int> valid = new List<int>();
                     foreach (int nid in nids)
                     {
                         if (nodes.ContainsKey(nid)) valid.Add(nid);
                     }
 
-                    // Shell quads may be stored as degenerate (last node repeated)
                     if (family == FamilyShell || family == 0)
                     {
                         if (valid.Count == 4 && valid[2] == valid[3]) valid.RemoveAt(3);
@@ -330,7 +419,6 @@ namespace CaeResults
                         }
                         else
                         {
-                            // Magnitude / ALL first for vectors; tensors get invariants in Preprocess
                             DataTypeEnum dataType = FOFieldNames.GetDataType(fieldName);
                             bool isTensor = dataType == DataTypeEnum.Tensor ||
                                             (nComp == 6 && (rawName.ToUpperInvariant().Contains("STRESS") ||

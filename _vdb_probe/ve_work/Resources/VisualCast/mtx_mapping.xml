@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MATMLTOMTXML>
+  <Parameters>
+    <Parameter MTXMLID="Density" MatModel="Thermal/StandardDensityModel" MatMLID="MatmlProp_DENSITY" Cast="MASS.rho0" QuikCAST="DmP_Density" CastUnitType="DENSITY"/>
+    <Parameter MTXMLID="InitialDensity" MatModel="Thermal/GasConcDensityModel" Cast="MASS.rho0" CastUnitType="DENSITY"/>
+    <Parameter MTXMLID="GasConcentration" MatModel="Thermal/GasConcDensityModel" Cast="MASS.rho0_gs" CastUnitType="GASCONCENTRATION"/>
+    <Parameter MTXMLID="Dynamic_viscosity" MatModel="Fluid/Fluid_Newtonian" MatMLID="MatmlProp_NEWTONIAN_VISC" Cast="FLUID.MU" QuikCAST="DmP_DynamicViscosity" CastUnitType="VISC"/>
+    <Parameter MTXMLID="Enthalpy" MatModel="Thermal" MatMLID="MatmlProp_ENTHALPHY" Cast="THERM.H" QuikCAST="DmP_GlobVolEnthalpy"  CastUnitType="HEAT"/>
+    <Parameter MTXMLID="Exothermic_burnt_fraction" MatModel="Exothermic" MatMLID="MatmlProp_BURNT_FRACTION" Cast="EXOTHERMIC.burnfra"/>
+    <Parameter MTXMLID="Exothermic_energy" MatModel="Exothermic" MatMLID="MatmlProp_EXOTHERMIC_ENERGY" Cast="EXOTHERMIC.energy" CastUnitType="HEAT"/>
+    <Parameter MTXMLID="Exothermic_ignition_temperature" MatModel="Exothermic" MatMLID="MatmlProp_IGNITION_TEMP" Cast="EXOTHERMIC.igntemp" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Exothermic_power" MatModel="Exothermic" Cast="EXOTHERMIC.power" CastUnitType="VOLHEAT"/>
+    <Parameter MTXMLID="Exothermic_burning_time" MatModel="Exothermic" Cast="EXOTHERMIC.burtime" CastUnitType="TIME"/>
+    <Parameter MTXMLID="Filter_viscosity" MatModel="Filter/Filter_Pressure_Drop" MatMLID="MatmlProp_PRESDROP_VISC_FILTER" Cast="FILTER.mu" CastUnitType="VISC"/>
+    <Parameter MTXMLID="Flow_rate" MatModel="Filter/Filter_Pressure_Drop" MatMLID="MatmlProp_PRESDROP_FR_FILTER" Cast="FILTER.flrate" CastUnitType="VELOCITY"/>
+    <Parameter MTXMLID="Hardening_annealing_temp" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Annealing_Temperature" MatMLID="MatmlProp_ANNEALING_TEMPERATURE" Cast="ANNEAL.T" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Hardening_annealing_temp" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Annealing_Temperature" MatMLID="MatmlProp_ANNEALING_TEMPERATURE" Cast="ANNEAL.T" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Hardening_exponent" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Isotropic/Stress_Elasto_Plastic_Isotropic_Non_Linear" MatMLID="MatmlProp_HARDENING_EXPONENT" Cast="ISOH.hex"/>
+    <Parameter MTXMLID="Hardening_exponent" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Isotropic/Stress_Elasto_ViscoPlastic_Isotropic_Non_Linear" MatMLID="MatmlProp_HARDENING_EXPONENT" Cast="ISOH.hex"/>
+    <Parameter MTXMLID="Kinematic_hardening_param1" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Kinematic" MatMLID="MatmlProp_HARDENING_PARAM1" Cast="KINH.elc_1" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Kinematic_hardening_param1" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Kinematic" MatMLID="MatmlProp_HARDENING_PARAM1" Cast="KINH.elc_1" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Kinematic_hardening_param2" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Kinematic" MatMLID="MatmlProp_HARDENING_PARAM2" Cast="KINH.elc_2"/>
+    <Parameter MTXMLID="Kinematic_hardening_param2" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Kinematic" MatMLID="MatmlProp_HARDENING_PARAM2" Cast="KINH.elc_2"/>
+    <Parameter MTXMLID="Latent_heat_of_fusion" MatModel="Thermal" MatMLID="MatmlProp_LATENT_HEAT" Cast="SOLIDIFY.Lf" QuikCAST="DmP_LatentHeat" CastUnitType="HEAT"/>
+    <Parameter MTXMLID="Length" MatModel="Filter/Filter_Pressure_Drop" MatMLID="MatmlProp_PRESDROP_LN_FILTER" Cast="FILTER.length" CastUnitType="LENGTH"/>
+    <Parameter MTXMLID="Liquidus_temperature" MatModel="Thermal/Thermal_liquidus_solidus" MatMLID="MatmlProp_LIQUIDUS" Cast="SOLIDIFY.Tliq" QuikCAST="DmP_Liquidus" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="MatmlProp_ANISO_2_CONDUCTIVITY" MatModel="Anisotropic/Anisotropic_thermal_conductivity" MatMLID="MatmlProp_ANISO_2_CONDUCTIVITY" CastUnitType="THCOND" Cast="HEAT.Kp2"/>
+    <Parameter MTXMLID="MatmlProp_ANISO_2_PERMEABILITY" MatModel="Anisotropic/Anisotropic_permeability" MatMLID="MatmlProp_ANISO_2_PERMEABILITY" CastUnitType="AREA" Cast="PERM.k2"/>
+    <Parameter MTXMLID="MatmlProp_ANISO_3_CONDUCTIVITY" MatModel="Anisotropic/Anisotropic_thermal_conductivity" MatMLID="MatmlProp_ANISO_3_CONDUCTIVITY" CastUnitType="THCOND" Cast="HEAT.Kp3"/>
+    <Parameter MTXMLID="MatmlProp_ANISO_3_PERMEABILITY" MatModel="Anisotropic/Anisotropic_permeability" MatMLID="MatmlProp_ANISO_3_PERMEABILITY" CastUnitType="AREA" Cast="PERM.k3"/>
+    <Parameter MTXMLID="MatmlProp_HARDENING_TABLE" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Isotropic/Stress_Elasto_Plastic_Isotropic_Table" MatMLID="MatmlProp_HARDENING_TABLE" Cast="ISOH.nta"/>
+    <Parameter MTXMLID="MatmlProp_HARDENING_TABLE" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Isotropic/Stress_Elasto_ViscoPlastic_Isotropic_Table" MatMLID="MatmlProp_HARDENING_TABLE" Cast="ISOH.nta"/>
+    <Parameter MTXMLID="MatmlProp_INFINITE_VISC" MatModel="Fluid/Fluid_Carreau_Yasuda" MatMLID="MatmlProp_INFINITE_VISC" Cast="FLUID.infmu" CastUnitType="VISC"/>
+    <Parameter MTXMLID="MatmlProp_PERMEABILITY_AFS" MatModel="Fluid/Fluid_AFS" MatMLID="MatmlProp_PERMEABILITY_AFS" Cast="PERM.k_afs"/>
+    <Parameter MTXMLID="MatmlProp_TH_EXPANSION_STRAIN" MatModel="Stress/Stress_Linear_Elastic/Stress_Linear_Elastic_Strain" MatMLID="MatmlProp_TH_EXPANSION_STRAIN" Cast="EXST.sa" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="MatmlProp_TH_EXPANSION_STRAIN" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Strain" MatMLID="MatmlProp_TH_EXPANSION_STRAIN" Cast="EXST.sa" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="MatmlProp_TH_EXPANSION_STRAIN" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Strain" MatMLID="MatmlProp_TH_EXPANSION_STRAIN" Cast="EXST.sa" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="MatmlProp_TH_EXPANSION_STRAIN" MatModel="Stress/Stress_Visco_Elastic/Stress_Visco_Elastic_Strain" MatMLID="MatmlProp_TH_EXPANSION_STRAIN" Cast="EXST.sa" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="MatmlProp_VISC_KFACTOR" MatModel="Fluid/Fluid_Power_Cutoff" MatMLID="MatmlProp_VISC_KFACTOR" Cast="FLUID.kfac" CastUnitType="TIME"/>
+    <Parameter MTXMLID="MatmlProp_VISC_PHASE_SHIFT" MatModel="Fluid/Fluid_Carreau_Yasuda" MatMLID="MatmlProp_VISC_PHASE_SHIFT" Cast="FLUID.phshift" CastUnitType="TIME"/>
+    <Parameter MTXMLID="MatmlProp_VISC_POWER" MatModel="Fluid/Fluid_Carreau_Yasuda" MatMLID="MatmlProp_VISC_POWER" Cast="FLUID.pow"/>
+    <Parameter MTXMLID="MatmlProp_VISC_POWER" MatModel="Fluid/Fluid_Power_Cutoff" MatMLID="MatmlProp_VISC_POWER" Cast="FLUID.pow"/>
+    <Parameter MTXMLID="MatmlProp_VISC_YASUDA" MatModel="Fluid/Fluid_Carreau_Yasuda" MatMLID="MatmlProp_VISC_YASUDA" Cast="FLUID.yasuda"/>
+    <Parameter MTXMLID="MatmlProp_ZERO_VISC" MatModel="Fluid/Fluid_Carreau_Yasuda" MatMLID="MatmlProp_ZERO_VISC" Cast="FLUID.zeromu" CastUnitType="VISC"/>
+    <Parameter MTXMLID="MatmlProp_ZERO_VISC" MatModel="Fluid/Fluid_Power_Cutoff" MatMLID="MatmlProp_ZERO_VISC" Cast="FLUID.zeromu" CastUnitType="VISC"/>
+    <Parameter MTXMLID="Permeability" MatModel="Fluid/Fluid_Standard" MatMLID="MatmlProp_PERMEABILITY" Cast="PERM.k" CastUnitType="AREA"/>
+    <Parameter MTXMLID="Plastic_hardening_modulus" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Isotropic/Stress_Elasto_Plastic_Isotropic_Linear" MatMLID="MatmlProp_PLASTIC_MODULUS" Cast="ISOH.mod" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Plastic_hardening_modulus" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Isotropic/Stress_Elasto_ViscoPlastic_Isotropic_Linear" MatMLID="MatmlProp_PLASTIC_MODULUS" Cast="ISOH.mod" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Poissons_ratio" MatModel="Stress/Stress_Linear_Elastic" MatMLID="MatmlProp_POISSON_RATIO" Cast="ELAS.nu"/>
+    <Parameter MTXMLID="Poissons_ratio" MatModel="Stress/Stress_Elasto_Plastic" MatMLID="MatmlProp_POISSON_RATIO" Cast="ELAS.nu"/>
+    <Parameter MTXMLID="Poissons_ratio" MatModel="Stress/Stress_Elasto_ViscoPlastic" MatMLID="MatmlProp_POISSON_RATIO" Cast="ELAS.nu"/>
+    <Parameter MTXMLID="Poissons_ratio" MatModel="Stress/Stress_Visco_Elastic" MatMLID="MatmlProp_POISSON_RATIO" Cast="ELAS.nu"/>
+    <Parameter MTXMLID="Pressure_drop" MatModel="Filter/Filter_Pressure_Drop" MatMLID="MatmlProp_PRESDROP_FILTER" Cast="FILTER.pdrop" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Solid_fraction" MatModel="Thermal" MatMLID="MatmlProp_FRACTION_SOLID" QuikCAST="DmP_SolidFraction" Cast="SOLIDIFY.fs"/>
+    <Parameter MTXMLID="Solidus_temperature" MatModel="Thermal/Thermal_liquidus_solidus" MatMLID="MatmlProp_SOLIDUS" Cast="SOLIDIFY.Tsol" QuikCAST="DmP_Solidus" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Specific_heat_capacity" MatModel="Thermal" MatMLID="MatmlProp_SPECIFIC_HEAT" Cast="THERM.Cp" QuikCAST="DmP_SpecificHeat" CastUnitType="SPHEAT"/>
+    <Parameter MTXMLID="Surface_area" MatModel="Filter" MatMLID="MatmlProp_SURFAREA_FILTER" Cast="FILTER.sarea" CastUnitType="SURFAREA"/>
+    <Parameter MTXMLID="Surface_tension" MatModel="Fluid/Fluid_surface_tension" MatMLID="MatmlProp_SURFACE_TENSION" Cast="FLUID.y" CastUnitType="SURFTENS"/>
+    <Parameter MTXMLID="Thermal_conductivity" MatModel="Thermal" MatMLID="MatmlProp_CONDUCTIVITY" Cast="HEAT.Kp" QuikCAST="DmP_ThermalConductivity" CastUnitType="THCOND"/>
+    <Parameter MTXMLID="Thermal_expansion_secant" MatModel="Stress/Stress_Linear_Elastic/Stress_Linear_Elastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_SECANT" Cast="EXST.alpha" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="Thermal_expansion_secant" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_SECANT" Cast="EXST.alpha" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="Thermal_expansion_secant" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_SECANT" Cast="EXST.alpha" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="Thermal_expansion_secant" MatModel="Stress/Stress_Visco_Elastic/Stress_Visco_Elastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_SECANT" Cast="EXST.alpha" CastUnitType="THEXP"/>
+    <Parameter MTXMLID="Thermal_expansion_secant_reference_temperature" MatModel="Stress/Stress_Linear_Elastic/Stress_Linear_Elastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_REFTEMP" Cast="EXST.reft" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Thermal_expansion_secant_reference_temperature" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_REFTEMP" Cast="EXST.reft" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Thermal_expansion_secant_reference_temperature" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_REFTEMP" Cast="EXST.reft" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Thermal_expansion_secant_reference_temperature" MatModel="Stress/Stress_Visco_Elastic/Stress_Visco_Elastic_Secant" MatMLID="MatmlProp_TH_EXPANSION_REFTEMP" Cast="EXST.reft" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Ultimate_stress" MatModel="Stress/Stress_Elasto_Plastic/Stress_Elasto_Plastic_Isotropic/Stress_Elasto_Plastic_Isotropic_Non_Linear" MatMLID="MatmlProp_ULTIMATE_STRESS" Cast="ISOH.uls" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Ultimate_stress" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Isotropic/Stress_Elasto_ViscoPlastic_Isotropic_Non_Linear" MatMLID="MatmlProp_ULTIMATE_STRESS" Cast="ISOH.uls" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Visco_elastic_shear_modulus_C1_constant" MatModel="Stress/Stress_Visco_Elastic/Stress_Visco_Elastic_Shear_Modulus" MatMLID="MatmlProp_SHEAR_C1_CONSTANT" Cast="VISEL.c_1"/>
+    <Parameter MTXMLID="Visco_elastic_shear_modulus_C2_constant" MatModel="Stress/Stress_Visco_Elastic/Stress_Visco_Elastic_Shear_Modulus" MatMLID="MatmlProp_SHEAR_C2_CONSTANT" Cast="VISEL.c_2" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Visco_elastic_shear_modulus_ref_temp" MatModel="Stress/Stress_Visco_Elastic/Stress_Visco_Elastic_Shear_Modulus" MatMLID="MatmlProp_SHEAR_TEMPERATURE" Cast="VISEL.refT" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Visco_elastic_shear_modulus_relaxation" MatModel="Stress/Stress_Visco_Elastic/Stress_Visco_Elastic_Shear_Modulus" MatMLID="MatmlProp_RELAXATION" Cast="VISEL.relax" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Viscoplasticity_activation_energy" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Norton" MatMLID="MatmlProp_ACTIVATION_ENERGY" Cast="VEPLAST.act" CastUnitType="ENERGY"/>
+    <Parameter MTXMLID="Viscoplasticity_activation_energy" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Strain_Hardening_Creep" MatMLID="MatmlProp_ACTIVATION_ENERGY" Cast="VEPLAST.act" CastUnitType="ENERGY"/>
+    <Parameter MTXMLID="Viscoplasticity_strain_power" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Strain_Hardening_Creep" MatMLID="MatmlProp_STRAIN_POWER" Cast="VEPLAST.spow"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_normalization_stress" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Perzyna" MatMLID="MatmlProp_VISCOUS_NORMALIZATION_STRESS" Cast="VEPLAST.norm" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_normalization_stress" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Norton" MatMLID="MatmlProp_VISCOUS_NORMALIZATION_STRESS" Cast="VEPLAST.norm" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_normalization_stress" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Strain_Hardening_Creep" MatMLID="MatmlProp_VISCOUS_NORMALIZATION_STRESS" Cast="VEPLAST.norm" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_param" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Perzyna" MatMLID="MatmlProp_VISCOUS_PARAM" Cast="VEPLAST.vpar" CastUnitType="TIME"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_param" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Norton" MatMLID="MatmlProp_VISCOUS_PARAM" Cast="VEPLAST.vpar" CastUnitType="TIME"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_param" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Strain_Hardening_Creep" MatMLID="MatmlProp_VISCOUS_PARAM" Cast="VEPLAST.vpar" CastUnitType="TIME"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_power" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Perzyna" MatMLID="MatmlProp_VISCOUS_POWER" Cast="VEPLAST.rpow"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_power" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Norton" MatMLID="MatmlProp_VISCOUS_POWER" Cast="VEPLAST.rpow"/>
+    <Parameter MTXMLID="Viscoplasticity_viscous_power" MatModel="Stress/Stress_Elasto_ViscoPlastic/Stress_Elasto_ViscoPlastic_Strain_Hardening_Creep" MatMLID="MatmlProp_VISCOUS_POWER" Cast="VEPLAST.rpow"/>
+    <Parameter MTXMLID="Void_fraction" MatModel="Filter" MatMLID="MatmlProp_VOIDFRACTION_FILTER" Cast="FILTER.vfrac"/>
+    <Parameter MTXMLID="Yield_stress" MatModel="Stress/Stress_Elasto_Plastic" MatMLID="MatmlProp_YIELD_STRESS" Cast="PLAS.y" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Yield_stress" MatModel="Stress/Stress_Elasto_ViscoPlastic" MatMLID="MatmlProp_YIELD_STRESS" Cast="PLAS.y" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Youngs_modulus" MatModel="Stress/Stress_Linear_Elastic" MatMLID="MatmlProp_YOUNGS_MODULUS" Cast="ELAS.e" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Youngs_modulus" MatModel="Stress/Stress_Elasto_Plastic" MatMLID="MatmlProp_YOUNGS_MODULUS" Cast="ELAS.e" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Youngs_modulus" MatModel="Stress/Stress_Elasto_ViscoPlastic" MatMLID="MatmlProp_YOUNGS_MODULUS" Cast="ELAS.e" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="Youngs_modulus" MatModel="Stress/Stress_Visco_Elastic" MatMLID="MatmlProp_YOUNGS_MODULUS" Cast="ELAS.e" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="ClassName" MatMLID="ClassName" Cast="COMPO.base"/>
+    <Parameter MTXMLID="CompoundElements" MatMLID="CompoundElements" Cast="COMPO.ele" QuikCAST="DmP_ChemicalComposition"/>
+    <Parameter MTXMLID="ElementComposition" MatMLID="ElementComposition" Cast="COMPO.wt"/>
+    <Parameter MTXMLID="ModmlProp_DAMPING_COEFF_ALPHA" MatMLID="ModmlProp_DAMPING_COEFF_ALPHA" Cast="MASS.mualpha"/>
+    <Parameter MTXMLID="ModmlProp_DAMPING_COEFF_BETA" MatMLID="ModmlProp_DAMPING_COEFF_BETA" Cast="MASS.mubeta"/>
+    <Parameter MTXMLID="ModmlProp_DAMPING_COMP_VALUE" MatMLID="ModmlProp_DAMPING_COMP_VALUE" Cast="MASS.compval"/>
+    <Parameter MTXMLID="viscosity" MatMLID="MatmlProp_VISC_LAW" MatModel="Fluid" Cast="FLUID.vlaw"/>
+    <Parameter MTXMLID="MatmlProp_PERMEABILITY_ANISO2" MatMLID="MatmlProp_PERMEABILITY_ANISO2" Cast="PERM.k2"/>
+    <Parameter MTXMLID="MatmlProp_PERMEABILITY_ANISO3" MatMLID="MatmlProp_PERMEABILITY_ANISO3" Cast="PERM.k3"/>
+    <Parameter MTXMLID="MatmlProp_ELAS_SYM_LAW" MatMLID="MatmlProp_ELAS_SYM_LAW" Cast="ELAS.sym"/>
+    <Parameter MTXMLID="MatmlProp_SHEAR_MODULUS" MatMLID="MatmlProp_SHEAR_MODULUS" Cast="ELAS.g"/>
+    <Parameter MTXMLID="MatmlProp_BULK_MODULUS" MatMLID="MatmlProp_BULK_MODULUS" Cast="ELAS.k"/>
+    <Parameter MTXMLID="MatmlProp_INITIAL_STRESS" MatMLID="MatmlProp_INITIAL_STRESS" Cast="ELAS.stress0"/>
+    <Parameter MTXMLID="ModmlProp_MAT_MODEL" MatMLID="ModmlProp_MAT_MODEL" Cast="ELAS.model"/>
+    <Parameter MTXMLID="ModmlProp_HYPERELAS_BETA" MatMLID="ModmlProp_HYPERELAS_BETA" Cast="ELAS.Beta"/>
+    <Parameter MTXMLID="ModmlProp_NUM_CONST" MatMLID="ModmlProp_NUM_CONST" Cast="ELAS.N"/>
+    <Parameter MTXMLID="ModmlProp_SHEAR_EXPONENT" MatMLID="ModmlProp_SHEAR_EXPONENT" Cast="ELAS.Alpha"/>
+    <Parameter MTXMLID="ModmlProp_CONST_C" MatMLID="ModmlProp_CONST_C" Cast="ELAS.C"/>
+    <Parameter MTXMLID="ModmlProp_CONST_D" MatMLID="ModmlProp_CONST_D" Cast="ELAS.D"/>
+    <Parameter MTXMLID="ModmlProp_UNIAXIAL_TESTDATA" MatMLID="ModmlProp_UNIAXIAL_TESTDATA" Cast="ELAS.uniaxldc"/>
+    <Parameter MTXMLID="ModmlProp_BIAXIAL_TESTDATA" MatMLID="ModmlProp_BIAXIAL_TESTDATA" Cast="ELAS.biaxldc"/>
+    <Parameter MTXMLID="ModmlProp_PURE_SHEAR_TESTDATA" MatMLID="ModmlProp_PURE_SHEAR_TESTDATA" Cast="ELAS.shearldc1"/>
+    <Parameter MTXMLID="ModmlProp_SIMPLE_SHEAR_TESTDATA" MatMLID="ModmlProp_SIMPLE_SHEAR_TESTDATA" Cast="ELAS.shearldc2"/>
+    <Parameter MTXMLID="ModmlProp_VOLUMETRIC_TESTDATA" MatMLID="ModmlProp_VOLUMETRIC_TESTDATA" Cast="ELAS.volldc"/>
+    <Parameter MTXMLID="ModmlProp_YOUNGS_MODULUS_TEMP_CRV" MatMLID="ModmlProp_YOUNGS_MODULUS_TEMP_CRV" Cast="ELAS.eldcrv"/>
+    <Parameter MTXMLID="ModmlProp_POISSON_RATIO_TEMP_CRV" MatMLID="ModmlProp_POISSON_RATIO_TEMP_CRV" Cast="ELAS.nuldcrv"/>
+    <Parameter MTXMLID="MatmlProp_HARDENING_TYPE" MatMLID="MatmlProp_HARDENING_TYPE" Cast="PLAS.harden"/>
+    <Parameter MTXMLID="MatmlProp_PLAS_STRAIN_RATE" MatMLID="MatmlProp_PLAS_STRAIN_RATE" Cast="PLAS.strainrate"/>
+    <Parameter MTXMLID="MatmlProp_PLAS_DATA_TYPE" MatMLID="MatmlProp_PLAS_DATA_TYPE" Cast="PLAS.datatype"/>
+    <Parameter MTXMLID="ModmlProp_LDC_STRESS_STRAIN1" MatMLID="ModmlProp_LDC_STRESS_STRAIN1" Cast="PLAS.ldc1"/>
+    <Parameter MTXMLID="ModmlProp_LDC_STRESS_TEMPERATURE" MatMLID="ModmlProp_LDC_STRESS_TEMPERATURE" Cast="PLAS.ytempldc"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_TYPE" MatMLID="ModmlProp_EXPANSION_TYPE" Cast="EXPANSION.exptype"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_PORE_FLUID_OPTION" MatMLID="ModmlProp_EXPANSION_PORE_FLUID_OPTION" Cast="EXPANSION.pore"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THETA" MatMLID="ModmlProp_EXPANSION_THETA" Cast="EXPANSION.exptheta"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THERM_COEFF" MatMLID="ModmlProp_EXPANSION_THERM_COEFF" Cast="EXPANSION.expcoeff"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_TEMPERATURE" MatMLID="ModmlProp_EXPANSION_TEMPERATURE" Cast="EXPANSION.exptemp"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE11" MatMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE11" Cast="EXPANSION.expldcrv11"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE22" MatMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE22" Cast="EXPANSION.expldcrv22"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE33" MatMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE33" Cast="EXPANSION.expldcrv33"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE12" MatMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE12" Cast="EXPANSION.expldcrv12"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE13" MatMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE13" Cast="EXPANSION.expldcrv13"/>
+    <Parameter MTXMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE23" MatMLID="ModmlProp_EXPANSION_THERM_COEFF_CURVE23" Cast="EXPANSION.expldcrv23"/>
+    <Parameter MTXMLID="growth_kinetics_a2" MatModel="Composition" Cast="MICRO.a2" MatMLID="growth_kinetics_a2"/>
+    <Parameter MTXMLID="growth_kinetics_a3" MatModel="Composition" Cast="MICRO.a3" MatMLID="growth_kinetics_a2"/>
+    <Parameter MTXMLID="Eutectic" MatModel="Thermal/Thermal_liquidus_solidus" Cast="SOLIDIFY.Teut" QuikCAST="DmP_Eutectic" CastUnitType="TEMP"/>
+    <Parameter MTXMLID="Solidification_Contraction" MatModel="Thermal/Thermal_liquidus_solidus" Cast="SOLIDIFY.Alfa" QuikCAST="DmP_TensenessCoeff1" />
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A0" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.A0" QuikCAST="DmP_MicroPorosityDataA0"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A1" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.A1" QuikCAST="DmP_MicroPorosityDataA1"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A2" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.A2" QuikCAST="DmP_MicroPorosityDataA2"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A12" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.A12" QuikCAST="DmP_MicroPorosityDataA12"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_B1" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.B1" QuikCAST="DmP_MicroPorosityDataB1"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_B2" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.B2" QuikCAST="DmP_MicroPorosityDataB2"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_B12" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.B12" QuikCAST="DmP_MicroPorosityDataB12"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_MICRO_POROSITY_ALFA" MatModel="QCA_Alloy_Specific_Data/Alloy_Micro_Porosity" Cast="MICROPORO.Alfa" QuikCAST="DmP_TensenessCoeff1"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_THIXOTROPIC_DATA_SHEAR" MatModel="QCA_Alloy_Specific_Data/Alloy_Thixotropic_Data" Cast="THIXO.shear" QuikCAST="DmP_ThixotropicDataShear"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_THIXOTROPIC_DATA_EXPN" MatModel="QCA_Alloy_Specific_Data/Alloy_Thixotropic_Data" Cast="THIXO.expn" QuikCAST="DmP_ThixotropicDataExpN"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_THIXOTROPIC_DATA_EXPM" MatModel="QCA_Alloy_Specific_Data/Alloy_Thixotropic_Data" Cast="THIXO.expm" QuikCAST="DmP_ThixotropicDataExpM"/>
+    <Parameter MTXMLID="MatmlProp_ALLOY_THIXOTROPIC_DATA_KVISCO" MatModel="QCA_Alloy_Specific_Data/Alloy_Thixotropic_Data" Cast="THIXO.kvis" QuikCAST="DmP_ThixotropicDataKVisco"/>
+    <Parameter MTXMLID="MatmlProp_CORE_DENSITY_OF_SAND" MatModel="QCA_CoreBlowing/Sand_Properties" Cast="SAND.rho0" QuikCAST="DmP_COSandDensity" CastUnitType="DENSITY"/>
+    <Parameter MTXMLID="MatmlProp_CORE_FIRST_PARAM_SAND_VISCOSITY" MatModel="QCA_CoreBlowing/Sand_Properties" Cast="SAND.mu_fst" QuikCAST="DmP_COViscosityNul" CastUnitType="VISC"/>
+    <Parameter MTXMLID="MatmlProp_CORE_SECOND_PARAM_SAND_VISCOSITY" MatModel="QCA_CoreBlowing/Sand_Properties" Cast="SAND.mu_sec" QuikCAST="DmP_COViscosityInf" CastUnitType="VISC"/>
+    <Parameter MTXMLID="MatmlProp_CORE_INVERSE_SLOPE_SAND_VISCOSITY" MatModel="QCA_CoreBlowing/Sand_Properties" Cast="SAND.mu_is" QuikCAST="DmP_COInverseViscositySlopeFactor"  CastUnitType="REVOLUTION" />
+    <Parameter MTXMLID="MatmlProp_CORE_COMPACTION_FACTOR_SAND_VISCOSITY" MatModel="QCA_CoreBlowing/Sand_Properties" Cast="SAND.comfac" QuikCAST="DmP_COViscosityCompactionFactor" CastUnitType="MASSFLRATE"/>
+    <Parameter MTXMLID="MatmlProp_CORE_POROSITY_OF_SAND" MatModel="QCA_CoreBlowing/Sand_Properties" Cast="SAND.poro" QuikCAST="DmP_COSandPorosity"/>
+    <Parameter MTXMLID="MatmlProp_CORE_DIAMETER_OF_SAND_PARTICLE" MatModel="QCA_CoreBlowing/Sand_Properties" Cast="SAND.dia" QuikCAST="DmP_COSandParticlesDiameter" CastUnitType="LENGTH"/>
+    <Parameter MTXMLID="MatmlProp_CORE_DENSITY_OF_ACTIVE_GAS" MatModel="QCA_CoreBlowing/Gas_Properties" Cast="SAND.rho0_gas" QuikCAST="DmP_COActiveGasDensity" CastUnitType="DENSITY"/>
+    <Parameter MTXMLID="MatmlProp_CORE_DYN_VISCOSITY_OF_ACTIVE_GAS" MatModel="QCA_CoreBlowing/Gas_Properties" Cast="SAND.mu_gas" QuikCAST="DmP_COActiveGasDynamicViscosity" CastUnitType="VISC"/>
+    <Parameter MTXMLID="MatmlProp_CORE_DIFFUSION_COEFF_ACTIVE_GAS" MatModel="QCA_CoreBlowing/Gas_Properties" Cast="SAND.dc_gas" QuikCAST="DmP_COActiveGasDiffusionCoefficient" CastUnitType="DIFFUSION"/>
+    <Parameter MTXMLID="MatmlProp_CORE_GAS_CONST_ACTIVE_GAS" MatModel="QCA_CoreBlowing/Gas_Properties" Cast="SAND.gc_gas" QuikCAST="DmP_COActiveGasIdealConstant" CastUnitType="SPHEAT"/>
+    <Parameter MTXMLID="MatmlProp_CORE_GAS_CONST_AIR" MatModel="QCA_CoreBlowing/Gas_Properties" Cast="SAND.gc_air" QuikCAST="DmP_COAirIdealConstant" CastUnitType="SPHEAT"/>
+    <Parameter MTXMLID="MatmlProp_CORE_ATOM_PRESS_IDEAL_GAS" MatModel="QCA_CoreBlowing/Gas_Properties" Cast="SAND.pres" QuikCAST="DmP_COAthmosphericPressure" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="TEMP" MatMLID="Temp" CastUnitType="TEMP" Cast=""/>
+    <Parameter MTXMLID="TIME" MatMLID="Time" CastUnitType="TIME"/>
+    <Parameter MTXMLID="ModmlProp_COMPONENT_NUMBER" MatMLID="ModmlProp_COMPONENT_NUMBER" Cast="CONNECTOR.compnum"/>
+    <Parameter MTXMLID="ModmlProp_CONNECTOR_LOWER_LIMIT" MatMLID="ModmlProp_CONNECTOR_LOWER_LIMIT" Cast="CONNECTOR.lowerval"/>
+    <Parameter MTXMLID="ModmlProp_CONNECTOR_UPPER_LIMIT" MatMLID="ModmlProp_CONNECTOR_UPPER_LIMIT" Cast="CONNECTOR.upperval"/>
+    <Parameter MTXMLID="ModmlProp_INDEPENDENT_COMP_TYPE" MatMLID="ModmlProp_INDEPENDENT_COMP_TYPE" Cast="CONNECTOR.indepencomp"/>
+    <Parameter MTXMLID="ModmlProp_EXTRAPOLATION_TYPE" MatMLID="ModmlProp_EXTRAPOLATION_TYPE" Cast="CONNECTOR.explortype"/>
+    <Parameter MTXMLID="ModmlProp_NONLINEAR_FLAG" MatMLID="ModmlProp_NONLINEAR_FLAG" Cast="CONNECTOR.nlinearflag"/>
+    <Parameter MTXMLID="ModmlProp_RIGID_FLAG" MatMLID="ModmlProp_RIGID_FLAG" Cast="CONNECTOR.rigidflag"/>
+    <Parameter MTXMLID="ModmlProp_STIFFNESS" MatMLID="ModmlProp_STIFFNESS" Cast="CONNECTOR.stiffness"/>
+    <Parameter MTXMLID="ModmlProp_FREQUENCY" MatMLID="ModmlProp_FREQUENCY" Cast="CONNECTOR.freq"/>
+    <Parameter MTXMLID="ModmlProp_STIFFNESS_FREQ_CRV" MatMLID="ModmlProp_STIFFNESS_FREQ_CRV" Cast="CONNECTOR.stiffreqcrv"/>
+    <Parameter MTXMLID="ModmlProp_STIFFNESS_TEMP_CRV" MatMLID="ModmlProp_STIFFNESS_TEMP_CRV" Cast="CONNECTOR.stiftempcrv"/>
+    <Parameter MTXMLID="YieldStrength" MatMLID="Yield Strength" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="TensileStrength" MatMLID="Tensile Strength" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="BrinellHardness" MatMLID="Brinell Hardness" CastUnitType="PRESSURE"/>
+    <Parameter MTXMLID="MTXProp_MAG_PERMEABILITY" MatMLID="MTXProp_MAG_PERMEABILITY" MatModel="ElectroMag" CastUnitType="MAGPERMEABILITY" Cast="EMAG.magper"/>
+    <Parameter MTXMLID="MTXProp_ELEC_CONDUCTIVITY" MatMLID="MTXProp_ELEC_CONDUCTIVITY" MatModel="ElectroMag" CastUnitType="ELECOND" Cast="EMAG.elcond"/>
+    <Parameter MTXMLID="MTXProp_PERMITTIVITY" MatMLID="MTXProp_PERMITTIVITY" MatModel="ElectroMag/StandardPermitivityModel" CastUnitType="PERMITTIVITY" Cast="EMAG.permi"/>
+    <Parameter MTXMLID="MTXProp_PERMITTIVITY_CONSTANT" MatMLID="MTXProp_PERMITTIVITY_CONSTANT" MatModel="ElectroMag/ReferencePermitivityModel" CastUnitType="PERMITTIVITY" Cast="EMAG.perconst"/>
+    <Parameter MTXMLID="MTXProp_PERMITTIVITY_RELATIVE" MatMLID="MTXProp_PERMITTIVITY_RELATIVE" MatModel="ElectroMag/ReferencePermitivityModel" CastUnitType="PERMITTIVITY" Cast="EMAG.permi"/>
+    <Parameter MTXMLID="Heat_of_decomposition" MatModel="QCA_LostFoam/Phase_Change" CastUnitType="HEAT" Cast="FOAM.hdecomp" QuikCAST="DmP_FoamLatentHeat"/>
+    <Parameter MTXMLID="Foam_density" MatModel="QCA_LostFoam/Thermal_Properties" CastUnitType="DENSITY" Cast="FOAM.rho" QuikCAST="DmP_FoamDensity"/>
+    <Parameter MTXMLID="Foam_Specific_Heat" MatModel="QCA_LostFoam/Thermal_Properties" CastUnitType="SPHEAT" Cast="FOAM.Cp" QuikCAST="DmP_FoamSpecificHeat"/>
+    <Parameter MTXMLID="HTC_Metal_Foam" MatModel="QCA_LostFoam/Thermal_Properties" CastUnitType="HEATCOEF" Cast="FOAM.htc" QuikCAST="DmP_FoamHeatTransfer"/>
+    <Parameter MTXMLID="Exothermic_Option" MatModel="Exothermic" Cast="Exothermic_Option" QuikCAST="Exothermic_Option"/>
+
+
+    <Parameter DotMatID="PEQ" MTXMLID="PEQ_table_index" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="Composition" DotMatKWParent="COMMENTAIRES :" DotMatModel="thermometal" StartID="100"/>
+    <Parameter DotMatID="TAU" MTXMLID="TAU_table_index" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="110"/>
+    <Parameter DotMatID="Parent_phase" MTXMLID="Parent_phase" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="Product_phase" MTXMLID="Product_phase" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="Thermal_path" MTXMLID="Thermal_path" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="Reaction_model" MTXMLID="Reaction_model" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="Isothermal_parameters" MTXMLID="Isothermal_parameters" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="FCA" MTXMLID="FCA" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="170"/>
+    <Parameter DotMatID="FCAK" MTXMLID="FCAKoistinen" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="180"/>
+    <Parameter DotMatID="FCB" MTXMLID="FCB" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="190"/>
+    <Parameter DotMatID="FP" MTXMLID="FP_table_index" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="130"/>
+    <Parameter DotMatID="FX" MTXMLID="F_table_index" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="120"/>
+    <Parameter DotMatID="NX" MTXMLID="N_table_index" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="140"/>
+    <Parameter DotMatID="MS" MTXMLID="MS_constant" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="KM" MTXMLID="KM_constant" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal"/>
+    <Parameter MTXMLID="Reaction_Name" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="" DotMatKWParent="" DotMatModel="thermometal"/>
+    <Parameter DotMatID="KT" MTXMLID="K_table_index" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="150"/>
+    <Parameter DotMatID="KP" MTXMLID="KP_table_index" MatModel="Metallurgy_Weld/ReactionDefinition" DotMatKW="REACTION" DotMatKWParent="MATERIAUX :" DotMatModel="thermometal" StartID="160"/>
+    <Parameter DotMatID="PHASE" MTXMLID="Phase_name" MatModel="MicroStructures/GenericInfo_Weld/Phase_details_model" DotMatKW="MATERIAUX :" DotMatKWParent="NOM :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="Phase_description" MTXMLID="Phase_description" MatModel="MicroStructures/GenericInfo_Weld/Phase_details_model" DotMatKW="Phases:" DotMatKWParent="COMMENTAIRES :" DotMatModel="thermometal"/>
+    <Parameter DotMatID="PHAS" MTXMLID="Number of Phases" MatModel="MicroStructures/GenericInfo_Weld" DotMatKW="LABELS :" DotMatKWParent="NOM :" DotMatModel="thermometal" ExportOrder="80"/>
+    <Parameter DotMatID="ttt_diagram_user_material" MTXMLID="ttt_diagram_user_material" MatModel="MicroStructures" DotMatKW="Phases:" DotMatKWParent="COMMENTAIRES :" DotMatModel="thermometal"/>
+  </Parameters>
+</MATMLTOMTXML>

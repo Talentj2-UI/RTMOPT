@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mattables name="MTX" version="1.0">
+  <table name="BASE_TYPE" path="UNIT_BASE_TYPES/BASE_TYPE" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="TYPE" type="key" size="128" path="TYPE" xmltype="attribute"/>
+    <column name="BASE_UNIT" type="sequence"/>
+  </table>
+  <table name="BASE_UNIT" path="BASE_TYPE/BASE_UNIT" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="NAME" type="varchar" size="128" path="NAME" xmltype="attribute"/>
+    <column name="ABBR" type="varchar" size="128" path="ABBR" xmltype="attribute"/>
+    <column name="ID" type="key" size="128" path="ID" xmltype="attribute"/>
+    <column name="CONV_VAL" type="varchar" size="128" path="CONV_VAL" xmltype="attribute"/>
+    <column name="ADD_VAL" type="varchar" size="128" path="ADD_VAL" xmltype="attribute"/>
+    <column name="BASE_TYPE" type="reference"/>
+  </table>
+  <table name="DATA_TYPE" path="UNIT_DERIVED_TYPES/DATA_TYPE" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="NAME" type="varchar" size="128" path="NAME" xmltype="attribute"/>
+    <column name="PAMVIEW_NAME" type="varchar" size="128" path="PAMVIEW_NAME" xmltype="attribute"/>
+    <column name="ID" type="key" size="128" path="ID" xmltype="attribute"/>
+    <column name="NUM_L" type="varchar" size="128" path="NUM_L" xmltype="attribute"/>
+    <column name="NUM_M" type="varchar" size="128" path="NUM_M" xmltype="attribute"/>
+    <column name="NUM_T" type="varchar" size="128" path="NUM_T" xmltype="attribute"/>
+    <column name="NUM_H" type="varchar" size="128" path="NUM_H" xmltype="attribute"/>
+    <column name="DISPLAY_UNIT_ID_NAME" type="varchar" size="128" path="DISPLAY_UNIT_ID_NAME" xmltype="attribute"/>
+    <column name="CASTING_DISPLAY_UNIT_ID_NAME" type="varchar" size="128" path="CASTING_DISPLAY_UNIT_ID_NAME" xmltype="attribute"/>
+    <column name="SEQUENCE" type="varchar" size="128" path="SEQUENCE" xmltype="attribute"/>
+    <column name="NUM_C" type="varchar" size="128" path="NUM_C" xmltype="attribute"/>
+  </table>
+  <table name="UNIT_SYSTEM" path="UNIT_SYSTEMS/UNIT_SYSTEM" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="NAME" type="varchar" size="128" path="NAME" xmltype="attribute"/>
+    <column name="DISPLAY_NAME" type="varchar" size="128" path="DISPLAY_NAME" xmltype="attribute"/>
+    <column name="ID" type="key" size="128" path="ID" xmltype="attribute"/>
+    <column name="LENGTH_UNIT" type="varchar" size="128" path="LENGTH_UNIT" xmltype="attribute"/>
+    <column name="MASS_UNIT" type="varchar" size="128" path="MASS_UNIT" xmltype="attribute"/>
+    <column name="TIME_UNIT" type="varchar" size="128" path="TIME_UNIT" xmltype="attribute"/>
+    <column name="HEAT_UNIT" type="varchar" size="128" path="HEAT_UNIT" xmltype="attribute"/>
+    <column name="ANGLE_UNIT" type="varchar" size="128" path="ANGLE_UNIT" xmltype="attribute"/>
+  </table>
+  <table name="Distance" path="Distance" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Mass" path="Mass" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Time" path="Time" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Acceleration" path="Acceleration" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="g" path="g" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Angles" path="Angles" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Area" path="Area" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="EnergyOrMoment" path="EnergyOrMoment" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Force" path="Force" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Pressure" path="Pressure" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Temperature" path="Temperature" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Velocity" path="Velocity" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Volume" path="Volume" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Density" path="Density" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Conductivity" path="Conductivity" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Specific_Heat" path="Specific_Heat" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Enthalpy" path="Enthalpy" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Viscocity" path="Viscocity" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Heat_Flux" path="Heat_Flux" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Heat_Co_Efficient" path="Heat_Co_Efficient" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Volume_Heat" path="Volume_Heat" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Mass_Flow_rate" path="Mass_Flow_rate" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Surface_Tension" path="Surface_Tension" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Thermal_Expansion" path="Thermal_Expansion" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+    <table name="ForceOrVolume" path="ForceOrVolume" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Voltage" path="Voltage" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+  <table name="Surface_Area" path="Surface_Area" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Temperature_Difference" path="Temperature_Difference" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+
+  <table name="GasConcentration" path="GasConcentration" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Volume_Flow_Rate" path="Volume_Flow_Rate" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Diffusion" path="Diffusion" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Current_Density" path="Current_Density" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Integrated_Current" path="Integrated_Current" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Magnetic_Vector_Potential" path="Magnetic_Vector_Potential" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Magnetic_Flux_Density" path="Magnetic_Flux_Density" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Electric_Frequency" path="Electric_Frequency" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Magnetic_Permeability" path="Magnetic_Permeability" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Electric_Conductivity" path="Electric_Conductivity" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+    <table name="Permittivity" path="Permittivity" xmltype="list">
+      <column name="auto_index" type="auto"/>
+      <column name="Unit" type="sequence"/>
+      <column name="Unit_Count" type="integer"/>
+    </table>
+  <table name="Unit" path="Unit" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="NAME" type="varchar" size="128" path="name" xmltype="attribute"/>
+    <column name="CONVERSIONFACTOR" type="varchar" size="128" path="conversionFactor" xmltype="attribute"/>
+    <column name="OPTIONALNAME" type="varchar" size="128" path="optionalName" xmltype="attribute"/>
+    <column name="UNITSYSTEM" type="varchar" size="128" path="unitsystem" xmltype="attribute"/>
+	<column name="ADDITIONFACTOR" type="varchar" size="128" path="additionFactor" xmltype="attribute"/>
+  </table>
+  <table name="SOLUTION" path="DEFAULTS/SOLUTION" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="ID" type="key" size="128" path="ID" xmltype="attribute"/>
+    <column name="DATA_TYPE_REF" type="sequence"/>
+    <column name="DATA_TYPE_REF_Count" type="integer"/>
+  </table>
+  <table name="DATA_TYPE_REF" path="SOLUTION/DATA_TYPE_REF" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="ID" type="varchar" size="128" path="ID" xmltype="attribute"/>
+    <column name="Value" type="varchar" size="128" path="Value" xmltype="attribute"/>
+    <column name="SOLUTION" type="reference"/>
+  </table>
+</mattables>

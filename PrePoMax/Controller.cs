@@ -591,6 +591,17 @@ namespace PrePoMax
             else if (extension == ".dat") OpenDat(fileName);
             else if (extension == ".foam") OpenFoam(fileName);
             else if (extension == ".hdf5" || extension == ".erfh5" || extension == ".h5") OpenErfHdf5(fileName);
+            else if (extension == ".vdb")
+            {
+                // Open companion ERF results when present; otherwise import mesh into the model.
+                string erf = FileInOut.Input.VdbFileReader.FindCompanionErf(fileName);
+                if (erf != null) OpenErfHdf5(erf);
+                else
+                {
+                    ImportFile(fileName, false);
+                    OpenedFileName = fileName;
+                }
+            }
             else throw new NotSupportedException();
             // Check validity
             CheckAndUpdateModelValidity();
@@ -1157,6 +1168,8 @@ namespace PrePoMax
                 _errors = _model.ImportModelFromInpFile(fileName, _form.WriteDataToOutput);
             else if (extension == ".unv")
                 _model.ImportMeshFromUnvFile(fileName);
+            else if (extension == ".vdb")
+                _model.ImportMeshFromVdbFile(fileName);
             else throw new NotSupportedException();            
             //
             UpdateAfterImport(extension);
@@ -1173,7 +1186,8 @@ namespace PrePoMax
                 _form.SetCurrentView(_currentView);
                 DrawGeometry(false);
             }
-            else if (extension == ".unv" || extension == ".vol" || extension == ".inp" || extension == ".mesh")
+            else if (extension == ".unv" || extension == ".vol" || extension == ".inp" ||
+                     extension == ".mesh" || extension == ".vdb")
             {
                 // Element types
                 _model.UpdateMeshPartsElementTypes();
