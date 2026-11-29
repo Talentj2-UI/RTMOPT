@@ -109,7 +109,7 @@ namespace CaeGlobals
         {
             try
             {
-                Temperature temperature = Temperature.Parse(valueWithUnitString);
+                Temperature temperature = Temperature.Parse(valueWithUnitString, CultureInfo.InvariantCulture);
                 if ((int)_temperatureUnit != MyUnit.NoUnit) temperature = temperature.ToUnit(_temperatureUnit);
                 return temperature.Value;
             }

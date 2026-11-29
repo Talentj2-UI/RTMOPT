@@ -19,6 +19,7 @@ namespace PrePoMax.Forms._75_dtf
 
         private void button1_Click(object sender, EventArgs e)
         {
+            DialogResult = DialogResult.OK;
             Close();
         }
     }

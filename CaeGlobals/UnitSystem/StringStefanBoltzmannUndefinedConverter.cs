@@ -157,11 +157,14 @@ namespace CaeGlobals
         {
             try
             {
+                // Hardcoded constants use English abbreviations; force invariant culture so
+                // zh-CN (and similar) UI locales do not break PMX open / UnitSystem init.
+                CultureInfo inv = CultureInfo.InvariantCulture;
                 valueWithUnitString = valueWithUnitString.Trim().Replace(" ", "");
                 //
                 string[] tmp = valueWithUnitString.Split('/');
                 if (tmp.Length != 2) throw new FormatException(error);
-                Mass mass = Mass.Parse(tmp[0]);
+                Mass mass = Mass.Parse(tmp[0], inv);
                 // NoUnit
                 if ((int)_massUnit == MyUnit.NoUnit || (int)_timeUnit == MyUnit.NoUnit || (int)_temperatureDeltaUnit == MyUnit.NoUnit)
                     return mass.Value;
@@ -177,13 +180,13 @@ namespace CaeGlobals
                 //
                 if (tmp[0].EndsWith("³") || tmp[0].EndsWith("^3")) tmp[0] = tmp[0].Replace("³", "").Replace("^3", "");
                 else throw new FormatException(error);
-                DurationUnit timeUnit = Duration.ParseUnit(tmp[0]);
+                DurationUnit timeUnit = Duration.ParseUnit(tmp[0], inv);
                 Duration time = Duration.From(1, timeUnit).ToUnit(_timeUnit);
                 //
                 if (tmp[1].EndsWith("⁴") || tmp[1].EndsWith("^4")) tmp[1] = tmp[1].Replace("⁴", "").Replace("^4", "");
                 else throw new FormatException(error);
                 if (!tmp[1].Contains("∆")) tmp[1] = "∆" + tmp[1];
-                TemperatureDeltaUnit temperatureDeltaUnit = TemperatureDelta.ParseUnit(tmp[1]);
+                TemperatureDeltaUnit temperatureDeltaUnit = TemperatureDelta.ParseUnit(tmp[1], inv);
                 TemperatureDelta temperatureDelta = TemperatureDelta.From(1, temperatureDeltaUnit).ToUnit(_temperatureDeltaUnit);
                 //
                 double value = (double)mass.Value / (Math.Pow(time.Value, 3) * Math.Pow(temperatureDelta.Value, 4));

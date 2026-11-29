@@ -304,7 +304,9 @@ namespace PrePoMax
             get
             {
                 if (_currentView == ViewGeometryModelResults.Geometry) return _model.Geometry;
-                else if (_currentView == ViewGeometryModelResults.Model) return _model.Mesh;
+                // Dtf tab still shows the FE mesh in VTK
+                else if (_currentView == ViewGeometryModelResults.Model ||
+                         _currentView == ViewGeometryModelResults.Dtf) return _model.Mesh;
                 else if (_currentView == ViewGeometryModelResults.Results)
                 {
                     if (_allResults.CurrentResult != null) return _allResults.CurrentResult.Mesh;
@@ -578,6 +580,8 @@ namespace PrePoMax
             ClearCommand();         // also calls _modelChanged = false; calls SetNewModelProperties()
             // Annotations
             _annotations = new AnnotationContainer(this);
+            // Sync UI tab (leave DTF) so VTK uses Geometry/Model paths
+            _form.SetCurrentView(_currentView);
             //
             _form.UpdateRecentFilesThreadSafe(_settings.General.GetRecentFiles());
         }
@@ -593,9 +597,10 @@ namespace PrePoMax
             else if (extension == ".hdf5" || extension == ".erfh5" || extension == ".h5") OpenErfHdf5(fileName);
             else if (extension == ".vdb")
             {
-                // .vdb is a Visual-RTM / Visual-Environment preprocessing model.
-                // Always import into the FE Model (parts/objects), never as results.
-                ImportFile(fileName, false);
+                // .vdb is FE preprocessing — must go through New + ImportFileCommand so
+                // CurrPositionIndex > 0 (ModelInitialized). Direct ImportFile leaves VTK hidden.
+                New();
+                ImportFileCommand(fileName, false);
                 OpenedFileName = fileName;
             }
             else throw new NotSupportedException();
@@ -624,6 +629,14 @@ namespace PrePoMax
             {
                 New();
                 return;
+            }
+            if (data != null && data.Length >= 2 && (string)data[0] == "OpenError")
+            {
+                string detail = data.Length >= 3 ? (string)data[2] : (string)data[1];
+                throw new Exception("无法打开 PMX 文件。" + Environment.NewLine +
+                                    (string)data[1] + Environment.NewLine + Environment.NewLine +
+                                    "详情已写入 %TEMP%\\PrePoMax_pmx_open_error.txt" + Environment.NewLine +
+                                    detail);
             }
             if (data == null) data = TryReadUncompressedPmx(fileName, out _model, out _allResults);
             if (data == null || data.Length < 3)
@@ -1007,7 +1020,7 @@ namespace PrePoMax
                     fs.Read(versionBuffer, 0, 32);
                     fileVersion = Encoding.ASCII.GetString(versionBuffer).TrimEnd(new char[] { '\0' });
                     //
-                    if (fileVersion != Globals.ProgramName)
+                    if (fileVersion != Globals.FileFormatVersion && fileVersion != Globals.ProgramName)
                     {
                         _form.WriteDataToOutput("Warning: The opened file is from an uncompatible version: " + fileVersion);
                         _form.WriteDataToOutput("Some items might not be loaded correctly. Check the model.");
@@ -1018,8 +1031,9 @@ namespace PrePoMax
                         data = CaeGlobals.Tools.LoadDumpFromFile<object[]>(br);
                         tmp = (Controller)data[0];
                         model = tmp._model;
-                        // Compatibility v.1.3.5
+                        // Compatibility v.1.3.5 (Geometry may be empty after .vdb mesh-only import)
                         Selection selection;
+                        if (model != null && model.Geometry != null && model.Geometry.Parts != null)
                         foreach (var entry in model.Geometry.Parts)
                         {
                             if (entry.Value is GeometryPart gp && gp.MeshingParameters != null)
@@ -1056,14 +1070,32 @@ namespace PrePoMax
                         }
                         else allResults = tmp._allResults;
                         //
+                        // Parse trailing vMajor.Minor.Build from the banner (robust to localized names).
+                        int major = 0, minor = 0, build = 0;
                         string[] versions = fileVersion.Split(new string[] { " ", ".", "v" },
                                                               StringSplitOptions.RemoveEmptyEntries);
-                        int major;
-                        int minor;
-                        int build;
-                        int.TryParse(versions[1], out major);
-                        int.TryParse(versions[2], out minor);
-                        int.TryParse(versions[3], out build);
+                        // Prefer last three numeric tokens so "RTM... v1.0.0" and "PrePoMax v1.4.0" both work.
+                        List<int> nums = new List<int>();
+                        for (int vi = 0; vi < versions.Length; vi++)
+                        {
+                            int n;
+                            if (int.TryParse(versions[vi], out n)) nums.Add(n);
+                        }
+                        if (nums.Count >= 3)
+                        {
+                            major = nums[nums.Count - 3];
+                            minor = nums[nums.Count - 2];
+                            build = nums[nums.Count - 1];
+                        }
+                        else if (nums.Count == 2)
+                        {
+                            major = nums[0];
+                            minor = nums[1];
+                        }
+                        else if (nums.Count == 1)
+                        {
+                            major = nums[0];
+                        }
                         //
                         int version = major * 1_000_000 + minor * 1000 + build;
                         FeModel.ReadFromFile(model, br, version);
@@ -1078,7 +1110,13 @@ namespace PrePoMax
             catch (Exception ex)
             {
                 if (ex.Message == "UncompatibleVersion") return new object[] { ex.Message };
-                else return null;
+                try
+                {
+                    string log = Path.Combine(Path.GetTempPath(), "PrePoMax_pmx_open_error.txt");
+                    File.WriteAllText(log, DateTime.Now + Environment.NewLine + fileName + Environment.NewLine + ex.ToString());
+                }
+                catch { }
+                return new object[] { "OpenError", ex.Message, ex.ToString() };
             }
         }
         private object[] TryReadUncompressedPmx(string fileName, out FeModel model, out ResultsCollection allResults)
@@ -1172,28 +1210,38 @@ namespace PrePoMax
         }
         private void UpdateAfterImport(string extension)
         {            
-            // Exploded view
+            // Exploded view (data only — safe off UI thread)
             UpdateExplodedView(false);
-            // Visualization
+            // Visualization MUST run on the UI thread: ImportFileAsync uses Task.Run,
+            // and calling VTK Draw* from a worker crashes the WinForms/VTK UI.
             if (extension == ".stl" || extension == ".stp" || extension == ".step" ||
                 extension == ".igs" || extension == ".iges" || extension == ".brep")
             {
-                _currentView = ViewGeometryModelResults.Geometry;
-                _form.SetCurrentView(_currentView);
-                DrawGeometry(false);
+                _form.InvokeIfRequired(() =>
+                {
+                    _currentView = ViewGeometryModelResults.Geometry;
+                    _form.SetCurrentView(_currentView);
+                    DrawGeometry(false);
+                    _form.RegenerateTree();
+                });
             }
             else if (extension == ".unv" || extension == ".vol" || extension == ".inp" ||
                      extension == ".mesh" || extension == ".vdb")
             {
-                // Element types
                 _model.UpdateMeshPartsElementTypes();
-                //
-                _currentView = ViewGeometryModelResults.Model;
-                _form.SetCurrentView(_currentView);
-                DrawModel(false);
+                _form.InvokeIfRequired(() =>
+                {
+                    _currentView = ViewGeometryModelResults.Model;
+                    _form.SetCurrentView(_currentView);
+                    _form.RegenerateTree();
+                    // Single UI-thread draw + show VTK (do not DrawModel on worker first)
+                    _form.EnsureFeModelVisibleAndDrawn(true);
+                });
             }
-            // Regenerate
-            _form.RegenerateTree();
+            else
+            {
+                _form.RegenerateTree();
+            }
             //
             if (extension == ".inp") CheckAndUpdateModelValidity();  // must be here at the last place
         }
@@ -1657,7 +1705,10 @@ namespace PrePoMax
                     //
                     byte[] compressedData = Compress(bw.BaseStream);
                     //
-                    byte[] version = Encoding.ASCII.GetBytes(Globals.ProgramName);
+                    // ASCII-only header (Chinese ProgramName would become '?' and break comparisons)
+                    byte[] version = Encoding.ASCII.GetBytes(Globals.FileFormatVersion);
+                    if (version.Length > 32)
+                        throw new Exception("FileFormatVersion exceeds 32-byte PMX header limit.");
                     byte[] versionBuffer = new byte[32];
                     version.CopyTo(versionBuffer, 0);
                     //
@@ -10512,8 +10563,11 @@ namespace PrePoMax
             //
             try
             {
-                // Set the current view and call DrawModel
-                if (_currentView != ViewGeometryModelResults.Model) CurrentView = ViewGeometryModelResults.Model;
+                // Set the current view and call DrawModel.
+                // Stay on Dtf when editing properties — still draw FE mesh.
+                if (_currentView != ViewGeometryModelResults.Model &&
+                    _currentView != ViewGeometryModelResults.Dtf)
+                    CurrentView = ViewGeometryModelResults.Model;
                 // Draw model
                 else
                 {

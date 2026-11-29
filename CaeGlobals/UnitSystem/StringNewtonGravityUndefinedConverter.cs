@@ -156,6 +156,7 @@ namespace CaeGlobals
         {
             try
             {
+                CultureInfo inv = CultureInfo.InvariantCulture;
                 valueWithUnitString = valueWithUnitString.Trim().Replace(" ", "");
                 //
                 string[] tmp = valueWithUnitString.Split(new string[] { "/" }, StringSplitOptions.RemoveEmptyEntries);
@@ -165,7 +166,7 @@ namespace CaeGlobals
                 tmp = tmp[0].Split(new string[] { "*", "·" }, StringSplitOptions.RemoveEmptyEntries);
                 if (tmp.Length != 2) throw new FormatException(error);
                 //
-                Force force = Force.Parse(tmp[0]);
+                Force force = Force.Parse(tmp[0], inv);
                 // NoUnit
                 if ((int)_forceUnit == MyUnit.NoUnit || (int)_lengthUnit == MyUnit.NoUnit || (int)_massUnit == MyUnit.NoUnit)
                     return force.Value;
@@ -173,13 +174,13 @@ namespace CaeGlobals
                 //
                 if (tmp[1].EndsWith("²") || tmp[1].EndsWith("^2")) tmp[1] = tmp[1].Replace("²", "").Replace("^2", "");
                 else throw new FormatException(error);
-                LengthUnit lengthUnit = Length.ParseUnit(tmp[1]);
+                LengthUnit lengthUnit = Length.ParseUnit(tmp[1], inv);
                 Length length = Length.From(1, lengthUnit).ToUnit(_lengthUnit);
                 //
                 if (denominator.EndsWith("²") || denominator.EndsWith("^2"))
                     denominator = denominator.Replace("²", "").Replace("^2", "");
                 else throw new FormatException(error);
-                MassUnit massUnit = Mass.ParseUnit(denominator);
+                MassUnit massUnit = Mass.ParseUnit(denominator, inv);
                 Mass mass = Mass.From(1, massUnit).ToUnit(_massUnit);
                 //
                 double value = (double)force.Value * Math.Pow(length.Value, 2) / Math.Pow(mass.Value, 2);

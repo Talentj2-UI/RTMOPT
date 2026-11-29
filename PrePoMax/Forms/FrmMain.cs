@@ -169,6 +169,8 @@ namespace PrePoMax
         private System.Windows.Forms.Label dtfLabel = null;
         private System.Windows.Forms.TabControl tcTabCon = null;
         private string Dtf_File = "";
+        private string[] _dtfLines = null;
+        private bool _dtfDirty = false;
         
         public void SetText()
         {
@@ -489,34 +491,34 @@ namespace PrePoMax
         }
         private void MyTreeView_DoubleClick(object sender, EventArgs e)
         {
-            // 执行你想要的操作，例如双击事件触发时的处理逻辑
             try
             {
-                string str1 = treeView1.SelectedNode.Text;
-                string[] tokens = str1.Split(new char[] { ' ', '\t', ':', ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (treeView1 == null || treeView1.SelectedNode == null) return;
+                TreeNode selected = treeView1.SelectedNode;
+                string text = selected.Text ?? "";
+                int colon = text.IndexOf(':');
+                if (colon < 0) return; // block header — not a key/value
 
-                if (tokens.Length==1)
-                {
-                    return;
-                }
-                //Point mousePosition = Control.MousePosition;
-                //Point formPosition = ((Form)sender).PointToClient(mousePosition);
-                FrmSetVal SetVal = new FrmSetVal();
-                SetVal.label1.Text = tokens[0];
-                SetVal.textBox1.Text = tokens[1];
+                string key = text.Substring(0, colon).Trim();
+                string value = text.Substring(colon + 1).Trim();
+                if (value.EndsWith(";")) value = value.Substring(0, value.Length - 1).Trim();
 
-                SetVal.StartPosition = FormStartPosition.CenterParent;
-                SetVal.ShowDialog();
-                string t = "\t";
-                //this.Controls.Add(SetVal);
-                //MessageBox.Show(str1)
-                treeView1.SelectedNode.Text = t + SetVal.label1.Text +" : "+ SetVal.textBox1.Text;
+                FrmSetVal setVal = new FrmSetVal();
+                setVal.label1.Text = key;
+                setVal.textBox1.Text = value;
+                setVal.StartPosition = FormStartPosition.CenterParent;
+                if (setVal.ShowDialog(this) != DialogResult.OK) return;
+
+                string newValue = setVal.textBox1.Text != null ? setVal.textBox1.Text.Trim() : value;
+                selected.Text = key + " : " + newValue;
                 treeView1.Refresh();
-                ModifyLine(Dtf_File, SetVal.label1.Text, SetVal.textBox1.Text); 
+
+                int lineIndex = selected.Tag is int ? (int)selected.Tag : -1;
+                ApplyDtfEdit(lineIndex, key, newValue);
             }
             catch (Exception ex)
             {
-                //ExceptionTools.Show(this, ex);
+                ExceptionTools.Show(this, ex);
             }
         }
        
@@ -553,49 +555,46 @@ namespace PrePoMax
             }
         }
 
+        /// <summary>Parse PAM-RTM brace-style .dtf into a property tree.</summary>
         private void LoadTreeViewFromDtf(string filePath)
         {
-            // 读取 dtf 文件的每一行
-            string[] lines = File.ReadAllLines(filePath);
-
-            // 使用堆栈来保存父节点，用于处理层级关系
-            Stack<TreeNode> parentStack = new Stack<TreeNode>();
-            TreeNode parentNode = null;
-
-            foreach (string line in lines)
+            if (treeView1 == null) return;
+            treeView1.BeginUpdate();
+            try
             {
-                if (line.StartsWith("["))  // 如果行以 "[" 开头，则表示一个新的父节点
+                treeView1.Nodes.Clear();
+                _dtfLines = File.ReadAllLines(filePath);
+                _dtfDirty = false;
+                Stack<TreeNode> stack = new Stack<TreeNode>();
+
+                for (int i = 0; i < _dtfLines.Length; i++)
                 {
-                    TreeNode node = new TreeNode(line.Trim('[', ']'));
-
-                    if (parentNode == null)
+                    string trimmed = _dtfLines[i].Trim();
+                    if (trimmed.Length == 0) continue;
+                    if (trimmed == "}")
                     {
-                        treeView1.Nodes.Add(node);
-                    }
-                    else
-                    {
-                        parentNode.Nodes.Add(node);
+                        if (stack.Count > 0) stack.Pop();
+                        continue;
                     }
 
-                    parentStack.Push(parentNode);
-                    parentNode = node;
+                    bool isBlock = trimmed.EndsWith("{");
+                    string display = isBlock
+                        ? trimmed.Substring(0, trimmed.Length - 1).Trim()
+                        : trimmed.TrimEnd(';').Trim();
+                    if (display.Length == 0) display = "{ }";
+
+                    TreeNode node = new TreeNode(display);
+                    node.Tag = i; // source line index for save
+                    if (stack.Count == 0) treeView1.Nodes.Add(node);
+                    else stack.Peek().Nodes.Add(node);
+                    if (isBlock) stack.Push(node);
                 }
-                else  // 否则，表示一个子节点
-                {
-                    TreeNode node = new TreeNode(line);
-
-                    if (parentNode == null)
-                    {
-                        treeView1.Nodes.Add(node);
-                    }
-                    else
-                    {
-                        parentNode.Nodes.Add(node);
-                    }
-                }
+                ExpandTreeView(treeView1.Nodes);
             }
-            // 根据层级关系展开树形结构
-            ExpandTreeView(treeView1.Nodes);
+            finally
+            {
+                treeView1.EndUpdate();
+            }
         }
 
         private void ExpandTreeView(TreeNodeCollection nodes)
@@ -607,52 +606,123 @@ namespace PrePoMax
             }
         }
 
-        private void ModifyLine(string filePath, string key, string newValue)
+        /// <summary>Update in-memory DTF line and mark dirty (written on Save).</summary>
+        private void ApplyDtfEdit(int lineIndex, string key, string newValue)
         {
-            // 读取 dtf 文件内容
-            string[] lines = File.ReadAllLines(filePath);
+            if (_dtfLines == null || _dtfLines.Length == 0) return;
+            if (string.IsNullOrEmpty(key)) return;
 
-            // 查找包含指定关键字的行并修改数据
-            for (int i = 0; i < lines.Length; i++)
+            int target = lineIndex;
+            if (target < 0 || target >= _dtfLines.Length ||
+                !_dtfLines[target].TrimStart().StartsWith(key, StringComparison.Ordinal))
             {
-                if (lines[i].Contains(key))
+                target = -1;
+                for (int i = 0; i < _dtfLines.Length; i++)
                 {
-                    // 修改行数据
-                    lines[i] = lines[i].Replace(key + " : " + lines[i].Split(':')[1].Trim(), newValue);
-                    lines[i] = key + " : " + lines[i];
-                    break;
+                    string t = _dtfLines[i].TrimStart();
+                    if (t.StartsWith(key, StringComparison.Ordinal) && t.IndexOf(':') >= 0)
+                    {
+                        target = i;
+                        break;
+                    }
                 }
             }
+            if (target < 0 || target >= _dtfLines.Length) return;
 
-            // 将修改后的数据写入 dtf 文件
-            using (StreamWriter writer = new StreamWriter(filePath))
+            string indent = "";
+            foreach (char c in _dtfLines[target])
             {
-                foreach (string line in lines)
+                if (c == ' ' || c == '\t') indent += c;
+                else break;
+            }
+
+            string val = newValue ?? "";
+            string original = _dtfLines[target];
+            int cidx = original.IndexOf(':');
+            string oldVal = cidx >= 0 ? original.Substring(cidx + 1).Trim().TrimEnd(';').Trim() : "";
+            bool wasQuoted = oldVal.StartsWith("\"") && oldVal.EndsWith("\"") && oldVal.Length >= 2;
+            if (wasQuoted && !(val.StartsWith("\"") && val.EndsWith("\"")))
+                val = "\"" + val.Trim('"') + "\"";
+
+            _dtfLines[target] = indent + key + " : " + val + ";";
+            _dtfDirty = true;
+            // Persist immediately so rtm2dmp always sees a valid .dtf
+            SaveDtfFile(false);
+        }
+
+        /// <summary>Write in-memory DTF lines to disk. Returns true if written.</summary>
+        private bool SaveDtfFile(bool promptIfUntitled = false)
+        {
+            if (string.IsNullOrEmpty(Dtf_File) || _dtfLines == null) return false;
+            if (!_dtfDirty && File.Exists(Dtf_File))
+            {
+                // Still rewrite current buffer so Save always persists tree edits
+            }
+
+            try
+            {
+                string path = Dtf_File;
+                if (promptIfUntitled)
                 {
-                    writer.WriteLine(line);
+                    using (SaveFileDialog dlg = new SaveFileDialog())
+                    {
+                        dlg.Filter = "RTM properties (*.dtf)|*.dtf|All files|*.*";
+                        dlg.FileName = Path.GetFileName(Dtf_File);
+                        dlg.InitialDirectory = Path.GetDirectoryName(Dtf_File);
+                        if (dlg.ShowDialog(this) != DialogResult.OK) return false;
+                        path = dlg.FileName;
+                    }
                 }
-                writer.Close();
+
+                File.WriteAllLines(path, _dtfLines);
+                Dtf_File = path;
+                if (dtfLabel != null) dtfLabel.Text = Dtf_File;
+                _dtfDirty = false;
+                WriteDataToOutput("DTF saved: " + path);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ExceptionTools.Show(this, ex);
+                return false;
             }
         }
 
         private void OpenDtfFile(string FileName)
         {
             Dtf_File = FileName;
-            if (!File.Exists(Dtf_File))
-                return;
-            if ((tcTabCon != null) && (dtfLabel != null) && (treeView1 != null))
+            if (!File.Exists(Dtf_File)) return;
+
+            if (treeView1 == null || tcTabCon == null || dtfLabel == null)
+                FindAndAssignTreeView(this.Controls);
+
+            if (treeView1 == null)
             {
-                try
-                {
-                    dtfLabel.Text = Dtf_File;
-                    tcTabCon.SelectedIndex = 0;
-                    treeView1.Nodes.Clear();
-                    LoadTreeViewFromDtf(Dtf_File);
-                }
-                catch (Exception ex)
-                {
-                    ExceptionTools.Show(this, ex);
-                }
+                MessageBoxes.ShowError("未找到 DTF 属性树控件 (dtflist)。");
+                return;
+            }
+
+            try
+            {
+                if (dtfLabel != null) dtfLabel.Text = Dtf_File;
+                if (_controller != null)
+                    _controller.CurrentView = ViewGeometryModelResults.Dtf;
+                else if (_modelTree != null)
+                    _modelTree.SetDtfTab();
+
+                LoadTreeViewFromDtf(Dtf_File);
+
+                treeView1.DoubleClick -= MyTreeView_DoubleClick;
+                treeView1.DoubleClick += MyTreeView_DoubleClick;
+
+                // Enable Save even when only a DTF is open (no FE model yet)
+                tsmiSave.Enabled = true;
+                tsmiSaveAs.Enabled = true;
+                tsbSave.Enabled = true;
+            }
+            catch (Exception ex)
+            {
+                ExceptionTools.Show(this, ex);
             }
         }
         //*********************************************************************************************
@@ -1041,22 +1111,34 @@ namespace PrePoMax
                         //
                         if (extension == ".pmx" || extension == ".pmh" || extension == ".frd" ||
                             extension == ".hdf5" || extension == ".erfh5" || extension == ".h5" ||
-                            extension == ".foam" || extension == ".vdb")
+                            extension == ".foam")
                             await Task.Run(() => OpenAsync(fileName, _controller.Open));
-                        else if (importExtensions.Contains(extension))
+                        else if (extension == ".vdb" || importExtensions.Contains(extension))
                         {
-                            // Create new model
+                            // Create new model then import mesh (.vdb same as .unv/.inp)
                             if (New(ModelSpaceEnum.ThreeD, unitSystemType))
                             {
-                                // Import
-                                await _controller.ImportFileAsync(fileName, false);
-                                // Set to null, otherwise the previous OpenedFileName gets overwriten on Save
-                                _controller.OpenedFileName = null; 
+                                if (extension == ".vdb")
+                                {
+                                    if (SetStateWorking(Globals.OpeningVdbText))
+                                    {
+                                        try { await _controller.ImportFileAsync(fileName, false); }
+                                        finally { SetStateReady(Globals.OpeningVdbText); }
+                                    }
+                                    _controller.OpenedFileName = fileName;
+                                }
+                                else
+                                {
+                                    await _controller.ImportFileAsync(fileName, false);
+                                    // Set to null, otherwise the previous OpenedFileName gets overwriten on Save
+                                    _controller.OpenedFileName = null;
+                                }
+                                EnsureFeModelVisibleAndDrawn(true);
                             }
                         }
                         else MessageBoxes.ShowError("The file name extension is not supported.");
                         //
-                        _vtk.SetFrontBackView(false, true);
+                        if (_vtk.Visible) _vtk.SetFrontBackView(false, true);
                     }
                     else
                     {
@@ -1708,8 +1790,22 @@ namespace PrePoMax
                 bool setGeometryView = _controller.CurrentView == ViewGeometryModelResults.Geometry;
                 bool setModelView = _controller.CurrentView == ViewGeometryModelResults.Model;
                 bool setResultsView = _controller.CurrentView == ViewGeometryModelResults.Results;
-                bool setEmptyView = (setGeometryView && !_controller.ModelInitialized) ||
-                                    (setModelView && !_controller.ModelInitialized) ||
+                bool setDtfView = _controller.CurrentView == ViewGeometryModelResults.Dtf;
+                bool hasGeometry = _controller.Model != null && _controller.Model.Geometry != null &&
+                                   _controller.Model.Geometry.Parts != null && _controller.Model.Geometry.Parts.Count > 0;
+                bool hasModelMesh = _controller.Model != null && _controller.Model.Mesh != null &&
+                                    _controller.Model.Mesh.Parts != null && _controller.Model.Mesh.Parts.Count > 0;
+                // FE mesh present but Geometry empty → prefer Model so VTK draws.
+                if (hasModelMesh && setGeometryView && !hasGeometry)
+                {
+                    setGeometryView = false;
+                    setModelView = true;
+                }
+                // Dtf tab with mesh: allow Model-style VTK visibility.
+                if (hasModelMesh && setDtfView)
+                    setModelView = true;
+                bool setEmptyView = (setGeometryView && !_controller.ModelInitialized && !hasGeometry) ||
+                                    (setModelView && !_controller.ModelInitialized && !hasModelMesh) ||
                                     (setResultsView && !_controller.ResultsInitialized);
                 
                 // Only for individul views !!!
@@ -1815,12 +1911,13 @@ namespace PrePoMax
                     //
                     _controller.ModelChanged = false; // must be here since adding a unit system changes the model
                 }
+                return update;
             }
             catch (Exception ex)
             {
                 ExceptionTools.Show(this, ex);
             }
-            return true;
+            return false;
         }
         private async void tsmiOpen_Click(object sender, EventArgs e)
         {
@@ -1835,7 +1932,7 @@ namespace PrePoMax
                                                 "|PrePoMax files|*.pmx" +
                                                 "|PrePoMax history|*.pmh" +
                                                 "|Calculix result files|*.frd" +
-                                                "|Calculix dat files|*.dat" +       // added .dat file
+                                                "|Calculix dat files|*.dat" +
                                                 "|Open DtfFiles|*.dtf" +
                                                 "|OpenFoam files|*.foam" +
                                                 "|HDF5 result files|*.hdf5;*.h5" +
@@ -1866,6 +1963,27 @@ namespace PrePoMax
                         if (extension == ".dtf")
                         {
                             OpenDtfFile(openFileDialog.FileName);
+                        }
+                        else if (extension == ".vdb")
+                        {
+                            // Open .vdb as FE mesh on UI thread so ModelInitialized + VTK draw work.
+                            if (CheckBeforeOpen(openFileDialog.FileName) &&
+                                New(ModelSpaceEnum.ThreeD, UnitSystemType.Undefined))
+                            {
+                                if (SetStateWorking(Globals.OpeningVdbText))
+                                {
+                                    try
+                                    {
+                                        await _controller.ImportFileAsync(openFileDialog.FileName, false);
+                                        _controller.OpenedFileName = openFileDialog.FileName;
+                                    }
+                                    finally
+                                    {
+                                        SetStateReady(Globals.OpeningVdbText);
+                                    }
+                                }
+                                EnsureFeModelVisibleAndDrawn(true);
+                            }
                         }
                         else if (CheckBeforeOpen(openFileDialog.FileName)) await OpenAsync(openFileDialog.FileName, _controller.Open);
                     }
@@ -1945,8 +2063,16 @@ namespace PrePoMax
                 SelectFirstComponentOfFirstFieldOutput();
             }
             //
-            if (_controller.CurrentView == ViewGeometryModelResults.Geometry) _controller.DrawGeometry(resetCamera);
-            else if (_controller.CurrentView == ViewGeometryModelResults.Model) _controller.DrawModel(resetCamera);
+            // Prefer FE mesh display when parts exist (Open .vdb / import mesh).
+            bool hasModelMesh = _controller.Model != null && _controller.Model.Mesh != null &&
+                                _controller.Model.Mesh.Parts != null && _controller.Model.Mesh.Parts.Count > 0;
+            if (hasModelMesh)
+            {
+                EnsureFeModelVisibleAndDrawn(resetCamera);
+            }
+            else if (_controller.CurrentView == ViewGeometryModelResults.Geometry) _controller.DrawGeometry(resetCamera);
+            else if (_controller.CurrentView == ViewGeometryModelResults.Model ||
+                     _controller.CurrentView == ViewGeometryModelResults.Dtf) _controller.DrawModel(resetCamera);
             else if (_controller.CurrentView == ViewGeometryModelResults.Results)
             {
                 // Set the representation which also calls Draw
@@ -1954,9 +2080,48 @@ namespace PrePoMax
                 //
                 if (resetCamera) tsmiFrontView_Click(null, null);
             }
-            else throw new NotSupportedException();
             //
             SetMenuAndToolStripVisibility();
+        }
+
+        /// <summary>
+        /// Force VTK visible, switch to Model view, redraw mesh and fit camera.
+        /// Used after VDB/UNV import when parts exist but the 3D area stayed blank.
+        /// </summary>
+        public void EnsureFeModelVisibleAndDrawn(bool resetCamera = true)
+        {
+            InvokeIfRequired(() =>
+            {
+                try
+                {
+                    if (_controller.Model == null || _controller.Model.Mesh == null ||
+                        _controller.Model.Mesh.Parts == null || _controller.Model.Mesh.Parts.Count == 0)
+                        return;
+
+                    // Avoid CurrentView setter re-entrancy (Redraw) while drawing.
+                    if (_controller.CurrentView != ViewGeometryModelResults.Model)
+                    {
+                        // Set field via Model path without going through Dtf-unsafe code
+                        _controller.CurrentView = ViewGeometryModelResults.Model;
+                    }
+                    else
+                        SetMenuAndToolStripVisibility();
+
+                    if (_vtk != null)
+                    {
+                        _vtk.Visible = true;
+                        _vtk.Enabled = true;
+                        _vtk.BringToFront();
+                    }
+                    _controller.DrawModel(false);
+                    if (resetCamera) SetFrontBackView(true, true);
+                    SetMenuAndToolStripVisibility();
+                }
+                catch (Exception ex)
+                {
+                    ExceptionTools.Show(this, ex);
+                }
+            });
         }
         internal void tsmiImportFile_Click(object sender, EventArgs e)
         {
@@ -1966,10 +2131,20 @@ namespace PrePoMax
         {
             try
             {
+                // DTF-only session: persist .dtf edits (not PMX)
+                if (!string.IsNullOrEmpty(Dtf_File) && _dtfLines != null &&
+                    !_controller.ModelInitialized && !_controller.ResultsInitialized)
+                {
+                    SetStateWorking(Globals.SavingText);
+                    SaveDtfFile(false);
+                    return;
+                }
                 if (!_controller.ModelInitialized && !_controller.ResultsInitialized)
                     throw new CaeException("There is no model or results to save.");
                 //
                 SetStateWorking(Globals.SavingText);
+                if (!string.IsNullOrEmpty(Dtf_File) && _dtfLines != null && _dtfDirty)
+                    SaveDtfFile(false);
                 await Task.Run(() => _controller.Save());
             }
             catch (Exception ex)
@@ -1985,10 +2160,19 @@ namespace PrePoMax
         {
             try
             {
+                if (!string.IsNullOrEmpty(Dtf_File) && _dtfLines != null &&
+                    !_controller.ModelInitialized && !_controller.ResultsInitialized)
+                {
+                    SetStateWorking(Globals.SavingAsText);
+                    SaveDtfFile(true);
+                    return;
+                }
                 if (!_controller.ModelInitialized && !_controller.ResultsInitialized)
                     throw new CaeException("There is no model or results to save.");
                 //
                 SetStateWorking(Globals.SavingAsText);
+                if (!string.IsNullOrEmpty(Dtf_File) && _dtfLines != null && _dtfDirty)
+                    SaveDtfFile(false);
                 await Task.Run(() => _controller.SaveAs());
             }
             catch (Exception ex)
@@ -2432,12 +2616,36 @@ namespace PrePoMax
                 ExceptionTools.Show(this, ex);
             }
         }
-        private void tsmiRecentFile_Click(object sender, EventArgs e)
+        private async void tsmiRecentFile_Click(object sender, EventArgs e)
         {
             try
             {
                 string fileName = ((ToolStripMenuItem)sender).Name;
-                if (CheckBeforeOpen(fileName)) OpenAsync(fileName, _controller.Open);
+                string extension = Path.GetExtension(fileName).ToLower();
+                if (extension == ".dtf")
+                {
+                    OpenDtfFile(fileName);
+                }
+                else if (extension == ".vdb")
+                {
+                    if (CheckBeforeOpen(fileName) && New(ModelSpaceEnum.ThreeD, UnitSystemType.Undefined))
+                    {
+                        if (SetStateWorking(Globals.OpeningVdbText))
+                        {
+                            try
+                            {
+                                await _controller.ImportFileAsync(fileName, false);
+                                _controller.OpenedFileName = fileName;
+                            }
+                            finally
+                            {
+                                SetStateReady(Globals.OpeningVdbText);
+                            }
+                        }
+                        EnsureFeModelVisibleAndDrawn(true);
+                    }
+                }
+                else if (CheckBeforeOpen(fileName)) await OpenAsync(fileName, _controller.Open);
             }
             catch (Exception ex)
             {
@@ -7945,7 +8153,7 @@ namespace PrePoMax
         }
         public bool IsStateOpening()
         {
-            return tsslState.Text == Globals.OpeningText;
+            return tsslState.Text == Globals.OpeningText || tsslState.Text == Globals.OpeningVdbText;
         }
 
         private void tsslCancel_MouseDown(object sender, MouseEventArgs e)

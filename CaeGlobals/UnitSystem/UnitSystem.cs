@@ -658,10 +658,13 @@ namespace CaeGlobals
                 StringHeatTransferCoefficientConverter.SetAreaUnit = AreaUnitAbbreviation;
                 StringHeatTransferCoefficientConverter.SetTemperatureDeltaUnit = TemperatureDeltaUnitAbbreviation;
             }
-            // Initial values of constants
-            StringTemperatureUndefinedConverter.SetInitialValue = Tools.RoundToSignificantDigits(AbsoluteZero, 6);
-            StringStefanBoltzmannUndefinedConverter.SetInitialValue = Tools.RoundToSignificantDigits(StefanBoltzmann, 6);
-            StringNewtonGravityUndefinedConverter.SetInitialValue = Tools.RoundToSignificantDigits(NewtonGravity, 6);
+            // Initial values of constants (never fail UnitSystem init / PMX deserialize)
+            try { StringTemperatureUndefinedConverter.SetInitialValue = Tools.RoundToSignificantDigits(AbsoluteZero, 6); }
+            catch { StringTemperatureUndefinedConverter.SetInitialValue = 0; }
+            try { StringStefanBoltzmannUndefinedConverter.SetInitialValue = Tools.RoundToSignificantDigits(StefanBoltzmann, 6); }
+            catch { StringStefanBoltzmannUndefinedConverter.SetInitialValue = 5.67038E-8; }
+            try { StringNewtonGravityUndefinedConverter.SetInitialValue = Tools.RoundToSignificantDigits(NewtonGravity, 6); }
+            catch { StringNewtonGravityUndefinedConverter.SetInitialValue = 6.67430E-11; }
         }
         public double Convert(double value, TypeConverter converter, UnitSystem toSystem)
         {

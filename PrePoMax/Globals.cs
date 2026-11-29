@@ -12,11 +12,15 @@ namespace PrePoMax
         public static string HomePage = "http://www.jinglincae.com/";
         /// </summary>
         //
+        // Display name (UI). PMX file header uses FileFormatVersion (ASCII only, max 32 bytes).
         //public static string ProgramName = "PrePoMax v1.4.0";
-        public static string ProgramName = "RTM成型仿真软件 v1.0";
+        public static string ProgramName = "RTM成型仿真软件 v1.0.0";
+        // Must stay ASCII and end with "vX.Y.Z" — written into the first 32 bytes of .pmx.
+        public static string FileFormatVersion = "PrePoMax v1.0.0";
         //
         public static string ReadyText = "Ready";
         public static string OpeningText = "Opening...";
+        public static string OpeningVdbText = "Opening VDB...";
         public static string ImportingText = "Importing...";
         public static string SavingText = "Saving...";
         public static string SavingAsText = "Saving As...";

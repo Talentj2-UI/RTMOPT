@@ -164,8 +164,9 @@ namespace UserControls
             this.cltvResults = new UserControls.CodersLabTreeView();
 
             this.tpDtf = new System.Windows.Forms.TabPage();
-            //this.stbResults = new UserControls.SearchTextBox();
-            this.cltvDtf= new System.Windows.Forms.TreeView();
+            this.dtfLabel = new System.Windows.Forms.Label();
+            this.dtfLabel.Name = "dtfLabel";
+            this.cltvDtf = new System.Windows.Forms.TreeView();
             this.cltvDtf.Name = "dtflist";
 
             this.cmsTree.SuspendLayout();
@@ -604,10 +605,11 @@ namespace UserControls
             // 
             // tcGeometryModelResults
             //
-            this.tcGeometryModelResults.Controls.Add(this.tpDtf);
+            // Geometry first so startup lands on a VTK-safe tab (not DTF).
             this.tcGeometryModelResults.Controls.Add(this.tpGeometry);
             this.tcGeometryModelResults.Controls.Add(this.tpModel);
             this.tcGeometryModelResults.Controls.Add(this.tpResults);
+            this.tcGeometryModelResults.Controls.Add(this.tpDtf);
             
             
             this.tcGeometryModelResults.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -622,13 +624,19 @@ namespace UserControls
             this.tcGeometryModelResults.Deselecting += new System.Windows.Forms.TabControlCancelEventHandler(this.tcGeometryModelResults_Deselecting);
 
             this.tpDtf.Controls.Add(this.cltvDtf);
+            this.tpDtf.Controls.Add(this.dtfLabel);
             this.tpDtf.Name = "tpDTF";
             this.tpDtf.Size = new System.Drawing.Size(231, 470);
             this.tpDtf.TabIndex = 3;
-            //his.tpGeometry.Text = "Geometry";
             this.tpDtf.Text = "DTF 文件";
             this.tpDtf.UseVisualStyleBackColor = true;
-            this.cltvDtf.Dock = DockStyle.Fill;
+            this.dtfLabel.Dock = System.Windows.Forms.DockStyle.Top;
+            this.dtfLabel.AutoEllipsis = true;
+            this.dtfLabel.Height = 22;
+            this.dtfLabel.Text = "";
+            this.cltvDtf.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cltvDtf.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.cltvDtf.HideSelection = false;
 
             // 
             // tpGeometry
@@ -1013,6 +1021,7 @@ namespace UserControls
         #endregion
 
         private System.Windows.Forms.TreeView cltvDtf;
+        private System.Windows.Forms.Label dtfLabel;
         private System.Windows.Forms.TabPage tpDtf;
         private CodersLabTreeView cltvModel;
         private System.Windows.Forms.ContextMenuStrip cmsTree;
