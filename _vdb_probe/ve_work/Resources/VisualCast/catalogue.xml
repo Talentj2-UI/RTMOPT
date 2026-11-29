@@ -1,0 +1,5677 @@
+<?xml version="1.0"?>
+<MTXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:noNamespaceSchemaLocation="../MTX/mtxml.xsd" Version="2.1">
+  <Definitions>
+    <Classifications>
+      <Classification ID="VisualCAST" Name="All">
+        <Class ID="Al" Name="Al"/>
+        <Class ID="Cu" Name="Cu"/>
+        <Class ID="Fe_Cast_Iron" Name="Fe (Cast Iron)"/>
+        <Class ID="Fe_Steel" Name="Fe (Steel)"/>
+        <Class ID="Mg" Name="Mg"/>
+        <Class ID="Ni" Name="Ni"/>
+        <Class ID="Ti" Name="Ti"/>
+        <Class ID="Zn" Name="Zn"/>
+        <Class ID="Permanent_Mold" Name="Permanent Mold"/>
+        <Class ID="Chill" Name="Chill"/>
+        <Class ID="Sand" Name="Sand"/>
+        <Class ID="Core" Name="Core"/>
+        <Class ID="Ceramic" Name="Ceramic">
+          <SubClasses ID="ceramic_classes" Name="ceramic_classes">
+            <Class ID="Imerys" Name="Imerys"/>
+          </SubClasses>
+        </Class>
+        <Class ID="Wrap" Name="Wrap"/>
+        <Class ID="Insulation_Sleeves" Name="Insulation Sleeves"/>
+        <Class ID="Exothermic_Sleeves" Name="Exothermic Sleeves"/>
+        <Class ID="Exothermic" Name="Exothermic"/>
+        <Class ID="Filter" Name="Filter"/>
+        <Class ID="Others" Name="Others"/>
+        <Class ID="Elements" Name="Elements"/>
+      </Classification>
+      <Classification ID="domain" Name="Domain">
+        <Metadata>
+          <Name>Visual Cast Domains</Name>
+          <ObjectType>Domains</ObjectType>
+        </Metadata>
+        <Class ID="ProCast" Name="Pro Cast"/>
+        <Class ID="QuikCast" Name="Quik Cast"/>
+      </Classification>
+    </Classifications>
+  </Definitions>
+  <AttributeCatalog ID="Visual_CAST">
+    <Metadata>
+      <Name>Visual CAST</Name>
+    </Metadata>
+    <Attribute ID="TIME">
+      <Metadata>
+        <Name>Time</Name>
+        <Description>Time</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="TEMP">
+      <Metadata>
+        <Name>Temperature</Name>
+        <Description>Temperature</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Solid_fraction">
+      <Metadata>
+        <Name>Fraction Solid</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="F(T,CR)">
+            <ParameterAxis IDref="TEMP"/>
+            <ParameterFixed IDref="Cooling_rate"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cooling_rate">
+      <Metadata>
+        <Name>Cooling rate</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COOLING_RATE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Eutectic">
+      <Metadata>
+        <Name>Eutectic</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Solidification_Contraction">
+      <Metadata>
+        <Name>Solidification Contraction(%)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <!--Attribute ID="Selected_Phases">
+      <Metadata>
+        <Name>Phase Name</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Ferrite"/>
+        <ChoiceItem Name="Pearlite"/>
+        <ChoiceItem Name="Bainite"/>
+        <ChoiceItem Name="Martensite"/>
+        <ChoiceItem Name="Tempered Martensite"/>
+        <ChoiceItem Name="Austenite"/>
+      </StringChoice>
+    </Attribute-->
+    <Attribute ID="Thermal_conductivity">
+      <Metadata>
+        <Name>Conductivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Density">
+      <Metadata>
+        <Name>Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="F(t)">
+            <Attribute IDref="TIME"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TIME"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="InitialDensity">
+      <Metadata>
+        <Name>Initial Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="GasConcentration">
+      <Metadata>
+        <Name>Gas Concentration</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="GASCONCENTRATION"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(t)">
+            <Attribute IDref="TIME"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Specific_heat_capacity">
+      <Metadata>
+        <Name>Specific Heat</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Enthalpy">
+      <Metadata>
+        <Name>Enthalpy</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="HEAT"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="F(T,Phase,CR)">
+            <ParameterAxis IDref="TEMP"/>
+            <ParameterFixed IDref="Phase"/>
+            <ParameterFixed IDref="Cooling_rate"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Latent_heat_of_fusion">
+      <Metadata>
+        <Name>Latent Heat</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="HEAT"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Liquidus_temperature">
+      <Metadata>
+        <Name>Liquidus</Name>
+      </Metadata>
+      <Float Format="%d">
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Solidus_temperature">
+      <Metadata>
+        <Name>Solidus</Name>
+      </Metadata>
+      <Float Format="%d">
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_VISC_LAW">
+      <Metadata>
+        <Name>Viscosity</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="Dynamic_viscosity">
+      <Metadata>
+        <Name>Newtonian Viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="F(t)">
+            <Attribute IDref="TIME"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ZERO_VISC">
+      <Metadata>
+        <Name>Zero Viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_INFINITE_VISC">
+      <Metadata>
+        <Name>Infinite Viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_VISC_PHASE_SHIFT">
+      <Metadata>
+        <Name>Phase Shift</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_VISC_POWER">
+      <Metadata>
+        <Name>Power</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_VISC_YASUDA">
+      <Metadata>
+        <Name>Yasuda</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_VISC_KFACTOR">
+      <Metadata>
+        <Name>K Factor</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Surface_tension">
+      <Metadata>
+        <Name>Surface Tension</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SURFACE_LOAD"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Permeability">
+      <Metadata>
+        <Name>Permeability</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="AREA"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(fs)">
+            <Attribute IDref="Solid_fraction"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_PERMEABILITY_AFS">
+      <Metadata>
+        <Name>AFS Permeability Number</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(fs)">
+            <Attribute IDref="Solid_fraction"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Material_model_type">
+      <Metadata>
+        <Name>Type</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="Youngs_modulus">
+      <Metadata>
+        <Name>Young's Modulus</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Poissons_ratio">
+      <Metadata>
+        <Name>Poisson's Ratio</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Yield_stress">
+      <Metadata>
+        <Name>Yield Stress</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Thermal_expansion_secant">
+      <Metadata>
+        <Name>Secant</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFF_THER_EXPO"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Thermal_expansion_secant_reference_temperature">
+      <Metadata>
+        <Name>Secant Ref.Temp</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_TH_EXPANSION_STRAIN">
+      <Metadata>
+        <Name>Strain</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Plastic_hardening_modulus">
+      <Metadata>
+        <Name>Plastic Modulus</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ultimate_stress">
+      <Metadata>
+        <Name>Ultimate Stress</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Hardening_exponent">
+      <Metadata>
+        <Name>Hardening Exponent</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_HARDENING_TABLE">
+      <Metadata>
+        <Name>Use tables(Nb Tables)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Kinematic_hardening_param1">
+      <Metadata>
+        <Name>Parameter1</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Kinematic_hardening_param2">
+      <Metadata>
+        <Name>Parameter2</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Viscoplasticity_viscous_param">
+      <Metadata>
+        <Name>Viscous Param</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Hardening_annealing_temp">
+      <Metadata>
+        <Name>Annealing Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Viscoplasticity_viscous_normalization_stress">
+      <Metadata>
+        <Name>Viscous Param Norm. Stress</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Viscoplasticity_viscous_power">
+      <Metadata>
+        <Name>Visco Power</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Viscoplasticity_activation_energy">
+      <Metadata>
+        <Name>Activation Energy</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ENERGY"/>
+        </Units>
+        <Dependencies/>
+      </Float>
+    </Attribute>
+    <Attribute ID="Viscoplasticity_strain_power">
+      <Metadata>
+        <Name>Strain Power</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Function Label="Function">
+            <Attribute IDref="TEMP"/>
+          </Function>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Visco_elastic_shear_modulus_ref_temp">
+      <Metadata>
+        <Name>Reference Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Visco_elastic_shear_modulus_C1_constant">
+      <Metadata>
+        <Name>C1 Constant</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Visco_elastic_shear_modulus_C2_constant">
+      <Metadata>
+        <Name>C2 Constant</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Visco_elastic_shear_modulus_relaxation">
+      <Metadata>
+        <Name>Relaxation</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(t)">
+            <Attribute IDref="TIME"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Void_fraction">
+      <Metadata>
+        <Name>Void Fraction</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Surface_area">
+      <Metadata>
+        <Name>Surface Area per Unit Volume</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PER_LENGTH"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pressure_drop">
+      <Metadata>
+        <Name>Pressure Drop</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Length">
+      <Metadata>
+        <Name>Length</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="LENGTH"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Flow_rate">
+      <Metadata>
+        <Name>Flow Rate</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VELOCITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Filter_viscosity">
+      <Metadata>
+        <Name>Viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Exothermic_burnt_fraction">
+      <Metadata>
+        <Name>Burnt Fraction</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(t)">
+            <Attribute IDref="TIME"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Exothermic_ignition_temperature">
+      <Metadata>
+        <Name>Ignition Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Exothermic_energy">
+      <Metadata>
+        <Name>Exothermic Energy</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="HEAT"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Exothermic_burning_time">
+      <Metadata>
+        <Name>Burning Time</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ANISO_2_PERMEABILITY">
+      <Metadata>
+        <Name>Permeability, 2nd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="AREA"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ANISO_3_PERMEABILITY">
+      <Metadata>
+        <Name>Permeability, 3rd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="AREA"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ANISO_2_CONDUCTIVITY">
+      <Metadata>
+        <Name>Thermal Conductivity, 2nd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ANISO_3_CONDUCTIVITY">
+      <Metadata>
+        <Name>Thermal Conductivity, 3rd principal axis</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="CONDUCTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A0">
+      <Metadata>
+        <Name>Micro-porosity data(A0)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A1">
+      <Metadata>
+        <Name>Micro-porosity data(A1)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A2">
+      <Metadata>
+        <Name>Micro-porosity data(A2)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A12">
+      <Metadata>
+        <Name>Micro-porosity data(A12)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_B1">
+      <Metadata>
+        <Name>Micro-porosity data(B1)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_MICRO_POROSITY_DATA_B2">
+      <Metadata>
+        <Name>Micro-porosity data(B2)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_THIXOTROPIC_DATA_SHEAR">
+      <Metadata>
+        <Name>Thixotropic data(Shear)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_THIXOTROPIC_DATA_EXPN">
+      <Metadata>
+        <Name>Thixotropic data(ExpN)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_THIXOTROPIC_DATA_EXPM">
+      <Metadata>
+        <Name>Thixotropic data(ExpM)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_ALLOY_THIXOTROPIC_DATA_KVISCO">
+      <Metadata>
+        <Name>Thixotropic data(KVisco)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_DENSITY_OF_SAND">
+      <Metadata>
+        <Name>Density of sand</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_FIRST_PARAM_SAND_VISCOSITY">
+      <Metadata>
+        <Name>First parameter for sand viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_SECOND_PARAM_SAND_VISCOSITY">
+      <Metadata>
+        <Name>Second parameter for sand viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_INVERSE_SLOPE_SAND_VISCOSITY">
+      <Metadata>
+        <Name>Inverse slope factor for sand viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="REVOLUTION"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_COMPACTION_FACTOR_SAND_VISCOSITY">
+      <Metadata>
+        <Name>Compaction factor for sand viscosity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MASSFLRATE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_POROSITY_OF_SAND">
+      <Metadata>
+        <Name>Porosity of sand</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref=""/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_DIAMETER_OF_SAND_PARTICLE">
+      <Metadata>
+        <Name>Diameter of sand particles</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="LENGTH"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_DENSITY_OF_ACTIVE_GAS">
+      <Metadata>
+        <Name>Density of active gas</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_DYN_VISCOSITY_OF_ACTIVE_GAS">
+      <Metadata>
+        <Name>Dynamic viscosity of active gas</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VISCOCITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_DIFFUSION_COEFF_ACTIVE_GAS">
+      <Metadata>
+        <Name>Diffusion coefficient for active gas</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DIFFUSION"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_GAS_CONST_ACTIVE_GAS">
+      <Metadata>
+        <Name>Ideal gas constant for active gas</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_GAS_CONST_AIR">
+      <Metadata>
+        <Name>Ideal gas constant for air</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MatmlProp_CORE_ATOM_PRESS_IDEAL_GAS">
+      <Metadata>
+        <Name>Atmospheric pressure for ideal gas</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MTXProp_PERMITTIVITY">
+      <Metadata>
+        <Name>Permittivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PERMITTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MTXProp_PERMITTIVITY_CONSTANT">
+      <Metadata>
+        <Name>Reference Permittivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PERMITTIVITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MTXProp_PERMITTIVITY_RELATIVE">
+      <Metadata>
+        <Name>Relative Permittivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MTXProp_MAG_PERMEABILITY">
+      <Metadata>
+        <Name>Mag. Permeability</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="MAGPERMEABILITY"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="MTXProp_ELEC_CONDUCTIVITY">
+      <Metadata>
+        <Name>Elect. Conductivity</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="ELECOND"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Al_weight_content">
+      <Metadata>
+        <Name>Al</Name>
+        <Description>Al weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Si_weight_content">
+      <Metadata>
+        <Name>Si</Name>
+        <Description>Si weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Mn_weight_content">
+      <Metadata>
+        <Name>Mn</Name>
+        <Description>Mn weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Mg_weight_content">
+      <Metadata>
+        <Name>Mg</Name>
+        <Description>Mg weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cu_weight_content">
+      <Metadata>
+        <Name>Cu</Name>
+        <Description>Cu weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fe_weight_content">
+      <Metadata>
+        <Name>Fe</Name>
+        <Description>Fe weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="V_weight_content">
+      <Metadata>
+        <Name>V</Name>
+        <Description>V weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ti_weight_content">
+      <Metadata>
+        <Name>Ti</Name>
+        <Description>Ti weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="C_weight_content">
+      <Metadata>
+        <Name>C</Name>
+        <Description>C weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Zn_weight_content">
+      <Metadata>
+        <Name>Zn</Name>
+        <Description>Zn weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Sn_weight_content">
+      <Metadata>
+        <Name>Sn</Name>
+        <Description>Sn weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cr_weight_content">
+      <Metadata>
+        <Name>Cr</Name>
+        <Description>Cr weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ni_weight_content">
+      <Metadata>
+        <Name>Ni</Name>
+        <Description>Ni weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Zr_weight_content">
+      <Metadata>
+        <Name>Zr</Name>
+        <Description>Zr weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Mo_weight_content">
+      <Metadata>
+        <Name>Mo</Name>
+        <Description>Mo weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="N_weight_content">
+      <Metadata>
+        <Name>N</Name>
+        <Description>N weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="B_weight_content">
+      <Metadata>
+        <Name>B</Name>
+        <Description>B weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Y_weight_content">
+      <Metadata>
+        <Name>Y</Name>
+        <Description>Y weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ag_weight_content">
+      <Metadata>
+        <Name>Ag</Name>
+        <Description>Ag weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Co_weight_content">
+      <Metadata>
+        <Name>Co</Name>
+        <Description>Co weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ge_weight_content">
+      <Metadata>
+        <Name>Ge</Name>
+        <Description>Ge weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Sc_weight_content">
+      <Metadata>
+        <Name>Sc</Name>
+        <Description>Sc weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Sr_weight_content">
+      <Metadata>
+        <Name>Sr</Name>
+        <Description>Sr weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Re_weight_content">
+      <Metadata>
+        <Name>Re</Name>
+        <Description>Re weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="H_weight_content">
+      <Metadata>
+        <Name>H</Name>
+        <Description>H weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="O_weight_content">
+      <Metadata>
+        <Name>O</Name>
+        <Description>O weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="P_weight_content">
+      <Metadata>
+        <Name>P</Name>
+        <Description>P weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pb_weight_content">
+      <Metadata>
+        <Name>Pb</Name>
+        <Description>Pb weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ca_weight_content">
+      <Metadata>
+        <Name>Ca</Name>
+        <Description>Ca weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ce_weight_content">
+      <Metadata>
+        <Name>Ce</Name>
+        <Description>Ce weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Gd_weight_content">
+      <Metadata>
+        <Name>Gd</Name>
+        <Description>Gd weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Li_weight_content">
+      <Metadata>
+        <Name>Li</Name>
+        <Description>Li weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Nd_weight_content">
+      <Metadata>
+        <Name>Nd</Name>
+        <Description>Nd weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Hf_weight_content">
+      <Metadata>
+        <Name>Hf</Name>
+        <Description>Hf weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="W_weight_content">
+      <Metadata>
+        <Name>W</Name>
+        <Description>W weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ta_weight_content">
+      <Metadata>
+        <Name>Ta</Name>
+        <Description>Ta weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Nb_weight_content">
+      <Metadata>
+        <Name>Nb</Name>
+        <Description>Nb weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="S_weight_content">
+      <Metadata>
+        <Name>S</Name>
+        <Description>S weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="compu_therm_flag">
+      <Metadata>
+        <Name>Computherm</Name>
+        <Description>CompuTherm Computations</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="cafe_flag">
+      <Metadata>
+        <Name>CAFE</Name>
+        <Description>Flag which is required for cafe option</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="back_diffusion_cooling_rate">
+      <Metadata>
+        <Name>Cooling Rate(K/sec)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="back_diffusion_cooling_rate_FsPath">
+      <Metadata>
+        <Name>Cooling Rate_Fs(K/sec)</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="back_diffusion_cooling_rate_FsPath_table">
+      <Metadata>
+        <Name>Cooling rates for multiple solidification(K/sec)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Variable">
+            <Attribute IDref="back_diffusion_cooling_rate_FsPath" />
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Precipitation">
+      <Metadata>
+        <Name>Precipitation</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Exothermic_power">
+      <Metadata>
+        <Name>Power</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="VOLHEAT"/>
+        </Units>
+        <Dependencies>
+          <SimpleValue Label="Const."/>
+          <Curve Label="F(T)">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+          <Curve Label="F(t)">
+            <Attribute IDref="TIME"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Heat_of_decomposition">
+      <Metadata>
+        <Name>Heat of decomposition</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="HEAT"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="HTC_Metal_Foam">
+      <Metadata>
+        <Name>HT. Coefficient between Metal and Foam</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COEFFICIENT_HEATTRANSFER"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Foam_density">
+      <Metadata>
+        <Name>Density</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="DENSITY"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Foam_Specific_Heat">
+      <Metadata>
+        <Name>Specific Heat</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="SPECIFIC_HEAT"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="compu_therm_solid_diffusion">
+      <Metadata>
+        <Name>Solid Diffusion Model</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Scheil"/>
+        <ChoiceItem Name="Lever"/>
+        <ChoiceItem Name="Back Diffusion"/>
+        <ChoiceItem Name="Multiple Solidification"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="Phase">
+      <Metadata>
+        <Name>Phase</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Liquid"/>
+        <ChoiceItem Name="Solid"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="Exothermic_Option">
+      <Metadata>
+        <Name>Exothermic Option</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Energy"/>
+        <ChoiceItem Name="Power"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="PhaseFraction">
+      <Metadata>
+        <Name>Phase Fraction</Name>
+        <Description>Phase Fraction</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Curves">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="YieldStrength">
+      <Metadata>
+        <Name>Yield Strength</Name>
+        <Description>Yield Strength</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Yield Strength">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TensileStrength">
+      <Metadata>
+        <Name>Tensile Strength</Name>
+        <Description>Tensile Strength</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="PRESSURE"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Tensile Strength">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="BrinellHardness">
+      <Metadata>
+        <Name>Brinell Hardness</Name>
+        <Description>Brinell Hardness</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="BRINELL_HARDNESS"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Brinell Hardness">
+            <Attribute IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="mat_name">
+      <Metadata>
+        <Name>Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_short_name">
+      <Metadata>
+        <Name>Short Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_other_name">
+      <Metadata>
+        <Name>Other Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_description">
+      <Metadata>
+        <Name>Description</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_secure_string">
+      <Metadata>
+        <Name>Security String</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_owner_name">
+      <Metadata>
+        <Name>Owner Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_source">
+      <Metadata>
+        <Name>Source</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_analysis_type">
+      <Metadata>
+        <Name>Analysis Type</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_last_modified_by">
+      <Metadata>
+        <Name>Last Modified By</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_reason_to_modify">
+      <Metadata>
+        <Name>Reason To Modify</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_version_info">
+      <Metadata>
+        <Name>Version Info</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="mat_last_modified">
+      <Metadata>
+        <Name>Last Modified</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="He_weight_content">
+      <Metadata>
+        <Name>He</Name>
+        <Description>He weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Be_weight_content">
+      <Metadata>
+        <Name>Be</Name>
+        <Description>Be weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="F_weight_content">
+      <Metadata>
+        <Name>F</Name>
+        <Description>F weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ne_weight_content">
+      <Metadata>
+        <Name>Ne</Name>
+        <Description>Ne weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Na_weight_content">
+      <Metadata>
+        <Name>Na</Name>
+        <Description>Na weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cl_weight_content">
+      <Metadata>
+        <Name>Cl</Name>
+        <Description>Cl weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ar_weight_content">
+      <Metadata>
+        <Name>Ar</Name>
+        <Description>Ar weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="K_weight_content">
+      <Metadata>
+        <Name>K</Name>
+        <Description>K weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ga_weight_content">
+      <Metadata>
+        <Name>Ga</Name>
+        <Description>Ga weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="As_weight_content">
+      <Metadata>
+        <Name>As</Name>
+        <Description>As weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Se_weight_content">
+      <Metadata>
+        <Name>Se</Name>
+        <Description>Se weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Br_weight_content">
+      <Metadata>
+        <Name>Br</Name>
+        <Description>Br weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Kr_weight_content">
+      <Metadata>
+        <Name>Kr</Name>
+        <Description>Kr weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rb_weight_content">
+      <Metadata>
+        <Name>Rb</Name>
+        <Description>Rb weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Tc_weight_content">
+      <Metadata>
+        <Name>Tc</Name>
+        <Description>Tc weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ru_weight_content">
+      <Metadata>
+        <Name>Ru</Name>
+        <Description>Ru weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rh_weight_content">
+      <Metadata>
+        <Name>Rh</Name>
+        <Description>Rh weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pd_weight_content">
+      <Metadata>
+        <Name>Pd</Name>
+        <Description>Pd weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cd_weight_content">
+      <Metadata>
+        <Name>Cd</Name>
+        <Description>Cd weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="In_weight_content">
+      <Metadata>
+        <Name>In</Name>
+        <Description>In weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Sb_weight_content">
+      <Metadata>
+        <Name>Sb</Name>
+        <Description>Sb weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Te_weight_content">
+      <Metadata>
+        <Name>Te</Name>
+        <Description>Te weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="I_weight_content">
+      <Metadata>
+        <Name>I</Name>
+        <Description>I weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Xe_weight_content">
+      <Metadata>
+        <Name>Xe</Name>
+        <Description>Xe weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cs_weight_content">
+      <Metadata>
+        <Name>Cs</Name>
+        <Description>Cs weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ba_weight_content">
+      <Metadata>
+        <Name>Ba</Name>
+        <Description>Ba weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="La_weight_content">
+      <Metadata>
+        <Name>La</Name>
+        <Description>La weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pr_weight_content">
+      <Metadata>
+        <Name>Pr</Name>
+        <Description>Pr weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pm_weight_content">
+      <Metadata>
+        <Name>Pm</Name>
+        <Description>Pm weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Sm_weight_content">
+      <Metadata>
+        <Name>Sm</Name>
+        <Description>Sm weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Eu_weight_content">
+      <Metadata>
+        <Name>Eu</Name>
+        <Description>Eu weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Tb_weight_content">
+      <Metadata>
+        <Name>Tb</Name>
+        <Description>Tb weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Dy_weight_content">
+      <Metadata>
+        <Name>Dy</Name>
+        <Description>Dy weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ho_weight_content">
+      <Metadata>
+        <Name>Ho</Name>
+        <Description>Ho weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Er_weight_content">
+      <Metadata>
+        <Name>Er</Name>
+        <Description>Er weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Tm_weight_content">
+      <Metadata>
+        <Name>Tm</Name>
+        <Description>Tm weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Yb_weight_content">
+      <Metadata>
+        <Name>Yb</Name>
+        <Description>Yb weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Lu_weight_content">
+      <Metadata>
+        <Name>Lu</Name>
+        <Description>Lu weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Os_weight_content">
+      <Metadata>
+        <Name>Os</Name>
+        <Description>Os weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ir_weight_content">
+      <Metadata>
+        <Name>Ir</Name>
+        <Description>Ir weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pt_weight_content">
+      <Metadata>
+        <Name>Pt</Name>
+        <Description>Pt weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Au_weight_content">
+      <Metadata>
+        <Name>Au</Name>
+        <Description>Au weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Hg_weight_content">
+      <Metadata>
+        <Name>Hg</Name>
+        <Description>Hg weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Tl_weight_content">
+      <Metadata>
+        <Name>Tl</Name>
+        <Description>Tl weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Bi_weight_content">
+      <Metadata>
+        <Name>Bi</Name>
+        <Description>Bi weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Po_weight_content">
+      <Metadata>
+        <Name>Po</Name>
+        <Description>Po weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="At_weight_content">
+      <Metadata>
+        <Name>At</Name>
+        <Description>At weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rn_weight_content">
+      <Metadata>
+        <Name>Rn</Name>
+        <Description>Rn weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fr_weight_content">
+      <Metadata>
+        <Name>Fr</Name>
+        <Description>Fr weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ra_weight_content">
+      <Metadata>
+        <Name>Ra</Name>
+        <Description>Ra weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Ac_weight_content">
+      <Metadata>
+        <Name>Ac</Name>
+        <Description>Ac weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Th_weight_content">
+      <Metadata>
+        <Name>Th</Name>
+        <Description>Th weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pa_weight_content">
+      <Metadata>
+        <Name>Pa</Name>
+        <Description>Pa weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="U_weight_content">
+      <Metadata>
+        <Name>U</Name>
+        <Description>U weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Np_weight_content">
+      <Metadata>
+        <Name>Np</Name>
+        <Description>Np weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Pu_weight_content">
+      <Metadata>
+        <Name>Pu</Name>
+        <Description>Pu weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Am_weight_content">
+      <Metadata>
+        <Name>Am</Name>
+        <Description>Am weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cm_weight_content">
+      <Metadata>
+        <Name>Cm</Name>
+        <Description>Cm weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Bk_weight_content">
+      <Metadata>
+        <Name>Bk</Name>
+        <Description>Bk weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Cf_weight_content">
+      <Metadata>
+        <Name>Cf</Name>
+        <Description>Cf weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Es_weight_content">
+      <Metadata>
+        <Name>Es</Name>
+        <Description>Es weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Fm_weight_content">
+      <Metadata>
+        <Name>Fm</Name>
+        <Description>Fm weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Md_weight_content">
+      <Metadata>
+        <Name>Md</Name>
+        <Description>Md weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="No_weight_content">
+      <Metadata>
+        <Name>No</Name>
+        <Description>No weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Lr_weight_content">
+      <Metadata>
+        <Name>Lr</Name>
+        <Description>Lr weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Rf_weight_content">
+      <Metadata>
+        <Name>Rf</Name>
+        <Description>Rf weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Db_weight_content">
+      <Metadata>
+        <Name>Db</Name>
+        <Description>Db weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Sg_weight_content">
+      <Metadata>
+        <Name>Sg</Name>
+        <Description>Sg weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Bh_weight_content">
+      <Metadata>
+        <Name>Bh</Name>
+        <Description>Bh weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Hs_weight_content">
+      <Metadata>
+        <Name>Hs</Name>
+        <Description>Hs weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Mt_weight_content">
+      <Metadata>
+        <Name>Mt</Name>
+        <Description>Mt weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Uun_weight_content">
+      <Metadata>
+        <Name>Uun</Name>
+        <Description>Uun weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Uuu_weight_content">
+      <Metadata>
+        <Name>Uuu</Name>
+        <Description>Uuu weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Uub_weight_content">
+      <Metadata>
+        <Name>Uub</Name>
+        <Description>Uub weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Uuq_weight_content">
+      <Metadata>
+        <Name>Uuq</Name>
+        <Description>Uuq weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Uuh_weight_content">
+      <Metadata>
+        <Name>Uuh</Name>
+        <Description>Uuh weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Uuo_weight_content">
+      <Metadata>
+        <Name>Uuo</Name>
+        <Description>Uuo weight content</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="gibbs_thompson_co_efficient">
+      <Metadata>
+        <Name>Gibbs-Thompson Coefficient</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="dt_max">
+      <Metadata>
+        <Name>Dt max</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="dt_max_fit">
+      <Metadata>
+        <Name>Dt max(fit)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="growth_kinetics_a2">
+      <Metadata>
+        <Name>a2</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="growth_kinetics_a3">
+      <Metadata>
+        <Name>a3</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="growth_kinetics_m">
+      <Metadata>
+        <Name>m</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="growth_kinetics_k">
+      <Metadata>
+        <Name>k</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="growth_kinetics_d1">
+      <Metadata>
+        <Name>D1</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ttt_diagram_user_material">
+      <Metadata>
+        <Name>CCT/TTT User Material</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="ttt_diagram_selection">
+      <Metadata>
+        <Name>CCT/TTT Data Selection</Name>
+      </Metadata>
+      <StringChoice/>
+    </Attribute>
+    <Attribute ID="TTT_Tsup">
+      <Metadata>
+        <Name>Maximum Temperature</Name>
+        <Description>Upper value of the temperature range</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="TTT_Tinf">
+      <Metadata>
+        <Name>Minimum Temperature</Name>
+        <Description>Lower value of the temperature range</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="TTT_NbOfTvalues">
+      <Metadata>
+        <Name>Nb of Temperatures</Name>
+        <Description>Number of Temperature values</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="TTT_maxTime">
+      <Metadata>
+        <Name>Maximum time</Name>
+        <Description>Maximum time</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="NumberOfTimeSteps">
+      <Metadata>
+        <Name>Nb of Time Steps</Name>
+        <Description>Number of Time Steps</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="StepProgression">
+      <Metadata>
+        <Name>Step progression factor</Name>
+        <Description>Step size progression factor</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CCT_TStart">
+      <Metadata>
+        <Name>Start Temperature</Name>
+        <Description>Start Temperature</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CCT_TEnd">
+      <Metadata>
+        <Name>End Temperature</Name>
+        <Description>End Temperature</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CCT_MinimumRate">
+      <Metadata>
+        <Name>Minimum Rate</Name>
+        <Description>Minimum Rate</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COOLING_RATE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CCT_MaximumRate">
+      <Metadata>
+        <Name>Maximum Rate</Name>
+        <Description>Maximum Rate</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COOLING_RATE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CCT_NbOfRates">
+      <Metadata>
+        <Name>Nb of rates</Name>
+        <Description>Number of cooling rates</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="CCT_LogInterval">
+      <Metadata>
+        <Name>Logarithmic progession</Name>
+        <Description>Logarithmic progression of cooling rates</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="cct_diagram_selection">
+      <Metadata>
+        <Name>CCT Selection</Name>
+      </Metadata>
+      <StringChoice/>
+    </Attribute>
+    <Attribute ID="Material_type">
+      <Metadata>
+        <Name>Material Type</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="Number of Phases">
+      <Metadata>
+        <Name>Number of Phases</Name>
+        <Description>Number of Phases</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="Number of Reactions">
+      <Metadata>
+        <Name>Number of Reactions</Name>
+        <Description>Number of Reactions</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="Thermal_path">
+      <Metadata>
+        <Name>Thermal path</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Cooling"/>
+        <ChoiceItem Name="Heating"/>
+        <ChoiceItem Name="Heating and Cooling"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="Reaction_model">
+      <Metadata>
+        <Name>Reaction Model</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="KJMA"/>
+        <ChoiceItem Name="Koistinen Marburger"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="Reaction_Name">
+      <Metadata>
+        <Name>Reaction Name</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Parent_phase</Attribute>
+          <Attribute>Product_phase</Attribute>
+          <Attribute>Thermal_path</Attribute>
+          <InModel>Metallurgy</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>String</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <!--Attribute ID="Parent_phase">
+      <Metadata>
+        <Name>Parent phase</Name>
+      </Metadata>
+       <StringChoice>
+        <ChoiceItem Name="Ferrite"/>
+        <ChoiceItem Name="Pearlite"/>
+        <ChoiceItem Name="Bainite"/>
+        <ChoiceItem Name="Martensite"/>
+        <ChoiceItem Name="Tempered Martensite"/>
+        <ChoiceItem Name="Austenite"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="Product_phase">
+      <Metadata>
+        <Name>Product phase</Name>
+      </Metadata>
+       <StringChoice>
+         <ChoiceItem Name="Ferrite"/>
+         <ChoiceItem Name="Pearlite"/>
+         <ChoiceItem Name="Bainite"/>
+         <ChoiceItem Name="Martensite"/>
+         <ChoiceItem Name="Tempered Martensite"/>
+         <ChoiceItem Name="Austenite"/>
+      </StringChoice>
+    </Attribute-->
+    <Attribute ID="PEQ_table_index">
+      <Metadata>
+        <Name>PEQ table</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <ParameterAxis IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TAU_table_index">
+      <Metadata>
+        <Name>TAU table</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <ParameterAxis IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="F_table_index">
+      <Metadata>
+        <Name>F table</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(dT/dt)">
+            <ParameterAxis IDref="CoolingRate"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FP_table_index">
+      <Metadata>
+        <Name>FP table</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(dT/dt)">
+            <ParameterAxis IDref="CoolingRate"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="K_table_index">
+      <Metadata>
+        <Name>K table</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <ParameterAxis IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="KP_table_index">
+      <Metadata>
+        <Name>KP table</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <ParameterAxis IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="N_table_index">
+      <Metadata>
+        <Name>N table</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(T)">
+            <ParameterAxis IDref="TEMP"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CarbonContent">
+      <Metadata>
+        <Name>Carbon Content(%)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="FCA">
+      <Metadata>
+        <Name>FCA</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(%C)">
+            <ParameterAxis IDref="CarbonContent"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FCAKoistinen">
+      <Metadata>
+        <Name>FCA</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(%C)">
+            <ParameterAxis IDref="CarbonContent"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="FCB">
+      <Metadata>
+        <Name>FCB</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(%C)">
+            <ParameterAxis IDref="CarbonContent"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Isothermal_parameters">
+      <Metadata>
+        <Name>Isothermal parameters</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="PEQ,TAU"/>
+        <ChoiceItem Name="K,KP"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="KM_constant">
+      <Metadata>
+        <Name>KM</Name>
+        <Description>KM</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="MS_constant">
+      <Metadata>
+        <Name>MS</Name>
+        <Description>MS</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Temperature_Table">
+      <Metadata>
+        <Name>T</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="IsoThermal_TS_Table">
+      <Metadata>
+        <Name>Start Time</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="IsoThermal_GS_Table">
+      <Metadata>
+        <Name>Start Volume Fraction</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="IsoThermal_TE_Table">
+      <Metadata>
+        <Name>End Time</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="IsoThermal_GE_Table">
+      <Metadata>
+        <Name>End Volume Fraction</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="G_Column">
+      <Metadata>
+        <Name>Volume Fraction</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="IsoThermal_PEQ_Table">
+      <Metadata>
+        <Name>PEQ</Name>
+      </Metadata>
+      <Float List="true">
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Isothermal_Data_Table">
+      <Metadata>
+        <Name>Isothermal Data</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="Table">
+            <Attribute IDref="Temperature_Table"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Reaction_Name_Ref">
+      <Metadata>
+        <Name>Reaction Name</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Reaction_Name</Attribute>
+          <InModel>Metallurgy</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>String</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <!--Attribute ID="TTT_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Ferrite"/>
+        <ChoiceItem Name="Pearlite"/>
+        <ChoiceItem Name="Bainite"/>
+        <ChoiceItem Name="Martensite"/>
+        <ChoiceItem Name="Tempered Martensite"/>
+        <ChoiceItem Name="Austenite"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="ITH_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Austenite"/>
+        <ChoiceItem Name="Martensite"/>
+        <ChoiceItem Name="Bainite"/>
+        <ChoiceItem Name="Pearlite"/>
+        <ChoiceItem Name="Ferrite"/>
+        <ChoiceItem Name="Tempered Martensite"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="CCT_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Ferrite"/>
+        <ChoiceItem Name="Pearlite"/>
+        <ChoiceItem Name="Bainite"/>
+        <ChoiceItem Name="Martensite"/>
+        <ChoiceItem Name="Tempered Martensite"/>
+        <ChoiceItem Name="Austenite"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="CTH_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="Austenite"/>
+        <ChoiceItem Name="Martensite"/>
+        <ChoiceItem Name="Bainite"/>
+        <ChoiceItem Name="Pearlite"/>
+        <ChoiceItem Name="Ferrite"/>
+        <ChoiceItem Name="Tempered Martensite"/>
+      </StringChoice>
+    </Attribute-->
+    <Attribute ID="ReactionsFromMetallurgy">
+      <Metadata>
+        <Name>Reactions From Metallurgy</Name>
+        <Description>Reactions From Metallurgy</Description>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Number of Reactions</Attribute>
+          <InModel>Metallurgy</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>Integer</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="ITH_Tsup">
+      <Metadata>
+        <Name>Maximum Temperature</Name>
+        <Description>Upper value of the temperature range</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ITH_Tinf">
+      <Metadata>
+        <Name>Minimum Temperature</Name>
+        <Description>Lower value of the temperature range</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ITH_NbOfTvalues">
+      <Metadata>
+        <Name>Nb of Temperatures</Name>
+        <Description>Number of Temperature values</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="ITH_maxTime">
+      <Metadata>
+        <Name>Maximum time</Name>
+        <Description>Maximum time</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TIME"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ITH_NumberOfTimeSteps">
+      <Metadata>
+        <Name>Nb of Time Steps</Name>
+        <Description>Number of Time Steps</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="ITH_StepProgression">
+      <Metadata>
+        <Name>Step progression factor</Name>
+        <Description>Step size progression factor</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_NumberOfTimeSteps">
+      <Metadata>
+        <Name>Nb of Time Steps</Name>
+        <Description>Number of Time Steps</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="CTH_StepProgression">
+      <Metadata>
+        <Name>Step progression factor</Name>
+        <Description>Step size progression factor</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_TStart">
+      <Metadata>
+        <Name>Start Temperature</Name>
+        <Description>Start Temperature</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_TEnd">
+      <Metadata>
+        <Name>End Temperature</Name>
+        <Description>End Temperature</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_MinimumRate">
+      <Metadata>
+        <Name>Minimum Rate</Name>
+        <Description>Minimum Rate</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COOLING_RATE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_MaximumRate">
+      <Metadata>
+        <Name>Maximum Rate</Name>
+        <Description>Maximum Rate</Description>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COOLING_RATE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_NbOfRates">
+      <Metadata>
+        <Name>Nb of rates</Name>
+        <Description>Number of cooling rates</Description>
+      </Metadata>
+      <Integer/>
+    </Attribute>
+    <Attribute ID="CTH_LogInterval">
+      <Metadata>
+        <Name>Logarithmic progession</Name>
+        <Description>Logarithmic progression of cooling rates</Description>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="Calib_Verbose">
+      <Metadata>
+        <Name>Verbose</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="0"/>
+        <ChoiceItem Name="1"/>
+        <ChoiceItem Name="2"/>
+        <ChoiceItem Name="3"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="CTC_Calib_Verbose">
+      <Metadata>
+        <Name>Verbose</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="0"/>
+        <ChoiceItem Name="1"/>
+        <ChoiceItem Name="2"/>
+        <ChoiceItem Name="3"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="CTH_Calib_Verbose">
+      <Metadata>
+        <Name>Verbose</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="0"/>
+        <ChoiceItem Name="1"/>
+        <ChoiceItem Name="2"/>
+        <ChoiceItem Name="3"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="ITC_N_imposed">
+      <Metadata>
+        <Name>ITC_N_imposed</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ITH_N_imposed">
+      <Metadata>
+        <Name>ITH_N_imposed</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="ITC_N_regression_order">
+      <Metadata>
+        <Name>ITC_N_regression_order</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="-1 : no regression"/>
+        <ChoiceItem Name="0 : constant (average)"/>
+        <ChoiceItem Name="1 : linear regression"/>
+        <ChoiceItem Name="2 : quadratic regression"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="ITH_N_regression_order">
+      <Metadata>
+        <Name>ITH_N_regression_order</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="-1 : no regression"/>
+        <ChoiceItem Name="0 : constant (average)"/>
+        <ChoiceItem Name="1 : linear regression"/>
+        <ChoiceItem Name="2 : quadratic regression"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="CTC_calibration_level">
+      <Metadata>
+        <Name>Calibration Level</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="1 : F and FP parameters are calibrated one by one, sequentially, based on transformation sequence"/>
+        <ChoiceItem Name="2 : same as 1, followed by optimization of a group of F and FP belonging to a same rate"/>
+        <ChoiceItem Name="3 : same as 2, followed by optimization of all F and FP together"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="CTH_calibration_level">
+      <Metadata>
+        <Name>Calibration Level</Name>
+      </Metadata>
+      <StringChoice>
+        <ChoiceItem Name="1 : F and FP parameters are calibrated one by one, sequentially, based on transformation sequence"/>
+        <ChoiceItem Name="2 : same as 1, followed by optimization of a group of F and FP belonging to a same rate"/>
+        <ChoiceItem Name="3 : same as 2, followed by optimization of all F and FP together"/>
+      </StringChoice>
+    </Attribute>
+    <Attribute ID="CTH_Initial_phase">
+      <Metadata>
+        <Name>Initial phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="CTH_Initial_Temperature">
+      <Metadata>
+        <Name>Initial Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_Final_Temperature">
+      <Metadata>
+        <Name>Final Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTC_Initial_phase">
+      <Metadata>
+        <Name>Initial phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="CTC_Initial_Temperature">
+      <Metadata>
+        <Name>Initial Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTC_Final_Temperature">
+      <Metadata>
+        <Name>Final Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="Curve_Input">
+      <Metadata>
+        <Name>Curve</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="FerriteVolFraction">
+      <Metadata>
+        <Name>Ferrite(g)</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CT_Weight">
+      <Metadata>
+        <Name>Weight</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_TemperatureLookup">
+      <Metadata>
+        <Name>Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(Rate,Weight,Phase,Volume Fraction)">
+            <ParameterAxis IDref="TIME"/>
+            <ParameterAxis IDref="G_Column"/>
+            <ParameterAxis IDref="CT_Weight"/>
+            <ParameterFixed IDref="Curve_Input"/>
+            <ParameterFixed IDref="Selected_Phases"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTC_TemperatureLookup">
+      <Metadata>
+        <Name>Temperature</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="TEMPERATURE"/>
+        </Units>
+        <Dependencies>
+          <Curve Label="F(Rate,Weight,Phase,Volume Fraction)">
+            <ParameterAxis IDref="TIME"/>
+            <ParameterAxis IDref="G_Column"/>
+            <ParameterAxis IDref="CT_Weight"/>
+            <ParameterFixed IDref="Curve_Input"/>
+            <ParameterFixed IDref="Selected_Phases"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="TTT_Experiemental">
+      <Metadata>
+        <Name>Experimental</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="TTT_Calculated">
+      <Metadata>
+        <Name>Calculated</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="ITH_Experiemental">
+      <Metadata>
+        <Name>Experimental</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="ITH_Calculated">
+      <Metadata>
+        <Name>Calculated</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="CCT_Experiemental">
+      <Metadata>
+        <Name>Experimental</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="CCT_Calculated">
+      <Metadata>
+        <Name>Calculated</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="CTH_Experiemental">
+      <Metadata>
+        <Name>Experimental</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="CTH_Calculated">
+      <Metadata>
+        <Name>Calculated</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+    <Attribute ID="Solver_Data">
+      <Metadata>
+        <Name>Solver Data</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="CoolingRate">
+      <Metadata>
+        <Name>Cooling Rate</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <UnitCategory IDref="COOLING_RATE"/>
+        </Units>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTC_RateVsGEndCurves">
+      <Metadata>
+        <Name>Rate Vs Volume Fraction</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="RateVsGEnd">
+            <ParameterAxis IDref="CoolingRate"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="CTH_RateVsGEndCurves">
+      <Metadata>
+        <Name>Rate Vs Volume Fraction</Name>
+      </Metadata>
+      <Float>
+        <Units>
+          <Unitless/>
+        </Units>
+        <Dependencies>
+          <Curve Label="RateVsGEnd">
+            <ParameterAxis IDref="CoolingRate"/>
+          </Curve>
+        </Dependencies>
+      </Float>
+    </Attribute>
+    <Attribute ID="Phase_name">
+      <Metadata>
+        <Name>Phase Name</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="Selected_Phases">
+      <Metadata>
+        <Name>Phase Name</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="Parent_phase">
+      <Metadata>
+        <Name>Parent phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="Product_phase">
+      <Metadata>
+        <Name>Product phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="TTT_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="ITH_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="CCT_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="CTH_Display_By_Phase">
+      <Metadata>
+        <Name>Select Phase</Name>
+      </Metadata>
+      <DatasetID>
+        <Selection>
+          <Attribute>Phase_name</Attribute>
+          <InModel>Microstructure</InModel>
+          <AllowNew>false</AllowNew>
+        </Selection>
+        <Show>
+          <Value>StringChoice</Value>
+        </Show>
+      </DatasetID>
+    </Attribute>
+    <Attribute ID="Phase_description">
+      <Metadata>
+        <Name>Phase Description</Name>
+      </Metadata>
+      <String/>
+    </Attribute>
+    <Attribute ID="CalibFlag">
+      <Metadata>
+        <Name>Calibration Flag</Name>
+      </Metadata>
+      <Boolean/>
+    </Attribute>
+  </AttributeCatalog>
+  <TableCatalog>
+    <TableType ID="Visual_CAST">
+      <Metadata>
+        <Name>Defaults and Bound For Casting</Name>
+        <DefaultRecord IDref="Default"/>
+        <LowerBoundRecord IDref="Minimum_Composition"/>
+        <UpperBoundRecord IDref="Maximum_Composition"/>
+      </Metadata>
+      <Model ID="CastingMatModel">
+        <Metadata>
+          <Name>CastingMatModel</Name>
+        </Metadata>
+        <AttribSequence Label="Record Attributes">
+          <Attribute IDref="Material_type"/>
+        </AttribSequence>
+        <SubModelSequence Label="Casting Models">
+          <Model ID="Composition">
+            <Metadata>
+              <Name>Composition</Name>
+            </Metadata>
+            <Cardinality Value="1..1"/>
+            <SubModelSequence Label="Computations">
+              <Model ID="ComputhermComputations">
+                <Metadata>
+                  <Name>Thermodynamic Computations</Name>
+                </Metadata>
+                <AttribSequence Label="Computherm params">
+                  <Attribute IDref="compu_therm_solid_diffusion"/>
+                  <Attribute IDref="back_diffusion_cooling_rate">
+                    <InputData>
+                      <DataGenerator>
+                        <Label>Back Diffusion Cooling Rate</Label>
+                        <API>
+                          <LibraryName>ESIMTXCompute</LibraryName>
+                          <FunctionName>ShowOrHideBackDiffusionCoolingRate</FunctionName>
+                        </API>
+                      </DataGenerator>
+                    </InputData>
+                  </Attribute>
+                  <Attribute IDref="back_diffusion_cooling_rate_FsPath">
+                    <InputData HideIfUndefined="false"/>
+                  </Attribute>
+                  <Attribute IDref="Precipitation" Condition="base == Fe  &amp;&amp; (compu_therm_solid_diffusion == Back Diffusion || compu_therm_solid_diffusion == Multiple Solidification)"/>
+                  <Attribute Condition="compu_therm_solid_diffusion == Multiple Solidification" IDref="back_diffusion_cooling_rate_FsPath_table"/>
+                </AttribSequence>
+                <SubModelSequence Label="Computherm Plugin">
+                  <Model ID="ComputhermPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Compute Properties</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>UpdateThermodynamicComputationsForMaterial</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                  <Model ID="CompuThermResults">
+                    <Metadata/>
+                    <AttribSequence Label="CompuTherm Output parameters">
+                      <Attribute IDref="PhaseFraction">
+                        <Output>yes</Output>
+                      </Attribute>
+                      <Attribute IDref="YieldStrength">
+                        <Output>yes</Output>
+                      </Attribute>
+                      <Attribute IDref="TensileStrength">
+                        <Output>yes</Output>
+                      </Attribute>
+                      <Attribute IDref="BrinellHardness">
+                        <Output>yes</Output>
+                      </Attribute>
+                    </AttribSequence>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="CAFEComputations">
+                <Metadata>
+                  <Name>CAFE Computations</Name>
+                </Metadata>
+                <Cardinality Value="0..1">
+                  <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+                </Cardinality>
+                <AttribSequence Label="CAFE params">
+                  <Attribute IDref="gibbs_thompson_co_efficient"/>
+                  <Attribute IDref="dt_max"/>
+                  <Attribute IDref="dt_max_fit"/>
+                </AttribSequence>
+                <SubModelSequence Label="CAFE Plugin">
+                  <Model ID="CAFEPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Compute CAFE</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>ComputeGrowthKinetics</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                </SubModelSequence>
+                <AttribSequence Label="CAFE params">
+                  <Attribute IDref="growth_kinetics_a2"/>
+                  <Attribute IDref="growth_kinetics_a3"/>
+                </AttribSequence>
+                <Constituents>
+                  <RecGroup GroupID="cafe_attributes" Name="Growth Kinetic Variables">
+                    <AttribSequence Label="growth kinetics variables">
+                      <Attribute IDref="growth_kinetics_m">
+                        <InputData Cardinality="1..1">
+                          <Dataset/>
+                        </InputData>
+                      </Attribute>
+                      <Attribute IDref="growth_kinetics_k">
+                        <InputData Cardinality="1..1">
+                          <Dataset/>
+                        </InputData>
+                      </Attribute>
+                      <Attribute IDref="growth_kinetics_d1">
+                        <InputData Cardinality="1..1">
+                          <Dataset/>
+                        </InputData>
+                      </Attribute>
+                    </AttribSequence>
+                  </RecGroup>
+                </Constituents>
+              </Model>
+            </SubModelSequence>
+            <SubModelChoice Label="Base">
+              <Model ID="None_Model">
+                <Metadata>
+                  <Name>None</Name>
+                </Metadata>
+              </Model>
+              <Model ID="Al_Model">
+                <Metadata>
+                  <Name>Al</Name>
+                </Metadata>
+                <AttribSequence Label="element params">
+                  <Attribute IDref="Ag_weight_content"/>
+                  <Attribute IDref="B_weight_content"/>
+                  <Attribute IDref="C_weight_content"/>
+                  <Attribute IDref="Co_weight_content"/>
+                  <Attribute IDref="Cr_weight_content"/>
+                  <Attribute IDref="Cu_weight_content"/>
+                  <Attribute IDref="Fe_weight_content"/>
+                  <Attribute IDref="Gd_weight_content"/>
+                  <Attribute IDref="Ge_weight_content"/>
+                  <Attribute IDref="Hf_weight_content"/>
+                  <Attribute IDref="Li_weight_content"/>
+                  <Attribute IDref="Mg_weight_content"/>
+                  <Attribute IDref="Mn_weight_content"/>
+                  <Attribute IDref="Ni_weight_content"/>
+                  <Attribute IDref="Sb_weight_content"/>
+                  <Attribute IDref="Sc_weight_content"/>
+                  <Attribute IDref="Si_weight_content"/>
+                  <Attribute IDref="Sn_weight_content"/>
+                  <Attribute IDref="Sr_weight_content"/>
+                  <Attribute IDref="Ti_weight_content"/>
+                  <Attribute IDref="V_weight_content"/>
+                  <Attribute IDref="Y_weight_content"/>
+                  <Attribute IDref="Zn_weight_content"/>
+                  <Attribute IDref="Zr_weight_content"/>
+                </AttribSequence>
+                <AttribSequence Label="Al_Model"/>
+              </Model>
+              <Model ID="Co_Model">
+                <Metadata>
+                  <Name>Co</Name>
+                </Metadata>
+                <AttribSequence Label="element params">
+                  <Attribute IDref="Al_weight_content"/>
+                  <Attribute IDref="B_weight_content"/>
+                  <Attribute IDref="C_weight_content"/>
+                  <Attribute IDref="Cr_weight_content"/>
+                  <Attribute IDref="Cu_weight_content"/>
+                  <Attribute IDref="Fe_weight_content"/>
+                  <Attribute IDref="Mn_weight_content"/>
+                  <Attribute IDref="Mo_weight_content"/>
+                  <Attribute IDref="Nb_weight_content"/>
+                  <Attribute IDref="Ni_weight_content"/>
+                  <Attribute IDref="Pt_weight_content"/>
+                  <Attribute IDref="Re_weight_content"/>
+                  <Attribute IDref="Si_weight_content"/>
+                  <Attribute IDref="Ta_weight_content"/>
+                  <Attribute IDref="Ti_weight_content"/>
+                  <Attribute IDref="W_weight_content"/>
+                </AttribSequence>
+                <AttribSequence Label="Co_Model"/>
+              </Model>
+              <Model ID="Cu_Model">
+                <Metadata>
+                  <Name>Cu</Name>
+                </Metadata>
+                <AttribSequence Label="element params">
+                  <Attribute IDref="Al_weight_content"/>
+                  <Attribute IDref="B_weight_content"/>
+                  <Attribute IDref="Bi_weight_content"/>
+                  <Attribute IDref="C_weight_content"/>
+                  <Attribute IDref="Cr_weight_content"/>
+                  <Attribute IDref="Fe_weight_content"/>
+                  <Attribute IDref="Mn_weight_content"/>
+                  <Attribute IDref="Ni_weight_content"/>
+                  <Attribute IDref="P_weight_content"/>
+                  <Attribute IDref="Pb_weight_content"/>
+                  <Attribute IDref="S_weight_content"/>
+                  <Attribute IDref="Sb_weight_content"/>
+                  <Attribute IDref="Se_weight_content"/>
+                  <Attribute IDref="Si_weight_content"/>
+                  <Attribute IDref="Sn_weight_content"/>
+                  <Attribute IDref="Ti_weight_content"/>
+                  <Attribute IDref="Zn_weight_content"/>
+                </AttribSequence>
+                <AttribSequence Label="Cu_Model"/>
+              </Model>
+              <Model ID="Fe_Model">
+                <Metadata>
+                  <Name>Fe</Name>
+                </Metadata>
+                <Cardinality Value="0..0">
+                  <IfInClass IDref="Fe_Cast_Iron" ThenValueIs="1..1"/>
+                  <IfInClass IDref="Fe_Steel" ThenValueIs="1..1"/>
+                </Cardinality>
+                <AttribSequence Label="element params">
+                  <Attribute IDref="Al_weight_content"/>
+                  <Attribute IDref="As_weight_content"/>
+                  <Attribute IDref="B_weight_content"/>
+                  <Attribute IDref="C_weight_content"/>
+                  <Attribute IDref="Ca_weight_content"/>
+                  <Attribute IDref="Co_weight_content"/>
+                  <Attribute IDref="Cr_weight_content"/>
+                  <Attribute IDref="Cu_weight_content"/>
+                  <Attribute IDref="Mg_weight_content"/>
+                  <Attribute IDref="Mn_weight_content"/>
+                  <Attribute IDref="Mo_weight_content"/>
+                  <Attribute IDref="N_weight_content"/>
+                  <Attribute IDref="Nb_weight_content"/>
+                  <Attribute IDref="Ni_weight_content"/>
+                  <Attribute IDref="P_weight_content"/>
+                  <Attribute IDref="Pb_weight_content"/>
+                  <Attribute IDref="S_weight_content"/>
+                  <Attribute IDref="Si_weight_content"/>
+                  <Attribute IDref="Sn_weight_content"/>
+                  <Attribute IDref="Ti_weight_content"/>
+                  <Attribute IDref="V_weight_content"/>
+                  <Attribute IDref="W_weight_content"/>
+                  <Attribute IDref="Zr_weight_content"/>
+                </AttribSequence>
+                <AttribSequence Label="Fe_Model"/>
+              </Model>
+              <Model ID="Mg_Model">
+                <Metadata>
+                  <Name>Mg</Name>
+                </Metadata>
+                <AttribSequence Label="element params">
+                  <Attribute IDref="Ag_weight_content"/>
+                  <Attribute IDref="Al_weight_content"/>
+                  <Attribute IDref="C_weight_content"/>
+                  <Attribute IDref="Ca_weight_content"/>
+                  <Attribute IDref="Ce_weight_content"/>
+                  <Attribute IDref="Cu_weight_content"/>
+                  <Attribute IDref="Dy_weight_content"/>
+                  <Attribute IDref="Fe_weight_content"/>
+                  <Attribute IDref="Gd_weight_content"/>
+                  <Attribute IDref="La_weight_content"/>
+                  <Attribute IDref="Li_weight_content"/>
+                  <Attribute IDref="Mn_weight_content"/>
+                  <Attribute IDref="Nd_weight_content"/>
+                  <Attribute IDref="Ni_weight_content"/>
+                  <Attribute IDref="Pr_weight_content"/>
+                  <Attribute IDref="Sc_weight_content"/>
+                  <Attribute IDref="Se_weight_content"/>
+                  <Attribute IDref="Si_weight_content"/>
+                  <Attribute IDref="Sn_weight_content"/>
+                  <Attribute IDref="Sr_weight_content"/>
+                  <Attribute IDref="Y_weight_content"/>
+                  <Attribute IDref="Zn_weight_content"/>
+                  <Attribute IDref="Zr_weight_content"/>
+                </AttribSequence>
+                <AttribSequence Label="Mg_Model"/>
+              </Model>
+              <Model ID="Ni_Model">
+                <Metadata>
+                  <Name>Ni</Name>
+                </Metadata>
+                <AttribSequence Label="element params">
+                  <Attribute IDref="Al_weight_content"/>
+                  <Attribute IDref="B_weight_content"/>
+                  <Attribute IDref="C_weight_content"/>
+                  <Attribute IDref="Co_weight_content"/>
+                  <Attribute IDref="Cr_weight_content"/>
+                  <Attribute IDref="Cu_weight_content"/>
+                  <Attribute IDref="Fe_weight_content"/>
+                  <Attribute IDref="Hf_weight_content"/>
+                  <Attribute IDref="Ir_weight_content"/>
+                  <Attribute IDref="Mn_weight_content"/>
+                  <Attribute IDref="Mo_weight_content"/>
+                  <Attribute IDref="N_weight_content"/>
+                  <Attribute IDref="Nb_weight_content"/>
+                  <Attribute IDref="Pt_weight_content"/>
+                  <Attribute IDref="Re_weight_content"/>
+                  <Attribute IDref="Ru_weight_content"/>
+                  <Attribute IDref="Si_weight_content"/>
+                  <Attribute IDref="Ta_weight_content"/>
+                  <Attribute IDref="Ti_weight_content"/>
+                  <Attribute IDref="W_weight_content"/>
+                  <Attribute IDref="Zr_weight_content"/>
+                </AttribSequence>
+                <AttribSequence Label="Ni_Model"/>
+              </Model>
+              <Model ID="Ti_Model">
+                <Metadata>
+                  <Name>Ti</Name>
+                </Metadata>
+                <AttribSequence Label="element params">
+                  <Attribute IDref="Al_weight_content"/>
+                  <Attribute IDref="B_weight_content"/>
+                  <Attribute IDref="C_weight_content"/>
+                  <Attribute IDref="Cr_weight_content"/>
+                  <Attribute IDref="Cu_weight_content"/>
+                  <Attribute IDref="Fe_weight_content"/>
+                  <Attribute IDref="H_weight_content"/>
+                  <Attribute IDref="Mn_weight_content"/>
+                  <Attribute IDref="Mo_weight_content"/>
+                  <Attribute IDref="N_weight_content"/>
+                  <Attribute IDref="Nb_weight_content"/>
+                  <Attribute IDref="Ni_weight_content"/>
+                  <Attribute IDref="O_weight_content"/>
+                  <Attribute IDref="Si_weight_content"/>
+                  <Attribute IDref="Sn_weight_content"/>
+                  <Attribute IDref="Ta_weight_content"/>
+                  <Attribute IDref="V_weight_content"/>
+                  <Attribute IDref="Zr_weight_content"/>
+                </AttribSequence>
+                <AttribSequence Label="Ti_Model"/>
+              </Model>
+              <!--Model ID="Zn_Model">
+                <Metadata>
+                  <Name>Zn</Name>
+                </Metadata>
+                <AttribSequence Label="solute elements"/>
+                <AttribSequence Label="Zn_Model"/>
+              </Model>
+              <Model ID="Zr_Model">
+                <Metadata>
+                  <Name>Zr</Name>
+                </Metadata>
+                <AttribSequence Label="solute elements"/>
+                <AttribSequence Label="Zr_Model"/>
+              </Model-->
+            </SubModelChoice>
+          </Model>
+          <Model ID="Thermal">
+            <Metadata>
+              <Name>Thermal</Name>
+            </Metadata>
+            <Cardinality Value="1..1"/>
+            <AttribSequence Label="Thermal Properties">
+              <Attribute IDref="Thermal_conductivity">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Material Type</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateMaterialTypeBasedOnProperties</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <SubModelChoice Label="Density Models">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Model ID="StandardDensityModel">
+                <Metadata>
+                  <Name>Standard</Name>
+                </Metadata>
+                <AttribSequence Label="Standard Density">
+                  <Attribute IDref="Density">
+                    <InputData>
+                      <DataGenerator>
+                        <Label>Material Type</Label>
+                        <API>
+                          <LibraryName>ESIMTXCompute</LibraryName>
+                          <FunctionName>UpdateMaterialTypeBasedOnProperties</FunctionName>
+                        </API>
+                      </DataGenerator>
+                    </InputData>
+                  </Attribute>
+                </AttribSequence>
+              </Model>
+              <Model ID="GasConcDensityModel">
+                <Metadata>
+                  <Name>Gas Dependent</Name>
+                </Metadata>
+                <AttribSequence Label="GasConc Density">
+                  <Attribute IDref="InitialDensity"/>
+                  <Attribute IDref="GasConcentration"/>
+                </AttribSequence>
+              </Model>
+            </SubModelChoice>
+
+            <AttribSequence Label="Quick Cast">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="QuikCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Density"/>
+            </AttribSequence>
+            <AttribSequence Label="Thermal Properties">
+              <Attribute IDref="Specific_heat_capacity">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Update LAndS</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateEnthalpySpecificHeatLatentHeat</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="Enthalpy">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Update LAndS</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateEnthalpySpecificHeatLatentHeat</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="Solid_fraction">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Update LAndS</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>FillLiqudusSolidusFromFs</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="Latent_heat_of_fusion">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Update LAndS</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateEnthalpySpecificHeatLatentHeat</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <AttribSequence Label ="SolverData">
+              <Attribute IDref = "Solver_Data">
+                <InputData HideIfUndefined="false"/>
+              </Attribute>
+            </AttribSequence>
+            <SubModelSequence Label="Liquidus-Solidus">
+              <Model ID="Thermal_liquidus_solidus">
+                <Metadata>
+                  <Name>Liquidus-Solidus</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Liquidus_temperature"/>
+                  <Attribute IDref="Solidus_temperature"/>
+                </AttribSequence>
+                <AttribSequence Label="Quick Cast">
+                  <Cardinality Value="0..0">
+                    <IfDomainIs IDref="QuikCast" ThenValueIs="1..1"/>
+                  </Cardinality>
+                  <Attribute IDref="Eutectic"/>
+                  <Attribute IDref="Solidification_Contraction"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="Fluid">
+            <Metadata>
+              <Name>Fluid</Name>
+            </Metadata>
+
+
+            <SubModelChoice Label="Viscosity">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Model ID="Fluid_Newtonian">
+                <Metadata>
+                  <Name>Newtonian</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Dynamic_viscosity">
+                    <InputData>
+                      <DataGenerator>
+                        <Label>Material Type</Label>
+                        <API>
+                          <LibraryName>ESIMTXCompute</LibraryName>
+                          <FunctionName>UpdateMaterialTypeBasedOnProperties</FunctionName>
+                        </API>
+                      </DataGenerator>
+                    </InputData>
+                  </Attribute>
+                </AttribSequence>
+              </Model>
+              <Model ID="Fluid_Carreau_Yasuda">
+                <Metadata>
+                  <Name>Carreau-Yasuda</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_ZERO_VISC"/>
+                  <Attribute IDref="MatmlProp_INFINITE_VISC"/>
+                  <Attribute IDref="MatmlProp_VISC_PHASE_SHIFT"/>
+                  <Attribute IDref="MatmlProp_VISC_POWER"/>
+                  <Attribute IDref="MatmlProp_VISC_YASUDA"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="Fluid_Power_Cutoff">
+                <Metadata>
+                  <Name>Power-Cutoff</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_ZERO_VISC"/>
+                  <Attribute IDref="MatmlProp_VISC_POWER"/>
+                  <Attribute IDref="MatmlProp_VISC_KFACTOR"/>
+                </AttribSequence>
+              </Model>
+            </SubModelChoice>
+            <AttribSequence Label="real params">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="QuikCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Dynamic_viscosity"/>
+            </AttribSequence>
+            <SubModelSequence Label="Surface Tension">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Model ID="Fluid_surface_tension">
+                <Metadata>
+                  <Name>Surface Tension</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Surface_tension"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+            <SubModelChoice Label="Permeability Type">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Model ID="Fluid_Standard">
+                <Metadata>
+                  <Name>Standard</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Permeability"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="Fluid_AFS">
+                <Metadata>
+                  <Name>AFS</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_PERMEABILITY_AFS"/>
+                </AttribSequence>
+              </Model>
+            </SubModelChoice>
+          </Model>
+          <Model ID="Stress">
+            <Metadata>
+              <Name>Stress</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelChoice Label="ThermalExpansion">
+              <Model ID="Stress_Linear_Elastic_Secant">
+                <Metadata>
+                  <Name>Secant</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Thermal_expansion_secant"/>
+                  <Attribute IDref="Thermal_expansion_secant_reference_temperature"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="Stress_Linear_Elastic_Strain">
+                <Metadata>
+                  <Name>Strain</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_TH_EXPANSION_STRAIN"/>
+                </AttribSequence>
+              </Model>
+            </SubModelChoice>
+            <SubModelChoice Label="Type">
+              <Model ID="Stress_Linear_Elastic">
+                <Metadata>
+                  <Name>Linear-Elastic</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Youngs_modulus"/>
+                  <Attribute IDref="Poissons_ratio"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="Stress_Elasto_Plastic">
+                <Metadata>
+                  <Name>Elasto-Plastic</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Youngs_modulus"/>
+                  <Attribute IDref="Poissons_ratio"/>
+                  <Attribute IDref="Yield_stress"/>
+                </AttribSequence>
+                <SubModelChoice Label="Hardening">
+                  <Model ID="Stress_Elasto_Plastic_Isotropic">
+                    <Metadata>
+                      <Name>Isotropic</Name>
+                    </Metadata>
+                    <SubModelChoice Label="Isotropic">
+                      <Model ID="Stress_Elasto_Plastic_Isotropic_Linear">
+                        <Metadata>
+                          <Name>Linear</Name>
+                        </Metadata>
+                        <AttribSequence Label="real params">
+                          <Attribute IDref="Plastic_hardening_modulus"/>
+                        </AttribSequence>
+                      </Model>
+                      <Model ID="Stress_Elasto_Plastic_Isotropic_Non_Linear">
+                        <Metadata>
+                          <Name>Non-Linear</Name>
+                        </Metadata>
+                        <AttribSequence Label="real params">
+                          <Attribute IDref="Ultimate_stress"/>
+                          <Attribute IDref="Hardening_exponent"/>
+                        </AttribSequence>
+                      </Model>
+                      <Model ID="Stress_Elasto_Plastic_Isotropic_Table">
+                        <Metadata>
+                          <Name>Table</Name>
+                        </Metadata>
+                        <AttribSequence Label="real params">
+                          <Attribute IDref="MatmlProp_HARDENING_TABLE"/>
+                        </AttribSequence>
+                      </Model>
+                    </SubModelChoice>
+                  </Model>
+                  <Model ID="Stress_Elasto_Plastic_Kinematic">
+                    <Metadata>
+                      <Name>Kinematic</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Kinematic_hardening_param1"/>
+                      <Attribute IDref="Kinematic_hardening_param2"/>
+                    </AttribSequence>
+                  </Model>
+                </SubModelChoice>
+                <SubModelSequence Label="Annealing Temperature">
+                  <Model ID="Stress_Elasto_Plastic_Annealing_Temperature">
+                    <Metadata>
+                      <Name>Annealing Temperature</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Hardening_annealing_temp"/>
+                    </AttribSequence>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="Stress_Elasto_ViscoPlastic">
+                <Metadata>
+                  <Name>Elasto-ViscoPlastic</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Youngs_modulus"/>
+                  <Attribute IDref="Poissons_ratio"/>
+                  <Attribute IDref="Yield_stress"/>
+                </AttribSequence>
+                <SubModelChoice Label="Hardening">
+                  <Model ID="Stress_Elasto_ViscoPlastic_Isotropic">
+                    <Metadata>
+                      <Name>Isotropic</Name>
+                    </Metadata>
+                    <SubModelChoice Label="Isotropic">
+                      <Model ID="Stress_Elasto_ViscoPlastic_Isotropic_Linear">
+                        <Metadata>
+                          <Name>Linear</Name>
+                        </Metadata>
+                        <AttribSequence Label="real params">
+                          <Attribute IDref="Plastic_hardening_modulus"/>
+                        </AttribSequence>
+                      </Model>
+                      <Model ID="Stress_Elasto_ViscoPlastic_Isotropic_Non_Linear">
+                        <Metadata>
+                          <Name>Non-Linear</Name>
+                        </Metadata>
+                        <AttribSequence Label="real params">
+                          <Attribute IDref="Ultimate_stress"/>
+                          <Attribute IDref="Hardening_exponent"/>
+                        </AttribSequence>
+                      </Model>
+                      <Model ID="Stress_Elasto_ViscoPlastic_Isotropic_Table">
+                        <Metadata>
+                          <Name>Table</Name>
+                        </Metadata>
+                        <AttribSequence Label="real params">
+                          <Attribute IDref="MatmlProp_HARDENING_TABLE"/>
+                        </AttribSequence>
+                      </Model>
+                    </SubModelChoice>
+                  </Model>
+                  <Model ID="Stress_Elasto_ViscoPlastic_Kinematic">
+                    <Metadata>
+                      <Name>Kinematic</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Kinematic_hardening_param1"/>
+                      <Attribute IDref="Kinematic_hardening_param2"/>
+                    </AttribSequence>
+                  </Model>
+                </SubModelChoice>
+                <SubModelChoice Label="ViscoPlastic">
+                  <Model ID="Stress_Elasto_ViscoPlastic_Perzyna">
+                    <Metadata>
+                      <Name>Perzyna</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Viscoplasticity_viscous_param"/>
+                      <Attribute IDref="Viscoplasticity_viscous_normalization_stress"/>
+                      <Attribute IDref="Viscoplasticity_viscous_power"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="Stress_Elasto_ViscoPlastic_Norton">
+                    <Metadata>
+                      <Name>Norton</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Viscoplasticity_viscous_param"/>
+                      <Attribute IDref="Viscoplasticity_viscous_normalization_stress"/>
+                      <Attribute IDref="Viscoplasticity_viscous_power"/>
+                      <Attribute IDref="Viscoplasticity_activation_energy"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="Stress_Elasto_ViscoPlastic_Strain_Hardening_Creep">
+                    <Metadata>
+                      <Name>Strain Hardening Creep</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Viscoplasticity_viscous_param"/>
+                      <Attribute IDref="Viscoplasticity_viscous_normalization_stress"/>
+                      <Attribute IDref="Viscoplasticity_viscous_power"/>
+                      <Attribute IDref="Viscoplasticity_activation_energy"/>
+                      <Attribute IDref="Viscoplasticity_strain_power"/>
+                    </AttribSequence>
+                  </Model>
+                </SubModelChoice>
+                <SubModelSequence Label="Annealing Temperature">
+                  <Model ID="Stress_Elasto_ViscoPlastic_Annealing_Temperature">
+                    <Metadata>
+                      <Name>Annealing Temperature</Name>
+                    </Metadata>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Hardening_annealing_temp"/>
+                    </AttribSequence>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="Stress_Visco_Elastic">
+                <Metadata>
+                  <Name>Visco-Elastic</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Youngs_modulus"/>
+                  <Attribute IDref="Poissons_ratio"/>
+                </AttribSequence>
+                <SubModelSequence Label="Shear Modulus">
+                  <Model ID="Stress_Visco_Elastic_Shear_Modulus">
+                    <Metadata>
+                      <Name>Shear Modulus</Name>
+                    </Metadata>
+                    <Cardinality Value="0..1"/>
+                    <AttribSequence Label="real params">
+                      <Attribute IDref="Visco_elastic_shear_modulus_ref_temp"/>
+                      <Attribute IDref="Visco_elastic_shear_modulus_C1_constant"/>
+                      <Attribute IDref="Visco_elastic_shear_modulus_C2_constant"/>
+                      <Attribute IDref="Visco_elastic_shear_modulus_relaxation"/>
+                    </AttribSequence>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+            </SubModelChoice>
+          </Model>
+          <Model ID="Filter">
+            <Metadata>
+              <Name>Filter</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="Filter properties">
+              <Attribute IDref="Void_fraction">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Material Type</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateMaterialTypeBasedOnProperties</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+              <Attribute IDref="Surface_area">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Material Type</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>UpdateMaterialTypeBasedOnProperties</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+            <SubModelSequence Label="Pressure Drop Model">
+              <Model ID="Filter_Pressure_Drop">
+                <Metadata>
+                  <Name>Pressure Drop</Name>
+                </Metadata>
+                <Cardinality Value="0..1"/>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Pressure_drop"/>
+                  <Attribute IDref="Length"/>
+                  <Attribute IDref="Flow_rate"/>
+                  <Attribute IDref="Filter_viscosity"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="Exothermic">
+            <Metadata>
+              <Name>Exothermic</Name>
+            </Metadata>
+            <Cardinality Value="0..1"/>
+            <AttribSequence Label="Exothermic properties">
+              <Attribute IDref="Exothermic_Option">
+                <InputData>
+                  <DataGenerator>
+                    <Label>Exothermic Option</Label>
+                    <API>
+                      <LibraryName>ESIMTXCompute</LibraryName>
+                      <FunctionName>DisplayExothermicOption</FunctionName>
+                    </API>
+                  </DataGenerator>
+                </InputData>
+              </Attribute>
+            </AttribSequence>
+
+            <AttribSequence Label="Procast">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Exothermic_burnt_fraction" Condition="Exothermic_Option == Energy "/>
+            </AttribSequence>
+            <AttribSequence Label="Exothermic properties">
+              <Attribute IDref="Exothermic_ignition_temperature" Condition="Exothermic_Option == Energy "/>
+              <Attribute IDref="Exothermic_energy" Condition="Exothermic_Option == Energy"/>
+              <Attribute IDref="Exothermic_power" Condition="Exothermic_Option == Power"/>
+            </AttribSequence>
+            <AttribSequence Label="Exothermic properties">
+              <Cardinality Value="0..0">
+                <IfDomainIs IDref="QuikCast" ThenValueIs="1..1"/>
+              </Cardinality>
+              <Attribute IDref="Exothermic_burning_time" Condition="Exothermic_Option == Energy"/>
+            </AttribSequence>
+          </Model>
+          <Model ID="Anisotropic">
+            <Metadata>
+              <Name>Anisotropic</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence/>
+            <SubModelSequence Label="Permeability23">
+              <Model ID="Anisotropic_permeability">
+                <Metadata>
+                  <Name>Permeability 2,3</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_ANISO_2_PERMEABILITY"/>
+                  <Attribute IDref="MatmlProp_ANISO_3_PERMEABILITY"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+            <SubModelSequence Label="Thermal Conductivity">
+              <Model ID="Anisotropic_thermal_conductivity">
+                <Metadata>
+                  <Name>Thermal Conductivity</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_ANISO_2_CONDUCTIVITY"/>
+                  <Attribute IDref="MatmlProp_ANISO_3_CONDUCTIVITY"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="MicroStructures">
+            <Metadata>
+              <Name>Microstructure</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="Micro Structure Properties">
+              <Attribute IDref="ttt_diagram_selection"/>
+              <Attribute IDref="CalibFlag">
+                <InputData HideIfUndefined="false"/>
+              </Attribute>
+              <Attribute IDref="ttt_diagram_user_material" Condition="ttt_diagram_selection == None &amp;&amp; CalibFlag == true"/>
+            </AttribSequence>
+            <SubModelSequence Label="Phase Details">
+              <Model ID="GenericInfo_Weld" Condition="CalibFlag == true">
+                <Metadata>
+                  <Name>Phase Details</Name>
+                </Metadata>
+                <SubModelSequence Label="Number of Phases">
+                  <Cardinality Value="0..n"/>
+                  <Model ID="Phase_details_model">
+                    <Metadata>
+                      <Name>Phase</Name>
+                    </Metadata>
+                    <AttribSequence Label="Phase Details">
+                      <Attribute IDref="Phase_name"/>
+                      <Attribute IDref="Phase_description"/>
+                    </AttribSequence>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="Metallurgy_Weld">
+            <Metadata>
+              <Name>Metallurgy</Name>
+            </Metadata>
+            <Cardinality Value="0..1"/>
+            <SubModelSequence Label="Number of Reactions">
+              <Cardinality Value="0..n"/>
+              <Model ID="ReactionDefinition">
+                <Metadata>
+                  <Name>Reaction</Name>
+                </Metadata>
+                <AttribSequence Label="Reaction params">
+                  <Attribute IDref="Reaction_Name"/>
+                  <Attribute IDref="Parent_phase"/>
+                  <Attribute IDref="Product_phase"/>
+                  <Attribute IDref="Thermal_path"/>
+                  <Attribute IDref="Reaction_model"/>
+                  <Attribute IDref="Isothermal_parameters"  Condition="Reaction_model == KJMA"/>
+                  <Attribute IDref="KM_constant" Condition="Reaction_model == Koistinen Marburger"/>
+                  <Attribute IDref="MS_constant" Condition="Reaction_model == Koistinen Marburger"/>
+                  <Attribute IDref="FCAKoistinen" Condition="Reaction_model == Koistinen Marburger"/>
+                  <Attribute IDref="FCB" Condition="Reaction_model == Koistinen Marburger"/>
+                  <Attribute IDref="PEQ_table_index" Condition="Reaction_model == KJMA &amp;&amp; Isothermal_parameters == PEQ,TAU"/>
+                  <Attribute IDref="TAU_table_index" Condition="Reaction_model == KJMA &amp;&amp; Isothermal_parameters == PEQ,TAU"/>
+                  <Attribute IDref="K_table_index" Condition="Reaction_model == KJMA &amp;&amp; Isothermal_parameters == K,KP"/>
+                  <Attribute IDref="KP_table_index" Condition="Reaction_model == KJMA &amp;&amp; Isothermal_parameters == K,KP"/>
+                  <Attribute IDref="F_table_index" Condition="Reaction_model == KJMA"/>
+                  <Attribute IDref="FP_table_index" Condition="Reaction_model == KJMA"/>
+                  <Attribute IDref="N_table_index" Condition="Reaction_model == KJMA"/>
+                  <Attribute IDref="FCA" Condition="Reaction_model == KJMA"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="ITC_Calibration">
+            <Metadata>
+              <Name>IT Calibration</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence Label="IT Info">
+              <Model ID="IT_Info_Model">
+                <Metadata>
+                  <Name>Reaction Details</Name>
+                </Metadata>
+                <SubModelSequence Label="ReactionsFromMetallurgy">
+                  <Cardinality Value="0..n"/>
+                  <Model ID="IT_Model">
+                    <Metadata>
+                      <Name>Reaction</Name>
+                    </Metadata>
+                    <AttribSequence Label="Reaction params">
+                      <Attribute IDref="Reaction_Name_Ref"/>
+                      <Attribute IDref="Isothermal_Data_Table"/>
+                      <Attribute IDref="Temperature_Table">
+                        <InputData HideIfUndefined="false"/>
+                      </Attribute>
+                      <Attribute IDref="IsoThermal_TS_Table">
+                        <InputData HideIfUndefined="false"/>
+                      </Attribute>
+                      <Attribute IDref="IsoThermal_GS_Table">
+                        <InputData HideIfUndefined="false"/>
+                      </Attribute>
+                      <Attribute IDref="IsoThermal_TE_Table">
+                        <InputData HideIfUndefined="false"/>
+                      </Attribute>
+                      <Attribute IDref="IsoThermal_GE_Table">
+                        <InputData HideIfUndefined="false"/>
+                      </Attribute>
+                      <Attribute IDref="IsoThermal_PEQ_Table">
+                        <InputData HideIfUndefined="false"/>
+                      </Attribute>
+                    </AttribSequence>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="ITC_Advanced_Options">
+                <Metadata>
+                  <Name>Advanced Options</Name>
+                </Metadata>
+                <AttribSequence Label="Advanced parameters">
+                  <Attribute IDref="Calib_Verbose"/>
+                  <Attribute IDref="ITC_N_imposed"/>
+                  <Attribute IDref="ITH_N_imposed"/>
+                  <Attribute IDref="ITC_N_regression_order" />
+                  <!--Condition="ITC_N_imposed == 0"-->
+                  <Attribute IDref="ITH_N_regression_order" />
+                  <!--Condition="ITH_N_imposed == 0"-->
+                </AttribSequence>
+              </Model>
+              <Model ID="ITCCalibratePlugin">
+                <Metadata/>
+                <DataGenerator>
+                  <Label>Calibrate</Label>
+                  <API>
+                    <LibraryName>ESIMTXCompute</LibraryName>
+                    <FunctionName>CalibrateITData</FunctionName>
+                  </API>
+                </DataGenerator>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="CTC_Calibration">
+            <Metadata>
+              <Name>CTC Calibration</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence Label="CTC Info">
+              <Model ID="CTC_Info_Model">
+                <Metadata>
+                  <Name></Name>
+                </Metadata>
+                <AttribSequence Label="Phase_params">
+                  <Attribute IDref="CTC_Initial_phase"/>
+                  <Attribute IDref="CTC_Initial_Temperature"/>
+                  <Attribute IDref="CTC_Final_Temperature"/>
+                  <Attribute IDref="CTC_TemperatureLookup" Label="Transformation Curves"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="CTC_Advanced_Options">
+                <Metadata>
+                  <Name>Advanced Options</Name>
+                </Metadata>
+                <AttribSequence Label="Advanced parameters">
+                  <Attribute IDref="CTC_Calib_Verbose"/>
+                  <Attribute IDref="CTC_calibration_level"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="CTCCalibratePlugin">
+                <Metadata/>
+                <DataGenerator>
+                  <Label>Calibrate</Label>
+                  <API Progress="yes">
+                    <LibraryName>ESIMTXCompute</LibraryName>
+                    <FunctionName>CalibrateCTCData</FunctionName>
+                    <ProgressFunctionLibrary>libMetalCalib</ProgressFunctionLibrary>
+                    <ProgressFunctionName>LibCalibGetPercentageComplete</ProgressFunctionName>
+                  </API>
+                </DataGenerator>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="CTH_Calibration">
+            <Metadata>
+              <Name>CTH Calibration</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence Label="CTH Info">
+              <Model ID="CTH_Info_Model">
+                <Metadata>
+                  <Name></Name>
+                </Metadata>
+                <AttribSequence Label="Phase_params">
+                  <Attribute IDref="CTH_Initial_phase"/>
+                  <Attribute IDref="CTH_Initial_Temperature"/>
+                  <Attribute IDref="CTH_Final_Temperature"/>
+                  <Attribute IDref="CTH_TemperatureLookup" Label="Transformation Curves"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="CTH_Advanced_Options">
+                <Metadata>
+                  <Name>Advanced Options</Name>
+                </Metadata>
+                <AttribSequence Label="Advanced parameters">
+                  <Attribute IDref="CTH_Calib_Verbose"/>
+                  <Attribute IDref="CTH_calibration_level"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="CTHCalibratePlugin">
+                <Metadata/>
+                <DataGenerator>
+                  <Label>Calibrate</Label>
+                  <API>
+                    <LibraryName>ESIMTXCompute</LibraryName>
+                    <FunctionName>CalibrateCTHData</FunctionName>
+                  </API>
+                </DataGenerator>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="CCT_TTT_Model">
+            <Metadata>
+              <Name>CCT/TTT</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence>
+              <Model ID="TTTdiagram">
+                <Metadata>
+                  <Name>TTT diagram</Name>
+                </Metadata>
+                <AttribSequence Label="TTT params">
+                  <Attribute IDref="TTT_Tsup">
+                    <InputData>
+                      <DataGenerator>
+                        <Label>Values From Reactions</Label>
+                        <API>
+                          <LibraryName>ESIMTXCompute</LibraryName>
+                          <FunctionName>UpdateCCTOrTTTParamValuesFromReactions</FunctionName>
+                        </API>
+                      </DataGenerator>
+                    </InputData>
+                  </Attribute>
+                  <Attribute IDref="TTT_Tinf" />
+                  <Attribute IDref="TTT_NbOfTvalues"/>
+                  <Attribute IDref="TTT_maxTime" />
+                </AttribSequence>
+                <SubModelSequence Label="TTT plot Plugin">
+                  <Model ID="TTT_advanced">
+                    <Metadata>
+                      <Name>Advanced</Name>
+                      <Description>Advanced</Description>
+                    </Metadata>
+                    <AttribSequence Label="advanced">
+                      <Attribute IDref="NumberOfTimeSteps" />
+                      <Attribute IDref="StepProgression"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="TTTplotPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Draw TTT diagram</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>ComputeCCTOrTTT</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="CCTdiagram">
+                <Metadata>
+                  <Name>CCT diagram</Name>
+                </Metadata>
+                <AttribSequence Label="CCT params">
+                  <Attribute IDref="CCT_TStart" />
+                  <Attribute IDref="CCT_TEnd" />
+                  <Attribute IDref="CCT_MinimumRate" />
+                  <Attribute IDref="CCT_MaximumRate" />
+                  <Attribute IDref="CCT_NbOfRates" />
+                  <Attribute IDref="CCT_LogInterval" />
+                </AttribSequence>
+                <SubModelSequence Label="CCT plot Plugin">
+                  <Model ID="CCT_advanced">
+                    <Metadata>
+                      <Name>Advanced</Name>
+                      <Description>Advanced</Description>
+                    </Metadata>
+                    <AttribSequence Label="CCTadvanced">
+                      <Attribute IDref="NumberOfTimeSteps" />
+                      <Attribute IDref="StepProgression"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="CCTplotPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Draw CCT diagram</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>ComputeCCTOrTTT</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="IT_CT_Model">
+            <Metadata>
+              <Name>IT/CT diagrams</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence>
+              <Model ID="ITCdiagram">
+                <Metadata>
+                  <Name>ITC diagram</Name>
+                </Metadata>
+                <AttribSequence Label="TTT params">
+                  <Attribute IDref="TTT_Tsup">
+                    <InputData>
+                      <DataGenerator>
+                        <Label>IT/CT Data From Reactions</Label>
+                        <API>
+                          <LibraryName>ESIMTXCompute</LibraryName>
+                          <FunctionName>UpdateITOrCTParamValuesFromReactions</FunctionName>
+                        </API>
+                      </DataGenerator>
+                    </InputData>
+                  </Attribute>
+                  <Attribute IDref="TTT_Tinf" />
+                  <Attribute IDref="TTT_NbOfTvalues"/>
+                  <Attribute IDref="TTT_maxTime" />
+                </AttribSequence>
+                <SubModelSequence Label="TTT plot Plugin">
+                  <Model ID="ITC_advanced">
+                    <Metadata>
+                      <Name>Advanced</Name>
+                      <Description>Advanced</Description>
+                    </Metadata>
+                    <AttribSequence Label="advanced">
+                      <Attribute IDref="NumberOfTimeSteps" />
+                      <Attribute IDref="StepProgression"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="ITC_Display_Options">
+                    <Metadata>
+                      <Name>Display Options</Name>
+                    </Metadata>
+                    <AttribSequence Label="TTT_Display_parameters">
+                      <Attribute IDref="TTT_Experiemental"/>
+                      <Attribute IDref="TTT_Calculated"/>
+                      <Attribute IDref="TTT_Display_By_Phase"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="ITCplotPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Draw ITC diagram</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>ComputeITOrCT</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="ITHdiagram">
+                <Metadata>
+                  <Name>ITH diagram</Name>
+                </Metadata>
+                <AttribSequence Label="ITH params">
+                  <Attribute IDref="ITH_Tsup"/>
+                  <Attribute IDref="ITH_Tinf" />
+                  <Attribute IDref="ITH_NbOfTvalues"/>
+                  <Attribute IDref="ITH_maxTime" />
+                </AttribSequence>
+                <SubModelSequence Label="ITH plot Plugin">
+                  <Model ID="ITH_advanced">
+                    <Metadata>
+                      <Name>Advanced</Name>
+                      <Description>Advanced</Description>
+                    </Metadata>
+                    <AttribSequence Label="ITH_advanced">
+                      <Attribute IDref="ITH_NumberOfTimeSteps" />
+                      <Attribute IDref="ITH_StepProgression"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="ITH_Display_Options">
+                    <Metadata>
+                      <Name>Display Options</Name>
+                    </Metadata>
+                    <AttribSequence Label="ITH_Display_parameters">
+                      <Attribute IDref="ITH_Experiemental"/>
+                      <Attribute IDref="ITH_Calculated"/>
+                      <Attribute IDref="ITH_Display_By_Phase"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="ITHplotPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Draw ITH diagram</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>ComputeITOrCT</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="CTCdiagram">
+                <Metadata>
+                  <Name>CTC diagram</Name>
+                </Metadata>
+                <AttribSequence Label="CCT params">
+                  <Attribute IDref="CCT_TStart" />
+                  <Attribute IDref="CCT_TEnd" />
+                  <Attribute IDref="CCT_MinimumRate" />
+                  <Attribute IDref="CCT_MaximumRate" />
+                  <Attribute IDref="CCT_NbOfRates" />
+                  <Attribute IDref="CCT_LogInterval" />
+                </AttribSequence>
+                <SubModelSequence Label="CCT plot Plugin">
+                  <Model ID="CTC_advanced">
+                    <Metadata>
+                      <Name>Advanced</Name>
+                      <Description>Advanced</Description>
+                    </Metadata>
+                    <AttribSequence Label="CCTadvanced">
+                      <Attribute IDref="NumberOfTimeSteps" />
+                      <Attribute IDref="StepProgression"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="CTC_Display_Options">
+                    <Metadata>
+                      <Name>Display Options</Name>
+                    </Metadata>
+                    <AttribSequence Label="CCT_Display_parameters">
+                      <Attribute IDref="CTC_RateVsGEndCurves"/>
+                      <Attribute IDref="CCT_Experiemental"/>
+                      <Attribute IDref="CCT_Calculated"/>
+                      <Attribute IDref="CCT_Display_By_Phase"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="CTCplotPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Draw CTC diagram</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>ComputeITOrCT</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+              <Model ID="CTHdiagram">
+                <Metadata>
+                  <Name>CTH diagram</Name>
+                </Metadata>
+                <AttribSequence Label="CTH params">
+                  <Attribute IDref="CTH_TStart" />
+                  <Attribute IDref="CTH_TEnd" />
+                  <Attribute IDref="CTH_MinimumRate" />
+                  <Attribute IDref="CTH_MaximumRate" />
+                  <Attribute IDref="CTH_NbOfRates" />
+                  <Attribute IDref="CTH_LogInterval" />
+                </AttribSequence>
+                <SubModelSequence Label="CTH plot Plugin">
+                  <Model ID="CTH_advanced">
+                    <Metadata>
+                      <Name>Advanced</Name>
+                      <Description>Advanced</Description>
+                    </Metadata>
+                    <AttribSequence Label="CTHadvanced">
+                      <Attribute IDref="CTH_NumberOfTimeSteps" />
+                      <Attribute IDref="CTH_StepProgression"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="CTH_Display_Options">
+                    <Metadata>
+                      <Name>Display Options</Name>
+                    </Metadata>
+                    <AttribSequence Label="CTH_Display_parameters">
+                      <Attribute IDref="CTH_RateVsGEndCurves"/>
+                      <Attribute IDref="CTH_Experiemental"/>
+                      <Attribute IDref="CTH_Calculated"/>
+                      <Attribute IDref="CTH_Display_By_Phase"/>
+                    </AttribSequence>
+                  </Model>
+                  <Model ID="CTHplotPlugin">
+                    <Metadata/>
+                    <DataGenerator>
+                      <Label>Draw CTH diagram</Label>
+                      <API>
+                        <LibraryName>ESIMTXCompute</LibraryName>
+                        <FunctionName>ComputeITOrCT</FunctionName>
+                      </API>
+                    </DataGenerator>
+                  </Model>
+                </SubModelSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="ElectroMag">
+            <Metadata>
+              <Name>ElectroMag</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="ProCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <AttribSequence Label="ElectroMag">
+              <Attribute IDref="MTXProp_MAG_PERMEABILITY"/>
+              <Attribute IDref="MTXProp_ELEC_CONDUCTIVITY"/>
+            </AttribSequence>
+            <SubModelChoice Label="Permitivity Models">
+              <Model ID="StandardPermitivityModel">
+                <Metadata>
+                  <Name>Standard</Name>
+                </Metadata>
+                <AttribSequence Label="ElectroMag">
+                  <Attribute IDref="MTXProp_PERMITTIVITY"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="ReferencePermitivityModel">
+                <Metadata>
+                  <Name>Relative</Name>
+                </Metadata>
+                <AttribSequence Label="ElectroMag">
+                  <Attribute IDref="MTXProp_PERMITTIVITY_CONSTANT">
+                    <InputData>
+                      <DataGenerator>
+                        <Label>Compute Permitivity Reference</Label>
+                        <API>
+                          <LibraryName>ESIMTXCompute</LibraryName>
+                          <FunctionName>UpdateEMAGProperties</FunctionName>
+                        </API>
+                      </DataGenerator>
+                    </InputData>
+                  </Attribute>
+                  <Attribute IDref="MTXProp_PERMITTIVITY_RELATIVE"/>
+                </AttribSequence>
+              </Model>
+            </SubModelChoice>
+          </Model>
+          <Model ID="QCA_Alloy_Specific_Data">
+            <Metadata>
+              <Name>QCA_Alloy_Specific_Data</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="QuikCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence Label="AlloyMicroPorosity">
+              <Model ID="Alloy_Micro_Porosity">
+                <Metadata>
+                  <Name>Micro Porosity</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A0"/>
+                  <Attribute IDref="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A1"/>
+                  <Attribute IDref="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A2"/>
+                  <Attribute IDref="MatmlProp_ALLOY_MICRO_POROSITY_DATA_A12"/>
+                  <Attribute IDref="MatmlProp_ALLOY_MICRO_POROSITY_DATA_B1"/>
+                  <Attribute IDref="MatmlProp_ALLOY_MICRO_POROSITY_DATA_B2"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+            <SubModelSequence Label="AlloyThixotropicData">
+              <Model ID="Alloy_Thixotropic_Data">
+                <Metadata>
+                  <Name>Thixotropic data</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_ALLOY_THIXOTROPIC_DATA_SHEAR"/>
+                  <Attribute IDref="MatmlProp_ALLOY_THIXOTROPIC_DATA_EXPN"/>
+                  <Attribute IDref="MatmlProp_ALLOY_THIXOTROPIC_DATA_EXPM"/>
+                  <Attribute IDref="MatmlProp_ALLOY_THIXOTROPIC_DATA_KVISCO"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="QCA_CoreBlowing">
+            <Metadata>
+              <Name>QCA_CoreBlowing</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="QuikCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence Label="SandProperties">
+              <Model ID="Sand_Properties">
+                <Metadata>
+                  <Name>Sand Properties</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_CORE_DENSITY_OF_SAND"/>
+                  <Attribute IDref="MatmlProp_CORE_FIRST_PARAM_SAND_VISCOSITY"/>
+                  <Attribute IDref="MatmlProp_CORE_SECOND_PARAM_SAND_VISCOSITY"/>
+                  <Attribute IDref="MatmlProp_CORE_INVERSE_SLOPE_SAND_VISCOSITY"/>
+                  <Attribute IDref="MatmlProp_CORE_COMPACTION_FACTOR_SAND_VISCOSITY"/>
+                  <Attribute IDref="MatmlProp_CORE_POROSITY_OF_SAND"/>
+                  <Attribute IDref="MatmlProp_CORE_DIAMETER_OF_SAND_PARTICLE"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+            <SubModelSequence Label="GasProperties">
+              <Model ID="Gas_Properties">
+                <Metadata>
+                  <Name>Gas Properties</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="MatmlProp_CORE_DENSITY_OF_ACTIVE_GAS"/>
+                  <Attribute IDref="MatmlProp_CORE_DYN_VISCOSITY_OF_ACTIVE_GAS"/>
+                  <Attribute IDref="MatmlProp_CORE_DIFFUSION_COEFF_ACTIVE_GAS"/>
+                  <Attribute IDref="MatmlProp_CORE_GAS_CONST_ACTIVE_GAS"/>
+                  <Attribute IDref="MatmlProp_CORE_GAS_CONST_AIR"/>
+                  <Attribute IDref="MatmlProp_CORE_ATOM_PRESS_IDEAL_GAS"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="QCA_LostFoam">
+            <Metadata>
+              <Name>QCA_LostFoam</Name>
+            </Metadata>
+            <Cardinality Value="0..0">
+              <IfDomainIs IDref="QuikCast" ThenValueIs="1..1"/>
+            </Cardinality>
+            <SubModelSequence Label="Phase Change">
+              <Model ID="Phase_Change">
+                <Metadata>
+                  <Name>Phase Change</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Heat_of_decomposition"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="Thermal_Properties">
+                <Metadata>
+                  <Name>Thermal Properties</Name>
+                </Metadata>
+                <AttribSequence Label="real params">
+                  <Attribute IDref="Foam_density"/>
+                  <Attribute IDref="Foam_Specific_Heat"/>
+                  <Attribute IDref="HTC_Metal_Foam"/>
+                </AttribSequence>
+              </Model>
+            </SubModelSequence>
+          </Model>
+          <Model ID="Metadata">
+            <Metadata>
+              <Name>Metadata</Name>
+            </Metadata>
+            <AttribSequence Label="Metadata params">
+              <Attribute IDref="mat_name"/>
+              <Attribute IDref="mat_owner_name"/>
+              <Attribute IDref="mat_modified_by"/>
+              <Attribute IDref="mat_last_modified_by"/>
+              <Attribute IDref="mat_last_modified"/>
+              <Attribute IDref="mat_description"/>
+              <Attribute IDref="mat_secure_string"/>
+            </AttribSequence>
+            <!--
+            <SubModelChoice Label="Naming System">
+              <Model ID="EUR(ISO)">
+                <Metadata>
+                  <Name>EUR(ISO)</Name>
+                </Metadata>
+                <AttribSequence Label="Metadata params">
+                  <Attribute IDref="mat_other_name"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="US(ANSI)">
+                <Metadata>
+                  <Name>US(ANSI)</Name>
+                </Metadata>
+                <AttribSequence Label="Metadata params">
+                  <Attribute IDref="mat_other_name"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="JAPAN">
+                <Metadata>
+                  <Name>JAPAN</Name>
+                </Metadata>
+                <AttribSequence Label="Metadata params">
+                  <Attribute IDref="mat_other_name"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="CHINA">
+                <Metadata>
+                  <Name>CHINA</Name>
+                </Metadata>
+                <AttribSequence Label="Metadata params">
+                  <Attribute IDref="mat_other_name"/>
+                </AttribSequence>
+              </Model>
+              <Model ID="ESI">
+                <Metadata>
+                  <Name>ESI</Name>
+                </Metadata>
+                <AttribSequence Label="Metadata params">
+                  <Attribute IDref="mat_other_name"/>
+                </AttribSequence>
+              </Model>
+            </SubModelChoice>
+            <AttribSequence Label="Metadata properties">
+              <Attribute IDref="mat_short_name"/>
+              <Attribute IDref="mat_owner_name"/>
+              <Attribute IDref="mat_version_info"/>
+              <Attribute IDref="mat_modified_by"/>
+              <Attribute IDref="mat_analysis_type"/>
+              <Attribute IDref="mat_last_modified_by"/>
+              <Attribute IDref="mat_last_modified"/>
+              <Attribute IDref="mat_description"/>
+            </AttribSequence>
+			-->
+          </Model>
+        </SubModelSequence>
+      </Model>
+    </TableType>
+  </TableCatalog>
+</MTXML>

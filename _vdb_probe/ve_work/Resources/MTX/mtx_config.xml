@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<MTXML>
+  <namesystemlist default="EUR(ISO)">
+    <namesystem name="EUR(ISO)"/>
+    <namesystem name="US(ANSI)"/>
+    <namesystem name="JAPAN"/>
+    <namesystem name="CHINA"/>
+  </namesystemlist>
+  <dbschema resdir="MTX" catalogue="CATALOGUE_DB_TABLES.xml" data="MATERIAL_DB_TABLES.xml" units="UNITS_DB_TABLES.xml" matml="MATML_DB_TABLES.xml"/>
+  <solutionlist default="Visual CAST">
+    <solution name="Visual Composite" resdir="VisualComposite" catalogue="combined_catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20">
+        <Query  name = "Material:A*"/>
+        <Query  name = "Curve Value:0.005"/>
+        <Query  name = "Material:W*"/>
+      </RecentSearchQueryList>
+    </solution>
+    <solution name="Open Foam" resdir="OpenFoam" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+		<db name="User" file="userdata.mtxdb" vendor="sqlite3" show="true"/>
+		<db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+    </solution>
+    <solution name="Visual DieMaker" resdir="VisualDieMaker" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+		<db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+    </solution>
+    <solution name="VCP" resdir="VCP" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3" show="true"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+    </solution>
+    <solution name="Visual Crash PAM" resdir="VisualCrashPam" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+		<db name="User" file="userdata.mtxdb" vendor="sqlite3" show="true"/>
+		<db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+    </solution>
+    <solution name="Visual Seat" resdir="VisualCrashPam" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3" show="true"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+    </solution>
+    <solution name="Visual CAST" resdir="VisualCast" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3" show="true"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3" show="true"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20">
+        <Query name = "Material:A3004"/>
+        <Query name = "Material:A*+Property:Exothermic Energy"/>
+		<Query name="Property Model:*An*"/>
+        <Query name = "Curve Label:BCC"/>
+        <Query name = "Const.Value:0.3"/>
+        <Query name = "Material:A*||Material:C*"/>
+        <Query name = "Property Model:Visco-Elastic"/>
+        <Query name = "Curve Value:1000.0"/>
+        <Query name = "Property:Mg+Property:C"/>
+        <Query name = "String Value:Back Diffusion"/>
+        <Query name = "Country:US(ANSI)"/>
+		<Query name = "Const.Value:1.0e-07"/>
+        <Query name="Material:UNS*"/>
+        <Query name="Property:Exothermic Energy+Curve Value:1000.0"/>
+		<Query name="Country:INDIA+Curve Label:AL8MN5+Material:AA A390.0"/>
+        <Query name="Property:Exothermic Energy+Const.Value:1200.0"/>
+        <Query name="Const.Value:1000.0+Property:Ignition Temperature"/>
+        <Query name="Property:Ag||Property:Mn"/>
+        <Query name="Property:Mg||Property:C"/>
+        <Query name="Property:Mg+|Property:C"/>
+        <Query name="Property Model:Shear Modulus"/>
+        <Query name="Country:CHINA"/>
+        <Query name="Country:CHINA+Country:India"/>
+        <Query name="Country:CHINA||Country:India"/>
+        <Query name="Property:Mg+Property:Mn+Const.Value:0.3"/>
+        <Query name="Const.Value:0.5+Property:Mn+Material:A3004"/>
+        <Query name="Const.Value:0.5+Property:Mn"/>
+        <Query name="Property:Mn"/>
+        <Query name="Curve Label:ALMNSI_BETA"/>
+        <Query name="Material:Ableidinger LT6"/>
+        <Query name="Const.Value:0.3+Property:Mg"/>
+        <Query name="Const.Value:0.001+Property:As"/>
+        <Query name="Const.Value:0.0007"/>
+        <Query name="Country:EUR(ISO)"/>
+        <Query name="Material:A*+Property:Exo*"/>
+        <Query name="Property Model:Ann*"/>
+        <Query name="Property Model:An*"/>
+        <Query name="Material:EN CuZn30 CW505L"/>
+        <Query name="Curve Label:ALMG_GAMMA+Material:EN CuZn30 CW505L"/>
+        <Query name="Curve Label:ALMG_GAMMA"/>
+        <Query name="Property Model:Thermal&amp;&amp;Property:Density&amp;&amp;Const.Value:3970"/>
+        <Query name="Property Model:Fluid"/>
+        <Query name="Property Model:Thermal"/>
+        <Query name="Property:Mg+Const.Value:1.05"/>
+        <Query name="Property:Mg"/>
+        <Query name="Property:Mg+Const.Value:1.05"/>
+        <Query name="Country:INDIA+Curve Label:AL8MN5"/>
+        <Query name="Country:EUR(ISO)+Curve Value:0.1"/>
+        <Query name="Material:A*||Material:C*+Property Model:Al"/>
+        <Query name="Country:US(ANSI)+Property Model:Anisotropic"/>
+        <Query name="Curve Label:ALMNSI_BETA+Property Model:Thermal Conductivity"/>
+        <Query name="Curve Value:0.22"/>
+        <Query name="Curve Value:1.02"/>
+        <Query name="Property Model:Permeability 2,3"/>
+		<Query name="Material:A*||Material:B*"/>
+      </RecentSearchQueryList>
+    </solution>
+    <solution name="Visual CFD" resdir="VisualCFD" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+    <solution name="Test" resdir="TEST" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+		<db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+    <solution name="ICIDO" resdir="ICIDO" catalogue="ICIDO_gui_layout.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+	<solution name="Key-To-Metals" resdir="KeyToMetals" catalogue="catalogue.xml">
+		<db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+		<db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+		<db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+	</solution>
+    <solution name="Visual-RTM" resdir="VisualRTM" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+    <solution name="Visual-Quoting" resdir="VisualQuoting" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20">
+        <Query  name = "Material:Aluminum_automotive_GPa"/>
+        <Query  name = "Material:A*"/>
+        <Query  name = "Material:Al*+Property:Young's modulus"/>
+        <Query  name = "Const.Value:0.3"/>
+        <Query  name = "Material:Al*||Material:St*"/>
+        <Query  name = "Property:Point List"/>
+        <Query  name = "Curve Value:0.1"/>
+        <Query  name = "Property:Young's modulus+Property:R0"/>
+        <Query  name = "String Value:$/lb"/>
+        <Query  name = "Property:K"/>
+        <Query  name = "Property:R0+Property Model:Standard Steel"/>
+      </RecentSearchQueryList>
+    </solution>
+    <solution name="Visual Stamp" resdir="VisualStamp" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+    <solution name="Visual Weld" resdir="VisualWeld" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20">
+		  <Query  name = "Material:W_DP-W-600"/>
+		  <Query  name = "Material:W*"/>
+		  <Query  name = "Material:WCR*+Property:Creep Rupture Strength"/>
+		  <Query  name = "Curve Label:Curve100"/>
+		  <Query  name = "Const.Value:0.007"/>
+		  <Query  name = "Material:W*||Material:HTQ*"/>
+		  <Query  name = "Property:KP table"/>
+		  <Query  name = "Curve Value:10000.0"/>
+		  <Query  name = "Property:Mn+Property:C"/>
+		  <Query  name = "String Value:Bainite"/>
+        <Query name="Property:Contact Type"/>
+        <Query name="Property:KP table+Property Model:Reaction"/>
+      </RecentSearchQueryList>
+    </solution>
+    <solution name="Visual-FORM" resdir="VisualForm" catalogue="bc_catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+    <solution name="Visual Distortion" resdir="VisualDistortion" catalogue="bc_catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+	  <RecentSearchQueryList max_count="20"/>
+    </solution>
+    <solution name="Visual-CEM" resdir="VisualCEM" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+	  <RecentSearchQueryList max_count="20"/>
+    </solution>
+    <solution name="Visual-AM" resdir="VisualAM" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+      <db name="User" file="userdata.mtxdb" vendor="sqlite3"/>
+      <db name="Company" file="companydata.mtxdb" show="false" vendor="sqlite3"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+	<solution name="SSTTagDB" resdir="VisualCrashPam" catalogue="catalogue.xml">
+      <db name="Public" file="mtxdata.mtxdb" vendor="sqlite3"/>
+	  <db name="SST" file="sst.mtxdb" show="true" vendor="oracle" user="VML" password="VML" host="10.20.4.69"  port="1599"/>
+      <RecentSearchQueryList max_count="20"/>
+    </solution>
+  </solutionlist>
+</MTXML>

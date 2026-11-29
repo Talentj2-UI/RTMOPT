@@ -22,3 +22,9 @@ D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\STL\obj\x64\Debug\STL.csproj.Asse
 D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\STL\obj\x64\Debug\STL.csproj.CoreCompileInputs.cache
 D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\STL\obj\x64\Debug\QuantumConcepts.Formats.StereoLithography.dll
 D:\07-Nanjing\08-RTM\PrePoMax-master-0823-Fine\STL\obj\x64\Debug\QuantumConcepts.Formats.StereoLithography.pdb
+D:\07-Nanjing\08-RTM\PrePoMax-master-1128-Fine\STL\bin\x64\Debug\QuantumConcepts.Formats.StereoLithography.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-1128-Fine\STL\bin\x64\Debug\QuantumConcepts.Formats.StereoLithography.pdb
+D:\07-Nanjing\08-RTM\PrePoMax-master-1128-Fine\STL\obj\x64\Debug\STL.csproj.AssemblyReference.cache
+D:\07-Nanjing\08-RTM\PrePoMax-master-1128-Fine\STL\obj\x64\Debug\STL.csproj.CoreCompileInputs.cache
+D:\07-Nanjing\08-RTM\PrePoMax-master-1128-Fine\STL\obj\x64\Debug\QuantumConcepts.Formats.StereoLithography.dll
+D:\07-Nanjing\08-RTM\PrePoMax-master-1128-Fine\STL\obj\x64\Debug\QuantumConcepts.Formats.StereoLithography.pdb

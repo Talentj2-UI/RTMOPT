@@ -1,0 +1,193 @@
+
+ <MATMLTOMTXML>
+    <AttributeCatalog>
+       <Attribute  MTXMLID = "AutoComputeRubberyProperties"  MatModel = "composite_resin_glassy"/>
+       <Attribute  MTXMLID = "ChemicalShrinkage"  MatModel = "composite_resin_chemical"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion"  MatModel = "composite_resin_glassy"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion"  MatModel = "composite_resin_rubbery"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion"  MatModel = "composite_mold_properties"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion1"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion1"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion2"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion2"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion3"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "CoefThermalExpansion3"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "Cofchemicalshrinkage1"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "Cofchemicalshrinkage2"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "Cofchemicalshrinkage3"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "DefineRTMCoreType"   MatModel = "RTM_General" VdbId ="CompositeCoreType"/>
+       <Attribute  MTXMLID = "DefineRTMMoldType"   MatModel = "RTM_General" Cast  ="CompositeMoldType"/>
+       <Attribute  MTXMLID = "CoreType"   VdbId ="CompositeCoreType"   MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "MoldType"   VdbId ="CompositeMoldType"   MatModel = "composite_mold_properties"/>
+       <Attribute  MTXMLID = "CoreTensileYoungsModulus"  VdbId ="Density" MatModel = "composite_core_properties" Fun ="ConvertMTXDistortionCoreMaterialToFePlyDbMat"/>
+       <Attribute  MTXMLID = "CoreTensileYoungsModulus1"  VdbId ="Density" MatModel = "composite_core_properties" Fun ="ConvertMTXDistortionCoreMaterialToFePlyDbMat"/>
+       <Attribute  MTXMLID = "Degreeofcureatgelation"  MatModel = "composite_ply_chemical"/>
+       <Attribute  MTXMLID = "Degreeofcureatgelation"  MatModel = "composite_resin_chemical"/>
+       <Attribute  MTXMLID = "Density"  MatModel = "RTM_General" VdbId="Density" Cast="MASS.rho0" CastUnitType="DENSITY"/>
+       <Attribute  MTXMLID = "Resin_Density"  MatModel = "RTM_General" Cast="MASS.rho0" Fun ="ConvertPlyResinMatToVdb"/>
+       <Attribute  MTXMLID = "Resin_Specific_Heat"  MatModel = "RTM_Thermal" Cast="THERM.Cp" Fun ="ConvertPlyResinMatToVdb"/>
+       <Attribute  MTXMLID = "Resin_Thermal_conductivity"  MatModel = "RTM_Thermal" Cast="HEAT.Kp" Fun ="ConvertPlyResinMatToVdb"/>
+       <Attribute  MTXMLID = "ResinEnthalpy"  MatModel = "RTM_Chemical" Cast="THERM.H" Fun ="ConvertPlyResinMatToVdb"/>
+       <Attribute  MTXMLID = "ResinKinetic"  MatModel = "RTM_Chemical" Cast="FLUID.kinetic" Fun ="ConvertPlyResinMatToVdb"/>
+       <Attribute  MTXMLID = "Core_Density"  MatModel = "RTM_General" Cast="MASS.rho0" Fun ="ConvertCoreMatToVdb"/>
+       <Attribute  MTXMLID = "Core_Specific_heat_capacity"  MatModel = "RTM_Thermal" Cast="THERM.Cp" Fun ="ConvertCoreMatToVdb"/>
+       <Attribute  MTXMLID = "Core_Thermal_conductivity"  MatModel = "RTM_Thermal" Cast="HEAT.Kp" Fun ="ConvertCoreMatToVdb"/>
+       <Attribute  MTXMLID = "CoreMatmlProp_2_THERMAL_CONDUCTIVITY"  MatModel = "RTM_Thermal" Cast="HEAT.Kp2" Fun ="ConvertCoreMatToVdb"/>
+       <Attribute  MTXMLID = "CoreMatmlProp_3_THERMAL_CONDUCTIVITY"  MatModel = "RTM_Thermal" Cast="HEAT.Kp3" Fun ="ConvertCoreMatToVdb"/>
+       <Attribute  MTXMLID = "Dynamic_viscosity"  MatModel = "RTM_General" Cast="RTM_VISC.mu" CastUnitType="VISC"/>  
+       <Attribute  MTXMLID = "Enthalpy"  MatModel = "RTM_Chemical" VdbId="Enthalpy" Cast="THERM.H" CastUnitType="HEAT"/>
+       <Attribute  MTXMLID = "FiberCoefThermalExpansionInLengthDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "FiberCoefThermalExpansionInTransverseDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "FiberPoissonsRatioInLengthDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "FiberPoissonsRatioInTransverseDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "FiberShearModulusInLengthDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "FiberShearModulusInTransverseDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "FiberYoungsModulusInLengthDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "FiberYoungsModulusInTransverseDirection"  MatModel = "composite_fiber_properties"/>
+       <Attribute  MTXMLID = "Kinetic"  MatModel = "RTM_Chemical" Cast="FLUID.kinetic"/>
+	   <Attribute  MTXMLID = "Kinetic_IsoConvertion_C"  MatModel = "RTM_Chemical/IsoConversionModel" Cast="FLUID.kinetic_ConstC"/>
+	   <Attribute  MTXMLID = "Kinetic_IsoConvertion_E"  MatModel = "RTM_Chemical/IsoConversionModel" Cast="FLUID.kinetic_ConstE"/>
+	   <Attribute  MTXMLID = "ResinKinetic_IsoConvertion_C"  MatModel = "RTM_Chemical" Cast="FLUID.kinetic_ConstC" Fun ="ConvertPlyResinMatToVdb"/>
+	   <Attribute  MTXMLID = "ResinKinetic_IsoConvertion_E"  MatModel = "RTM_Chemical" Cast="FLUID.kinetic_ConstE" Fun ="ConvertPlyResinMatToVdb"/>
+       <Attribute  MTXMLID = "MatmlProp_2_THERMAL_CONDUCTIVITY"  MatModel = "RTM_Thermal" VdbId="MatmlProp_2_THERMAL_CONDUCTIVITY" Cast="HEAT.Kp2" CastUnitType="THCOND"/>
+       <Attribute  MTXMLID = "MatmlProp_3_THERMAL_CONDUCTIVITY"  MatModel = "RTM_Thermal" VdbId="MatmlProp_3_THERMAL_CONDUCTIVITY" Cast="HEAT.Kp3" CastUnitType="THCOND"/>
+       <Attribute  MTXMLID = "MatmlProp_ANISO_2_PERMEABILITY"  MatModel = "RTM_General" VdbId="MatmlProp_ANISO_2_PERMEABILITY" Cast="PERM.k2" CastUnitType="AREA"/>
+       <Attribute  MTXMLID = "MatmlProp_ANISO_3_PERMEABILITY"  MatModel = "RTM_General" VdbId="MatmlProp_ANISO_3_PERMEABILITY" Cast="PERM.k3" CastUnitType="AREA" />
+       <Attribute  MTXMLID = "Permeability"  MatModel = "RTM_General" VdbId="Permeability" Cast="PERM.k" CastUnitType="AREA"/>
+       <Attribute  MTXMLID = "Permeability_Angle"  MatModel = "RTM_General" VdbId="Permeability_Angle" Cast="PERM.theta" CastUnitType="ANGLE" /> 
+	     <Attribute  MTXMLID = "Compress_Fiber_Content"  MatModel = "RTM_General" VdbId="Fibercontent_ShearAngle"/>
+       <Attribute  MTXMLID = "PlyType"  MatModel = "RTM_General" VdbId="PlyType" />
+       <Attribute  MTXMLID = "Stress-Strain Tension"               VdbId ="RTMReinforcementTension"    MatModel = "RTM_General"/>
+       <Attribute  MTXMLID = "Stress-Strain Compression"               VdbId ="RTMReinforcementCompression"    MatModel = "RTM_General"/>
+       <Attribute  MTXMLID = "PoissonsRatio"  MatModel = "composite_resin_glassy"/>
+       <Attribute  MTXMLID = "PoissonsRatio"  MatModel = "composite_resin_rubbery"/>
+       <Attribute  MTXMLID = "PoissonsRatio"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "PoissonsRatio"  MatModel = "composite_mold_properties"/>
+       <Attribute  MTXMLID = "RubberyTensilePoissonsRatio12"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensilePoissonsRatio13"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensilePoissonsRatio23"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensileShearModulus12"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensileShearModulus13"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensileShearModulus23"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensileYoungsModulus1"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensileYoungsModulus2"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "RubberyTensileYoungsModulus3"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "Rubberycofchemicalshrinkage1"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "Rubberycofchemicalshrinkage2"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "Rubberycofchemicalshrinkage3"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "Rubberycofthermalexpansion1"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "Rubberycofthermalexpansion2"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "Rubberycofthermalexpansion3"  MatModel = "composite_ply_rubbery"/>
+       <Attribute  MTXMLID = "Distorotion_Fiber_Content"  VdbId="Fibrevolumefraction" MatModel = "Distortion_General"/>
+       <Attribute  MTXMLID = "ShearModulus"  MatModel = "composite_resin_glassy"/>
+       <Attribute  MTXMLID = "ShearModulus"  MatModel = "composite_resin_rubbery"/>
+       <Attribute  MTXMLID = "ShearModulus"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "ShearModulus"  MatModel = "composite_mold_properties"/>
+       <Attribute  MTXMLID = "Specific_heat_capacity"  MatModel = "RTM_Thermal" VdbId="Specific_heat_capacity" Cast="THERM.Cp" CastUnitType="SPHEAT"/>
+       <Attribute  MTXMLID = "TensilePoissonsRatio12"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensilePoissonsRatio12"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensilePoissonsRatio13"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensilePoissonsRatio13"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensilePoissonsRatio23"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensilePoissonsRatio23"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensileShearModulus12"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensileShearModulus12"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensileShearModulus13"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensileShearModulus13"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensileShearModulus23"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensileShearModulus23"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus"  MatModel = "composite_resin_glassy"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus"  MatModel = "composite_resin_rubbery"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus"  MatModel = "composite_mold_properties"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus1"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus1"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus2"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus2"  MatModel = "composite_core_properties"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus3"  MatModel = "composite_ply_glassy"/>
+       <Attribute  MTXMLID = "TensileYoungsModulus3"  MatModel = "composite_core_properties"/>
+      <Attribute  MTXMLID = "glass_transition_temperature_options"  VdbId = "LAW_ID" MatModel = "composite_ply_chemical" MapChoices = "1:Di Benedetto;" Fun = "ConvertHashTableAttribute"  HashType = "3"/>
+      <Attribute  MTXMLID = "Tg0" VdbId ="Glasstransitiontemperature" MatModel = "composite_ply_chemical"/>
+      <Attribute  MTXMLID = "Tginf" VdbId ="TG1" MatModel = "composite_ply_chemical" Fun ="ConvertHashTableAttribute"/>
+      <Attribute  MTXMLID = "Lambda" VdbId ="LAMBDA" MatModel = "composite_ply_chemical" Fun ="ConvertHashTableAttribute"/>
+       <Attribute  MTXMLID = "Thermal_Conductivity_Angle"  MatModel = "RTM_Thermal" VdbId="Thermal_Conductivity_Angle"/>
+       <Attribute  MTXMLID = "Thermal_conductivity"  MatModel = "RTM_Thermal" VdbId="Thermal_conductivity" Cast="HEAT.Kp" CastUnitType="THCOND"/>
+       <Attribute  MTXMLID = "glass_transition_temperature_options"  MatModel = "composite_ply_chemical"/>
+       <Attribute  MTXMLID = "mat_description"  MatModel = "Metadata_Distortion"/>
+       <Attribute  MTXMLID = "mat_last_modified"  MatModel = "Metadata_Distortion"/>
+       <Attribute  MTXMLID = "mat_last_modified_by"  MatModel = "Metadata_Distortion"/>
+       <Attribute  MTXMLID = "mat_modified_by"  MatModel = "Metadata_Distortion"/>
+       <Attribute  MTXMLID = "mat_name"  MatModel = "Metadata_Distortion"/>
+       <Attribute  MTXMLID = "mat_owner_name"  MatModel = "Metadata_Distortion"/>
+
+      <Attribute MTXMLID="ClassName" MatMLID="ClassName" Cast="COMPO.base"/>
+      <Attribute MTXMLID="CompoundElements" MatMLID="CompoundElements" Cast="COMPO.ele"/>
+      <Attribute MTXMLID="ElementComposition" MatMLID="ElementComposition" Cast="COMPO.wt"/>
+      <Attribute MTXMLID="TEMP" MatMLID="Temp" CastUnitType="TEMP" Cast=""/>
+      <Attribute MTXMLID="TIME" MatMLID="Time" CastUnitType="TIME"/>
+      <Attribute MTXMLID="Fiber_Content" MatMLID="Time"/>
+      <Attribute MTXMLID="Material_Age" MatMLID="Time" CastUnitType="TIME"/>
+      <Attribute MTXMLID="temperatureValue" MatMLID="Time" CastUnitType="TEMP"/>
+      <Attribute MTXMLID="Pressure" MatMLID="Time" CastUnitType="PRESSURE"/>
+      <Attribute MTXMLID="maxPressure" MatMLID="Time" CastUnitType="PRESSURE"/>
+      <Attribute MTXMLID="ventPressure" MatMLID="Time" CastUnitType="PRESSURE"/>
+      <Attribute MTXMLID="ref_temp_value" MatMLID="Time" CastUnitType="TEMP"/>
+      <Attribute MTXMLID="tubeLength" MatMLID="Time" CastUnitType="LENGTH"/>
+      <Attribute MTXMLID="tubeRadius" MatMLID="Time" CastUnitType="LENGTH"/>
+      <Attribute  MTXMLID = "MoldTensileYoungsModulus" VdbId ="NameValuePair" MatModel = "composite_mold/composite_mold_properties" Fun ="ConvertMTXMoldMaterialToFeStsMat"/>
+      <Attribute  MTXMLID = "MoldTensileYoungsModulus1" VdbId ="NameValuePair" MatModel = "composite_mold/composite_mold_properties" Fun ="ConvertMTXDistortionOrthotropicMoldMaterialToLaminate"/>
+      <!-- BEGIN : Form Reinforcement Mapping with VDB-->
+      <Attribute  MTXMLID = "param_Material_law"           VdbId ="FORMReinforcementMaterialLaw"               MatModel = "CompositeModel/FORM_General"/>
+	    <Attribute  MTXMLID = "ReinforcementArchitecture"    VdbId ="FORMReinforcementMaterialLaw"               MatModel = "CompositeModel/Distortion_General"/>
+	    <Attribute  MTXMLID = "Distorotion_Knock_Down_Factor" VdbId ="KDF" 									   MatModel = "CompositeModel/Distortion_General" Fun ="ConvertHashTableAttribute"/>	  
+      <Attribute  MTXMLID = "FORM_Fiber_Content"            VdbId ="Fibrevolumefraction"                       MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "ALPHA2"                       VdbId ="FORMReinforcementALPHA2"                    MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_Thickness_Dependency"   VdbId ="FORMReinforcementThickness"                 MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "TENSILE_FIBER1"               VdbId ="FORMReinforcementTensionCompressionDir1"    MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "BENDING_FIBER1"               VdbId ="FORMReinforcementBendingDir1"               MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "TENSILE_FIBER2"               VdbId ="FORMReinforcementTensionCompressionDir2"    MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "BENDING_FIBER2"               VdbId ="FORMReinforcementBendingDir2"               MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "PLANE_SHEAR"                  VdbId ="FORMReinforcementInplaneShear"              MatModel = "CompositeModel/FORM_General"/>
+      <!--<Attribute  MTXMLID = "param_Viscosity"              VdbId ="FORMReinforcementViscosityType"             MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_ViscosityNu"            VdbId ="FORMReinforcementViscosity"                 MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_Zeta_n"                 VdbId ="FORMReinforcementZeta_n"                    MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_Zeta_12"                VdbId ="FORMReinforcementZeta_12"                   MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_dZeta_12_by_dt"         VdbId ="FORMReinforcementdZeta_12_dt"               MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_m1"                     VdbId ="FORMReinforcementm1"                        MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_T0"                     VdbId ="FORMReinforcementT0"                        MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_mn"                     VdbId ="FORMReinforcementmn"                        MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_A_dash"                 VdbId ="FORMReinforcementA_dash"                    MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_B_dash"                 VdbId ="FORMReinforcementB_dash"                    MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_m"                      VdbId ="FORMReinforcementm"                         MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_A_dash_dash"            VdbId ="FORMReinforcementA_dash_dash"               MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_B_dash_dash"            VdbId ="FORMReinforcementB_dash_dash"               MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_T_option"               VdbId ="FORMReinforcementTOption"                   MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_T"                      VdbId ="FORMReinforcementT"                         MatModel = "CompositeModel/FORM_General"/>
+      <Attribute  MTXMLID = "param_EnableDic"              VdbId ="FORMReinforcementDIC"                       MatModel = "CompositeModel/form_advanced"/>
+      <Attribute  MTXMLID = "param_EnableDic_a0"           VdbId ="FORMReinforcementa0"                        MatModel = "CompositeModel/form_advanced"/>
+      <Attribute  MTXMLID = "param_EnableDic_b0"           VdbId ="FORMReinforcementb0"                        MatModel = "CompositeModel/form_advanced"/>
+      <Attribute  MTXMLID = "param_EnableDic_w0"           VdbId ="FORMReinforcementw0"                        MatModel = "CompositeModel/form_advanced"/>
+      <Attribute  MTXMLID = "param_EnableDic_Phi"          VdbId ="FORMReinforcementPhi"                       MatModel = "CompositeModel/form_advanced"/>
+      <Attribute  MTXMLID = "param_SqueezeFlow"            VdbId ="FORMReinforcementSqueezeFlow"               MatModel = "CompositeModel/form_advanced"/>
+      <Attribute  MTXMLID = "param_SRFIL"                  VdbId ="FORMReinforcementSRFIL"                     MatModel = "CompositeModel/form_advanced"/>
+      <Attribute  MTXMLID = "param_Enthalpy_Defn_Type"     VdbId ="FORMReinforcementEnthalpyDefnType"          MatModel = "CompositeModel/FORM_Thermal"/>-->
+      <Attribute  MTXMLID = "param_DissipationFactor"      VdbId ="FORMReinforcementDissipationFactor"         MatModel = "CompositeModel/FORM_Thermal"/>
+      <Attribute  MTXMLID = "param_ThermalDensity"         VdbId ="FORMReinforcementThermalDensity"            MatModel = "CompositeModel/FORM_Thermal"/>
+      <Attribute  MTXMLID = "FORM_Thermal_conductivity"    VdbId ="FORMReinforcementConductivity"              MatModel = "CompositeModel/FORM_Thermal"/>
+      <Attribute  MTXMLID = "FORM_Specific_heat_capacity"  VdbId ="FORMReinforcementSpecificHeat"              MatModel = "CompositeModel/FORM_Thermal"/>
+      <!--<Attribute  MTXMLID = "param_EnthalpyReference"      VdbId ="FORMReinforcementEnthalpyReference"         MatModel = "CompositeModel/FORM_Thermal"/>-->
+      <!-- <Attribute  MTXMLID = "param_Enthalpy"               VdbId ="FORMReinforcementEnthalpy"                  MatModel = "CompositeModel/FORM_Thermal"/> -->
+      <Attribute  MTXMLID = "FormMembraneMechYoungsModulus" VdbId ="YoungsModulus"                             MatModel = "CompositeModel/FORM_Membrane_Mechanical"/>
+      <Attribute  MTXMLID = "FormMembraneMechPoissonsRatio" VdbId ="PoissonsRation"                            MatModel = "CompositeModel/FORM_Membrane_Mechanical"/>
+      <Attribute  MTXMLID = "FormMembraneMechDensity"      VdbId ="Density"                                    MatModel = "CompositeModel/FORM_Membrane_Mechanical"/>
+      <Attribute  MTXMLID = "FormMembraneMechHardening"    VdbId ="MembraneHardening"                          MatModel = "CompositeModel/FORM_Membrane_Hardening"/>
+      <!-- END : Form Reinforcement Mapping with VDB-->
+      <Attribute  MTXMLID = "ResinGlassyTensileYoungsModulus" VdbId ="Density" MatModel = "Distortion_General" Fun ="ConvertMTXDistortionResinMaterialToFePlyDbMat"/>
+      <Attribute MTXMLID="conv_coeff_value" MatMLID="conv_coeff_value"  CastUnitType="HEATCOEF"/>
+      <Attribute MTXMLID="flowRate" MatMLID="flowRate" CastUnitType="VOLUMEFLRATE"/>
+      <Attribute MTXMLID="Heat_Flux" MatMLID="Heat_Flux" CastUnitType="HEATFLUX"/>
+      <Attribute MTXMLID="InterfaceParam_HTCF" MatMLID="InterfaceParam_HTCF" CastUnitType="HEATCOEF"/>
+
+    </AttributeCatalog>
+ </MATMLTOMTXML>

@@ -1,0 +1,1629 @@
+<RunParameters>
+	<RunParameter>
+		<!-- gt = Greater Than; gte = Greater or Equal; lt = Less Than; lte = Less or Equal; -->
+		<Category Name = "General"		Visible = "2"  File="PDAT" Solver="ProCAST" >
+			<Parameter Id="NSTEP" Type = "Standard" Name="NSTEP, Stop criterion : Max.number of Steps" ValueType = "INT" Default="10"/>
+			<Parameter Id="TFINAL"  Type = "Standard" Name="TFINAL, Stop criterion : Final Time" ValueType = "EXPO" ValueUnit = "TIME" Default="0" Optimization="Yes"/>
+			<Parameter Id="TENDFILL"  Type = "Standard" Name="TENDFILL, Stop criterion : Time after filling" ValueType = "EXPO"	ValueUnit = "TIME" Default="0" Optimization="Yes"/>
+			<Parameter Id="TSTOP"  Type = "Standard" Name="TSTOP, Stop criterion : Final Temperature" ValueType = "EXPO"	ValueUnit = "TEMP" Default="0" Optimization="Yes"/>
+			<Parameter Id="TSTOP_PART"  Type = "Standard" Name="TSTOP_PART, Stop criterion : Select Volumes" Button="VhmIdList" ValueType = "OBJECT"/>
+			<Parameter Id="INILEV"  Type = "Standard" Name="INILEV , Restart Step"	ValueType = "INT" Default="0" />
+			<Parameter Id="DT"  Type = "Standard" Name="DT, Initial Timestep" ValueType = "EXPO" ValueUnit = "TIME" Default="1.00E-03" Optimization="Yes"/>
+			<Parameter Id="DTMAXFILL"  Type = "Standard" Name="DTMAXFILL, Maximum Timestep for Filling"	ValueType = "CONSTTABLE" ValueUnit = "TIME" FuncUnit="TIME" Default="0.1" Optimization="Yes" />
+			<Parameter Id="DTMAX"  Type = "Standard" Name="DTMAX, Maximum Timestep" ValueType = "CONSTTABLE" ValueUnit = "TIME"  FuncUnit="TIME" Default="1" Optimization="Yes"/>
+      <Parameter Id="TUNITS"  Type = "Standard" Name="TUNITS, Temperature results Units" ValueType = "INT"	Default="1" />
+      <Parameter Id="QUNITS"  Type = "Standard" Name="QUNITS, Heat Flux results Units" ValueType = "INT"	Default="1" />
+      <Parameter Id="VUNITS"  Type = "Standard" Name="VUNITS, Velocity results Units" ValueType = "INT"	Default="1" />
+      <Parameter Id="PUNITS"  Type = "Standard" Name="PUNITS, Pressure results Units" ValueType = "INT"	Default="5" />
+
+			<Parameter Name = "Advanced" Type = "Toggle"/> 
+			<Parameter Id = "NRSTAR" Type = "Advanced" Name = "NRSTAR, Allowed Timestep Restarts"		ValueType = "INT" Default="0" />
+			<Parameter Id = "NPRFR" Type = "Advanced" Name = "NPRFR, Printout (p.out) frequency"		ValueType = "INT" Default="0" />
+			<Parameter Id = "PRNLEV" Type = "Advanced" Name = "PRNLEV, Nodal values Printout level"		ValueType = "INT" Default="0"/>
+			<Parameter Id = "SDEBUG" Type = "Advanced" Name = "SDEBUG, Debugging messages"		ValueType = "INT" Default="1"/>
+			<Parameter Id = "AVEPROP" Type = "Advanced" Name = "AVEPROP, Element properties calculation method"	ValueType = "INT" Default="0"/>
+			<Parameter Id = "CGSQ" Type = "Advanced" Name = "CGSQ, Conjugate Gradient Squared Solver"			ValueType = "INT" Default="0" />
+			<Parameter Id = "LUFAC" Type = "Advanced" Name = "LUFAC, CGSQ Pre-conditioning"		ValueType = "INT" Default="1" />
+			<Parameter Id = "DIAG" Type = "Advanced" Name = "DIAG, Diagonal preconditioning for the symmetric solver"			ValueType = "INT" Default="1024" />
+			<Parameter Id = "NEWTONR" Type = "Advanced" Name = "NEWTONR, Newton-Raphson for energy equation"	ValueType = "INT" Default="0" />
+			<Parameter Id = "USER" Type = "Advanced" Name = "USER, Custom mode"			ValueType = "INT" Default="0" />
+			<Parameter Id = "TMODS" Type = "Advanced" Name = "TMODS, Time step modification factor for normal stepping"		ValueType = "EXPO" Default="2"  Optimization="Yes"/>
+			<Parameter Id = "TMODR" Type = "Advanced" Name = "TMODR, Timestep modification factor for restarts" ValueType = "EXPO" MinValue="gt 0" MaxValue="lt 1" Default="0.5"  Optimization="Yes"/>
+			<Parameter Id = "CONVTOL" Type = "Advanced" Name = "CONVTOL, Convergence tolerance for the PETSC solver"	ValueType = "EXPO" Default="1.00E-04"  Optimization="Yes"/>
+			<Parameter Id = "MAXCOR" Type = "Advanced" Name = "MAXCOR, Nb non-converging correction steps for time step decrease"	ValueType = "INT" Default="-1" />
+			<Parameter Id="STORAGETYPE"		Type = "Advanced" Name="STORAGETYPE, Results storage frequency type"			ValueType = "INT" Default="1" />
+			<Parameter Id="STORAGEFILL"		Type = "Advanced" Name="STORAGEFILL, Filling storage frequency"			ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default="1"  Optimization="Yes"/>
+			<Parameter Id="STORAGETIME"		Type = "Advanced" Name="STORAGETIME, Time interval frequency"			ValueType = "FLOAT" ValueUnit = "TIME" Default="1"  Optimization="Yes"/>
+			<Parameter Id="STORAGEFS"		Type = "Advanced" Name="STORAGEFS, Solidification storage frequency"			     ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default="1"  Optimization="Yes"/>
+  
+		 </Category>
+
+    <Category Name = "Cycles"	Visible = "1" File="PDAT" Solver="ProCAST">
+			<Parameter Id="NCYCLE" Type = "Standard" Name="NCYCLE, Number of cycles"				ValueType = "INT" MinValue="gte 0" Default="0"/>
+			<Parameter Id="TOPEN"  Type = "Standard" Name="TOPEN, Mold opening time"				ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+			<Parameter Id="TEJECT"  Type = "Standard" Name="TEJECT, Part ejection time"				ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+			<Parameter Id="TBSPRAY"  Type = "Standard" Name="TBSPRAY, Start time of the die spraying"	ValueType = "EXPO"  ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+			<Parameter Id="TESPRAY"  Type = "Standard" Name="TESPRAY, End time of the die spraying"		ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+			<Parameter Id="TBBLOW"  Type = "Standard" Name="TBBLOW, Start time of blow phase"	ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+			<Parameter Id="TEBLOW"  Type = "Standard" Name="TEBLOW, End time of blow phase"		ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+			<Parameter Id="TCLOSE"  Type = "Standard" Name="TCLOSE, Mold closing time"		ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+            <Parameter Id="TCYCLE"  Type = "Standard" Name="TCYCLE, Duration of the cycle"			ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"/>
+			<Parameter Id="CYCLEF"  Type = "Standard" Name="CYCLEF, Run flow calculation at last cycle"	ValueType = "INT"	Default="0"/>
+			<Parameter Id="UFSPRAY" Type = "Standard" Name="UFSPRAY, Activate user function for die spraying"	ValueType = "INT" MinValue="gte 0" MaxValue="lte 1" Default="0"/>
+		</Category>
+
+    <Category Name = "Thermal"		Visible = "1" File="PDAT" Solver="ProCAST">
+			<Parameter Id="THERMAL" Type = "Standard" Name="THERMAL, Thermal model activation "	ValueType = "INT" Default="1"/>
+			<Parameter Id="TFREQ"  Type = "Standard" Name="TFREQ, Temperature results storage frequency"	ValueType = "INT"	MinValue="gt 0" Default="10"/>
+			<Parameter Id="MFSPATH" Type = "Standard" Name="MFSPATH, Multiple solidification path "			ValueType = "INT" Default="0" />
+			<Parameter Id="POROS"  Type = "Standard" Name="POROS, Porosity model activation"	ValueType = "INT" Default="1"/>
+			<Parameter Id="MACROFS"  Type = "Standard" Name="MACROFS, Porosity - critical macroporosity solid fraction"	ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="0.7" Optimization="Yes"/>
+			<Parameter Id="PIPEFS"  Type = "Standard" Name="PIPEFS, Porosity - critical piping solid fraction"			ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="0.3" Optimization="Yes"/>
+			<Parameter Id="FEEDLEN"  Type = "Standard" Name="FEEDLEN, Porosity - Feeding length"	ValueType = "EXPO"	ValueUnit = "LENGTH" MinValue="gte 0" Default="5" Optimization="Yes" />
+			<Parameter Id="NIYAMA" Type = "Standard" Name="NIYAMA, Niyama criterion "	ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default="0.9" Optimization="Yes"/>
+			<Parameter Id="NIYAMA_STAR" Type = "Standard" Name="NIYAMA_STAR, Dimensionless Niyama criterion " ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default="0" Optimization="Yes"/>		   
+			<Parameter Id="NYS_ADJUST"   Type = "Standard" Name="NYS_ADJUST, Calibration parameter for dimensionless Niyama model" ValueType = "FLOAT" Default="1" Optimization="Yes"/>
+			<Parameter Id="GATEFEED"  Type = "Standard" Name="GATEFEED, Porosity gate feeding (pressure die casting)"	ValueType = "INT" Default="0"/>
+			<Parameter Id="GATENODE"  Type = "Standard" Name="GATENODE, Porosity gate feeding node (shot piston)"	ValueType = "INT" Default="0"/>
+			<Parameter Id="MOLDRIG"  Type = "Standard" Name="MOLDRIG, Mold rigidity factor (cast iron porosity)" ValueType = "EXPO"	MinValue="gte 0" MaxValue="lte 1" Default="1" Optimization="Yes"/>
+			<Parameter Id="GATEFS" Type = "Standard" Name="GATEFS, Porosity gate feeding solid fraction" ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default="0.95" Optimization="Yes"/>
+			<Parameter Id="ACCORDION" Type = "Standard" Name="ACCORDION, MiLE algorithm activation" ValueType = "INT" Default="0" />
+			<Parameter Id="HOTSPOTS" Type = "Standard" Name="HOTSPOTS, Hot spots computation activation," ValueType = "INT" Default="0" />
+			<Parameter Id="THMODULE" Type = "Standard" Name="THMODULE, Chvorinov's thermal module activation" ValueType="INT" Default="0" />
+			<Parameter Id="BURNON" Type = "Standard" Name="BURNON, Solid fraction at critical temperature" ValueType = "FLOAT" Default="0"  Optimization="Yes"/>
+			<Parameter Id="BURNONT" Type = "Standard" Name="BURNONT, Critical temperature value for the BURNON calculation" ValueType = "FLOAT" ValueUnit = "TEMP" Default=" "/>
+
+			<Parameter Name = "Advanced" Type = "Toggle" /> 
+			<Parameter Id = "QFREQ" Type = "Advanced" Name = "QFREQ, Heat Flux results storage frequency"	ValueType = "INT" MinValue="gt 0" Default="10000" />
+			<Parameter Id = "USERHO" Type = "Advanced" Name = "USERHO, Porosity - Mushy zone density model" ValueType = "INT" Default="1" />
+			<Parameter Id = "LINSRC" Type = "Advanced" Name = "LINSRC, Source term linearization for micromodels"			ValueType = "INT" Default="0"/>
+			<Parameter Id = "CONVT" Type = "Advanced" Name = "CONVT, Temperature convergence criterion"	ValueType = "EXPO"    ValueUnit = "TEMPDIF" MinValue="gt 0" Default="1" Optimization="Yes"/>
+			<Parameter Id = "TCONVTOL" Type = "Advanced" Name = "TCONVTOL, Convergence tolerance for temperature or enthalpy solve"	ValueType = "EXPO" Default="0.1"/>
+			<Parameter Id = "NMETHODT" Type = "Advanced" Name = "NMETHODT, Advection scheme"	ValueType = "INT" Default="2"/>
+			<Parameter Id = "CLUMP" Type = "Advanced" Name = "CLUMP, capacitance matrix lumping factor"	ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default="1" />
+			<Parameter Id = "DRAINFS"	Type = "Advanced" Name="DRAINFS, LPDC draining limit"			ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default="0.7"  Optimization="Yes"/>
+			<Parameter Id = "DRAINTIME"	Type = "Advanced" Name="DRAINTIME, LPDC draining time"		ValueType = "FLOAT" ValueUnit = "TIME" MinValue="gte 0" Default="0"  Optimization="Yes"/>
+			<Parameter Id = "COURANTACC"	Type = "Advanced" Name="COURANTACC, Accordion parameter"		ValueType = "EXPO" MinValue="gte 0" Default="0.5"  Optimization="Yes"/>
+			<Parameter Id = "DTMAXACC"	Type = "Advanced" Name="DTMAXACC, Maximum time step for accordion"	ValueType = "EXPO" ValueUnit = "TIME" MinValue="gte 0" Default="0"  Optimization="Yes"/>
+			<Parameter Id="FSEUTSTART"	Type = "Advanced" Name="FSEUTSTART,Solid fraction at which eutectic transformation starts"			ValueType = "FLOAT" Default="0"  Optimization="Yes"/>
+			<Parameter Id = "ENTHALPY_OUTPUT" Type = "Advanced" Name = "ENTHALPY_OUTPUT, Enthalpy result storage"	ValueType = "INT" MinValue="gte 0"  MaxValue="lte 1" Default="0" />
+    </Category>
+
+    
+    <Category Name = "Radiation"	Visible = "0" File="PDAT" Solver="ProCAST">
+			<Parameter Id="ENCLID" Type = "Standard" Name="ENCLID, View factors update -enclosure #"		ValueType = "INT" MinValue="gte 0" Default="0" />
+			<Parameter Id="VFTIME"  Type = "Standard" Name="VFTIME, View factors update - time interval"		ValueType = "EXPO"  ValueUnit = "TIME" MinValue="gte 0" Default="0.0"  Optimization="Yes"/>
+			<Parameter Id="VFDISP"  Type = "Standard" Name="VFDISP, View factors update - displacement interval"	ValueType = "EXPO"	ValueUnit = "LENGTH" MinValue="gte 0" Default="0.0"  Optimization="Yes"/>
+
+			<Parameter Name = "Advanced" Type = "Toggle" /> 
+			<Parameter Id = "RFREQ" Type = "Advanced" Name = "RFREQ, Radiation update frequency"		ValueType = "INT" MinValue="gt 0" Default="1" />
+			<Parameter Id = "RDEBUG" Type = "Advanced" Name = "RDEBUG, Radiation debug parameter"		ValueType = "INT" MinValue="gte 0" Default="0" />
+			<Parameter Id = "VFLIM" Type = "Advanced" Name = "VFLIM, View factors limit"		ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="0.01"  Optimization="Yes"/>
+			<Parameter Id = "EPTOL" Type = "Advanced" Name = "EPTOL, Emissive power tolerance"		ValueType = "EXPO" MinValue="gte 0" Default="0.80"  Optimization="Yes"/>
+			<Parameter Id = "ANGTOL" Type = "Advanced" Name = "ANGTOL, Angle tolerance"		ValueType = "EXPO" MinValue="gte 0" MaxValue="lt 360" Default="45.00"  Optimization="Yes"/>
+			<Parameter Id = "TRI2QUAD" Type = "Advanced" Name = "TRI2QUAD, Triangle into Quadrangle group"	ValueType = "INT" Default="1" />
+		    <Parameter Id = "RADFILL" Type = "Advanced" Name="RADFILL, Used for shell preheating in investment casting" ValueType = "INT" Default="0" />						
+		</Category>
+
+		<Category Name = "Flow"		Visible = "1" File="PDAT" Solver="ProCAST">
+			<Parameter Id="FLOW" Type = "Standard" Name="FLOW, Flow model activation"						ValueType = "INT" Default="3" />
+			<Parameter Id="FREESF"  Type = "Standard" Name="FREESF, Free surface model activation"			ValueType = "INT" Default="1" />
+			<Parameter Id="FREESFOPT"  Type = "Standard" Name="FREESFOPT, Free surface algorithms"			ValueType = "INT" Default="1" />
+			<Parameter Id="GAS"  Type = "Standard" Name="GAS, Gas model activation"							ValueType = "INT" Default="0" />
+			<Parameter Id="VFREQ"  Type = "Standard" Name="VFREQ, Velocity results storage frequency"		ValueType = "INT" MinValue="gt 0" Default="10" />
+			<Parameter Id="PREF"  Type = "Standard" Name="PREF, Reference pressure"							ValueType = "EXPO"		ValueUnit = "PRESSURE" Default="1.01320e+005"  Optimization="Yes"/>
+			<Parameter Id="PINLET"  Type = "Standard" Name="PINLET, Activation of a pressure driven inlet"	ValueType = "INT" Default="0" />
+			<Parameter Id="LVSURF"  Type = "Standard" Name="LVSURF, Maximum fill fraction"					ValueType = "EXPO" MinValue="gt 0" Default="0.98" Optimization="Yes" />
+			<Parameter Id="LVMASS"  Type = "Standard" Name="LVMASS, Maximum mass of casting"			ValueType = "FLOAT" ValueUnit = "MASS" MinValue="gte 0" Default="0" />
+			<Parameter Id="LVMASS_PART"  Type = "Standard" Name="LVMASS_PART, Select volumes for LVMASS calculation" Button="VhmIdList" ValueType = "OBJECT"/>
+			<Parameter Id="COURANT"  Type = "Standard" Name="COURANT, Filling parameter"					ValueType = "EXPO" MinValue="gt 0" Default="100"  Optimization="Yes"/>
+			<Parameter Id="WSHEAR"  Type = "Standard" Name="WSHEAR, Slip algorithm at mold wall"			ValueType = "INT" Default="2" />
+			<Parameter Id="WALLF"  Type = "Standard" Name="WALLF, Wall Slip parameter"			ValueType = "CONSTTABLE" FuncUnit="TIME" MinValue="gt 0" MaxValue="lte 1" Default="0.90"  Optimization="Yes"/>
+			<Parameter Id="PFREQ"  Type = "Standard" Name="PFREQ, Particle tracking launch frequency"			ValueType = "INT" MinValue="gte 0" Default="50" />
+			<Parameter Id = "JUNCTION" Type = "Standard" Name = "JUNCTION, Metal front tracking algorithm"			ValueType = "INT" MinValue="gte 0" Default="0" />
+		    <Parameter Id="OXIDATION" Type = "Standard" Name="OXIDATION, Particles sedimentation activation"			ValueType = "INT" Default="0" />
+			<Parameter Id="TILT"		Type = "Standard" Name="TILT, Tilt pouring activation"			ValueType = "INT" Default="0" />
+
+
+			<Parameter Name = "Pouring Control" Type = "Toggle" /> 
+	        <Parameter Id="INLETADJ"	Type = "Pouring Control" Name="INLETADJ, Inlet adjustment"	ValueType = "INT" MinValue="gte 0" MaxValue="lte 1" Default="0" />
+      		<Parameter Id="POURINGCUP"	Type = "Pouring Control" Name="POURINGCUP, Pouring Cup"	ValueType = "INT" Default="0" />
+			<Parameter Id="CUPUPPER"	Type = "Pouring Control" Name="CUPUPPER, Upper Limit"		ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 1" Default=" "  Optimization="Yes"/>
+			<Parameter Id="CUPMIDDL"	Type = "Pouring Control" Name="CUPMIDDL, Middle Limit"		ValueType = "FLOAT"	MinValue="gte 0" MaxValue="lte 1" Default=" "  Optimization="Yes"/>
+			<Parameter Id="CUPLOWER"  Type = "Pouring Control" Name="CUPLOWER, Lower Limit"		ValueType = "FLOAT"	MinValue="gte 0" MaxValue="lte 1" Default=" "  Optimization="Yes"/>
+
+			<Parameter Name = "Advanced1" Type = "Toggle" /> 
+			<Parameter Id = "TSOFF" Type = "Advanced1" Name = "TSOFF, Flow switch off time"			ValueType = "EXPO"		ValueUnit = "TIME" MinValue="gte 0" Default="0"  Optimization="Yes"/>
+			<Parameter Id = "PENETRATE" Type = "Advanced1" Name = "PENETRATE, Inter-penetrating meshes"	ValueType = "INT" Default="0" />
+			<Parameter Id = "CSD" Type = "Advanced1" Name = "CSD, Activation of contact algorithm"	ValueType = "INT" Default="0" />
+			<Parameter Id = "FREESFBAL" Type = "Advanced1" Name = "FREESFBAL, Free Surface balance"	ValueType = "CONSTINT_TABLE" FuncUnit="TIME" Default="0" MinValue="gte 0" MaxValue="lte 2" />
+		    <Parameter Id="COLORFLOW"		Type = "Advanced1" Name="COLORFLOW, Color flow path activation"			ValueType = "INT" Default="0" />
+			<Parameter Id="COLORFLOW_SF"		Type = "Advanced1" Name="COLORFLOW_SF, Enables different modes of Colorflow tracking"			ValueType = "INT" Default="0" />
+			<Parameter Id="DETACHTOP"		Type = "Advanced1" Name="DETACHTOP, Horizontal top walls model activation"			ValueType = "INT" Default="0" />
+			<Parameter Id = "RELVEL" Type = "Advanced1" Name = "RELVEL, Relative velocity"			ValueType = "INT" Default="0" />	
+			<Parameter Id="TOPFILL"		Type = "Advanced1" Name="TOPFILL, Large ingots top filling activation"		ValueType = "INT" Default="0"  Optimization="Yes"/>	
+			<Parameter Id="TOFRSF2"		Type = "Advanced1" Name="TOFRSF2, Fill fraction for filling algorithm switch"		ValueType = "EXPO" Default="0"  Optimization="Yes"/>
+			<Parameter Id="MLDUPDT"		Type = "Advanced1" Name="MLDUPDT, Material properties update frequency"		ValueType = "INT" Default="0" />
+			<Parameter Id = "MOBILE" Type = "Advanced1" Name = "MOBILE, Mobility limit"			ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="0.3" Optimization="Yes"/>
+			
+
+			<Parameter Name = "Advanced2" Type = "Toggle" /> 
+			<Parameter Id = "COUPLED" Type = "Advanced2" Name = "COUPLED, Coupling energy and fluid solutions activation"	ValueType = "INT" Default="0" />
+			<Parameter Id = "FFREQ" Type = "Advanced2" Name = "FFREQ, Flow update frequency"		ValueType = "INT" MinValue="gt 0" Default="1" />
+			<Parameter Id = "TPROF" Type = "Advanced2" Name = "TPROF, Temperature profile"		ValueType = "INT" Default="1" />
+			<Parameter Id = "VPROF" Type = "Advanced2" Name = "VPROF, Velocity profile"		ValueType = "INT" Default="0" />
+			<Parameter Id = "CONVV" Type = "Advanced2" Name = "CONVV, Flow convergence criterion"		ValueType = "EXPO" MinValue="gt 0" MaxValue="lt 1" Default="0.05"  Optimization="Yes"/>
+			<Parameter Id = "RELVELF" Type = "Advanced2" Name = "RELVELF, Free surface advection in the moving frame"		ValueType = "INT" Default="1" />
+			<Parameter Id = "PCONVTOL" Type = "Advanced2" Name = "PCONVTOL, Convergence tolerance for pressure solve"		ValueType = "EXPO" Default="0.1"  Optimization="Yes"/>
+			<Parameter Id = "VCONVTOL" Type = "Advanced2" Name = "VCONVTOL, Convergence tolerance for velocity solve"		ValueType = "EXPO" Default="0.1"  Optimization="Yes"/>
+			<Parameter Id = "MLUMP" Type = "Advanced2" Name = "MLUMP, Mass matrix lumping factor"		ValueType = "FLOAT" Default="1" />				
+			<Parameter Id = "ADVECTW" Type = "Advanced2" Name = "ADVECTW, Advection velocities weighting"	ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="0"  Optimization="Yes"/>
+			<Parameter Id = "PRELAX" Type = "Advanced2" Name = "PRELAX, Pressure relaxation factor"		ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="0"  Optimization="Yes"/>				
+			<Parameter Id = "PLIMIT" Type = "Advanced2" Name = "PLIMIT, Pressure cut off limit"			ValueType = "EXPO"		ValueUnit = "PRESSURE" Default="0.00"  Optimization="Yes"/>
+			<Parameter Id = "FLOWDEL" Type = "Advanced2" Name = "FLOWDEL, End of fill delay time"		ValueType = "EXPO"		ValueUnit = "TIME" MinValue="gt 0" Default="1.00E+20"  Optimization="Yes"/>
+			<Parameter Id = "ENDFILL" Type = "Advanced2" Name = "ENDFILL, End of filling"		ValueType = "FLOAT" Default="1.00" Optimization="Yes" />
+			<Parameter Id = "HEAD_ON" Type = "Advanced2" Name = "HEAD_ON, Gravitational term definition"		ValueType = "INT" Default="0" />
+			<Parameter Id="HYPRE" Type = "Advanced2" Name="HYPRE, New Pressure solver" ValueType = "INT" Default="1" />		
+			<Parameter Id="AMGSOLVER"		Type = "Advanced2" Name="AMGSOLVER, Algebraic multigrid solver activation" ValueType = "INT" Default=" " />
+			<Parameter Id="NMETHOD"		Type = "Advanced2" Name="NMETHOD, Edge-Base FEM activation"			ValueType = "INT" Default="2" />
+			<Parameter Id = "NNEWTON" Type = "Advanced2" Name = "NNEWTON, Non Newtonian flow"		ValueType = "INT" Default="0" />
+			<Parameter Id = "HIVISC" Type = "Advanced2" Name = "HIVISC, High viscosity"			ValueType = "INT" Default="0" />
+			<Parameter Id="GRELAX"		Type = "Advanced2" Name="GRELAX, Gas relaxation level"			ValueType = "FLOAT" Default="0"  Optimization="Yes"/>
+			<Parameter Id="TGAS"		Type = "Advanced2" Name="TGAS, Gas packet temperature"			ValueType = "FLOAT" ValueUnit = "TEMP" Default=" "  Optimization="Yes"/>
+            <Parameter Id="TOP_UP"		Type = "Advanced2" Name="TOP_UP, Inlets activation upon restarts"			ValueType = "INT" Default="0" />
+			<Parameter Id="PISTON_DIAM"		Type = "Advanced2" Name="PISTON_DIAM, Piston diameter for closing force and counter pressure evaluation"			ValueType = "FLOAT" ValueUnit="LENGTH" Default="0"  Optimization="Yes"/>
+			<Parameter Id="PISTON_PRES"		Type = "Advanced2" Name="PISTON_PRES, Piston pressure"			ValueType = "INT" Default="0" />
+			<Parameter Id="TRANSPHASE_NODE"  Type = "Advanced2" Name="TRANSPHASE_NODE, Transition start point node" ValueType = "INT" Default="0"/>
+			<Parameter Id="HPDC_PCONTROL"  Type = "Advanced2" Name="HPDC_PCONTROL, Node control for pressure calculation"   ValueType = "INT" Default="0"/>
+			<Parameter Id="HPDC_PRES"  Type = "Advanced2" Name="HPDC_PRES, Operating pressure of the piston"   ValueType = "EXPO"  ValueUnit = "PRESSURE" Default="0.00"  Optimization="Yes"/>
+			<Parameter Id="HPDC_A_TERM"  Type = "Advanced2" Name="HPDC_A_TERM, A in Y=AX+B curve" ValueType = "EXPO"  Default="0.0" />
+            <Parameter Id="HPDC_B_TERM"  Type = "Advanced2" Name="HPDC_B_TERM, B in Y=AX+B curve"   ValueType = "EXPO"  Default="0.0" />
+		</Category>
+		
+    
+		<Category Name = "Turbulence"		Visible = "1" File="PDAT" Solver="ProCAST">
+			<Parameter Id="TURB" Type = "Standard" Name="TURB, Turbulence model activation"	ValueType = "INT" Default="0" MinValue="gte 0" MaxValue="lte 3" />
+			<Parameter Id="CMU"  Type = "Standard" Name="CMU, Proportionality constant parameter -Turbulent viscosity equation"			ValueType = "EXPO" Default="0.09" /> 
+            <Parameter Id="SIGMAK"  Type = "Standard" Name="SIGMAK, Diffusivity modifier parameter - Turbulent kinetic energy transport equation" ValueType = "EXPO" Default="1.00" />
+			<Parameter Id="SIGMAE"  Type = "Standard" Name="SIGMAE, Diffusivity modifier parameter - Turbulent energy dissipation transport equation" ValueType = "EXPO" Default="1.00" />
+			<Parameter Id="CONE"  Type = "Standard" Name="CONE, Proportionality constant parameter - Production of Turbulent energy" ValueType = "EXPO" Default="1.44" />
+			<Parameter Id="CTWO"  Type = "Standard" Name="CTWO, Proportionality constant parameter - Destruction of Turbulent energy" ValueType = "EXPO" Default="1.92" />
+			<Parameter Id="KAPPA"  Type = "Standard" Name="KAPPA, Von Karman's constant" ValueType = "EXPO" Default="0.40" />
+			<Parameter Id="TBRELAX"  Type = "Standard" Name="TBRELAX, Turbulence relaxation parameter" ValueType = "EXPO" Default="1.00" />
+			<Parameter Id="TBCONVTOL"  Type = "Standard" Name="TBCONVTOL, Convergence for the turbulent kinetic energy and dissipation" ValueType = "EXPO" Default="0.1" />
+		</Category>
+		
+		<Category Name = "Lost Foam"		Visible = "0"  File="PDAT" Solver="ProCAST">
+			<Parameter Id="FOAMHTC"		Type = "Standard" Name="FOAMHTC, Heat transfer coefficient"		ValueType = "EXPO" Default="0" />
+			<Parameter Id="FOAMHTCMAX"  Type = "Standard" Name="FOAMHTCMAX, Maximum heat transfer coefficient"		ValueType = "EXPO" Default="0" />
+			<Parameter Id="BURNZONE"	Type = "Standard" Name="BURNZONE, Distance foam-liquid metal front"		ValueType = "FLOAT" Default="0" />
+			<Parameter Id="GASFRAC"		Type = "Standard" Name="GASFRAC, Foam fraction transformed in gas"		ValueType = "FLOAT" Default="0.1" />		
+		</Category>
+		
+		<Category Name = "Core Gas"		Visible = "0" File="PDAT" Solver="ProCAST">		
+		   <Parameter Id="BINDERFRAC"		Type = "Standard" Name="BINDERFRAC, Binder fraction"			ValueType = "FLOAT" MinValue="gt 0" MaxValue="lt 1" Default="0.03" />
+		   <Parameter Id="BINDERCB"		Type = "Standard" Name="BINDERCB, Binder rate constant"			ValueType = "EXPO" Default="4.25E+10" />	
+		   <Parameter Id="BINDEREB"		Type = "Standard" Name="BINDEREB, Binder energy"			ValueType = "EXPO" Default="1.34E+12" />
+		   <Parameter Id="COREGASMOLWT"		Type = "Standard" Name="COREGASMOLWT, core gas molecular weight"			ValueType = "FLOAT"	Default="16.83" />		
+		</Category>
+			
+   
+			
+		<Category Name = "Stress"		Visible = "1" File="PDAT" Solver="ProCAST">
+			<Parameter Id="STRESS" Type = "Standard" Name="STRESS, Stress model activation" ValueType = "INT" Default="0" />
+			<Parameter Id="SFREQ"  Type = "Standard" Name="SFREQ, Stress results storage frequency"	ValueType = "INT" MinValue="gt 0" Default="10"/>
+			<Parameter Id="SCALC"  Type = "Standard" Name="SCALC, Stress calculation frequency"		ValueType = "CONSTINT_TABLE" FuncUnit="TIME" MinValue="gt 0" Default="5" Optimization="Yes"/>
+			<Parameter Id = "CRITFS" Type = "Standard" Name = "CRITFS, Critical solid fraction for stress calculation"	ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="0.5"  Optimization="Yes"/>
+			<Parameter Id="FATIGUE_DATA" Type = "Standard" Name="FATIGUE_DATA, Fatigue indicator model" ValueType = "INT" Default="0" />
+			<Parameter Id = "CRACK" Type = "Standard" Name="CRACK, Cracking indicator model"	ValueType = "INT" Default="0" />
+			<Parameter Id = "STRAIN_OUTPUT" Type = "Standard" Name="STRAIN_OUTPUT, Output total strain components"	ValueType = "INT" Default="0" />
+
+			<Parameter Name = "Advanced" Type = "Toggle" /> 
+			<Parameter Id = "CONVS" Type = "Advanced" Name = "CONVS, Convergence criterion"	ValueType = "EXPO" MinValue="gte 0" Default="0.01"  Optimization="Yes"/>
+			<Parameter Id = "PENALTY" Type = "Advanced" Name = "PENALTY, Bodies penetration" ValueType = "EXPO" MinValue="gte 0" Default="0.01"  Optimization="Yes"/>
+		   <Parameter Id="PENMOD"		Type = "Advanced" Name="PENMOD, Scaling of penalty"			ValueType = "INT" Default="0" />
+			<Parameter Id = "AVEPEN" Type = "Advanced" Name = "AVEPEN, Maximum average penetration"	ValueType = "EXPO"	ValueUnit = "LENGTH" MinValue="gte 0" Default="0.1"  Optimization="Yes"/>
+			<Parameter Id = "PENRATIO" Type = "Advanced" Name = "PENRATIO, Control gap update based on percentage of interface nodes in contact"	ValueType = "FLOAT"	Default="1"  Optimization="Yes"/>
+			<Parameter Id = "GAPMOD" Type = "Advanced" Name = "GAPMOD, Air gap effect on IHTC"	ValueType = "INT" Default="1" />
+			<Parameter Id = "GAPHTC" Type = "Advanced" Name = "GAPHTC, Modified IHTC computation activation"	ValueType = "INT" Default="0" />
+		    <Parameter Id="GLOAD" Type = "Advanced" Name="GLOAD, Gravity load" ValueType = "INT" Default="0" />
+		    <Parameter Id="GLOADFS"	Type="Advanced" Name="GLOADFS, Solid fraction isosurface for static pressure" ValueType="FLOAT" MinValue="gte ID_CRITFS" MaxValue="lte 1" Default="0.8"  Optimization="Yes"/>
+		   <Parameter Id="CLAYERS"		Type = "Advanced" Name="CLAYERS, Number of zero displacement layers"			ValueType = "INT" MinValue="gt 0" Default="3"  Optimization="Yes"/>			
+		   <Parameter Id="CYCLE_ALGM"		Type = "Advanced" Name="CYCLE_ALGM, Mesh resetting at each cycle"			ValueType = "INT" Default="1" />
+			<Parameter Id="LOADSCL"		Type = "Advanced" Name="LOADSCL, Incremental loading"			ValueType = "INT" MinValue="gte 1" Default="1"  Optimization="Yes"/>
+		   <Parameter Id="VACUUM"		Type = "Advanced" Name="VACUUM, Air conduction"			ValueType = "INT" Default="0" />
+		   <Parameter Id="STRESS_ROBUST"		Type = "Advanced" Name="STRESS_ROBUST, flag to use original coordinates"			ValueType = "INT" Default="0" />
+		</Category>
+
+		<Category Name = "Microstructure"	Visible = "1" File="PDAT" Solver="ProCAST">
+			<Parameter Id="MICRO" Type = "Standard" Name="MICRO, Microstructure model activation"			ValueType = "INT" Default="0" />
+			<Parameter Id="CAFE" Type = "Standard" Name="CAFE, CAFE model activation"			ValueType = "INT" Default="0" />
+			<Parameter Id="MICCPL"	Type = "Standard" Name="MICCPL, Coupled - uncoupled mode"	ValueType = "INT"  Default="0" />
+			<Parameter Id="TTTMIC"  Type = "Standard" Name="TTTMIC, TTT microstructure model"									ValueType = "INT" Default="0" />
+			<Parameter Id="MACROSG"  Type = "Standard" Name="MACROSG, Macrosegregation model activation" ValueType = "INT" Default="0" />
+			<Parameter Id="FRECK" Type = "Standard" Name="FRECK, Freckles indicator model activation"			ValueType = "INT" Default="0" />
+			<Parameter Id="MFREQ"		Type = "Standard" Name="MFREQ, Micro results storage frequency"			ValueType = "INT" MinValue="gt 0" Default="10" />
+
+			<Parameter Name = "MircoAlloy" Type = "Combo"		ValueType = "MicroAlloys"	/> 
+			<Parameter Id="EQNMAX"  Type = "MircoAlloy" Name="EQNMAX, Dendritic nucleation"			ValueType = "FLOAT" MinValue="gte 0" Default=" " />
+			<Parameter Id="EQSTD"  Type = "MircoAlloy" Name="EQSTD, Dendritic nucleation"				ValueType = "FLOAT" MinValue="gte 0" Default=" " />
+			<Parameter Id="EQUNDER" Type = "MircoAlloy" Name="EQUNDER, Dendritic nucleation"			ValueType = "FLOAT" MinValue="gte 0" Default=" " />
+			<Parameter Id="EUNUCL"  Type = "MircoAlloy" Name="EUNUCL, Eutectic nucleation"			ValueType = "FLOAT" MinValue="gte 0" Default=" " />
+			<Parameter Id="EUPOWER"  Type = "MircoAlloy" Name="EUPOWER, Eutectic nucleation"			ValueType = "FLOAT" MinValue="gte 0" Default=" " />
+			<Parameter Id="EUGROW"  Type = "MircoAlloy" Name="EUGROW, Eutectic growth kinetics"		ValueType = "EXPO" MinValue="gte 0" Default=" " />
+
+		    <Parameter Id="PERGROW"  Type = "Standard" Name="PERGROW, Pearlite growth kinetics pre-factor" ValueType = "EXPO" MinValue="gt 0" Default="0.0168" />
+			<Parameter Id="FERGROW"  Type = "Standard" Name="FERGROW, Ferrite growth kinetics pre-factor" ValueType = "EXPO" MinValue="gt 0" Default="1." />
+			<Parameter Id="PERNUCL"  Type = "Standard" Name="PERNUCL, Pearlite nucleation pre-factor" ValueType = "EXPO" MinValue="gt 0" Default="5000000" />			
+			<Parameter Id="MET_T_SHIFT" Type = "Standard" Name="MET_T_SHIFT, Difference between graphite and cementite eutecoid " ValueType = "EXPO" MinValue="gt 0" Default="11." />
+
+		    <Parameter Name = "Cast Iron" Type = "Label"/> 
+		    <Parameter Id="GRAPHITE"  Type = "MircoAlloy" Name="GRAPHITE, Graphite Precipitation"		ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default=" " />
+		    <Parameter Id="MGTREAT"  Type = "Standard" Name="MGTREAT, Mg treatment time"				ValueType = "EXPO"		ValueUnit = "TIME" MinValue="gte 0" Default="0" />
+			<Parameter Id="FADING"  Type = "Standard" Name="FADING, Fading coefficient"				ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="1" />
+		</Category>
+
+			<Category Name = "Electromagnetic"	Visible = "1" File="PDAT" Solver="ProCAST">
+			<Parameter Id="EM" Type = "Standard" Name="EM, Electromagnetic solver activation"	ValueType = "INT" Default="0" />
+			<Parameter Id="BEM"	Type = "Standard" Name="BEM, Boundary element method formulation"	ValueType = "INT"  Default="0" />
+			<Parameter Id="CFREQ"  Type = "Standard" Name="CFREQ, Applied frequency of the electric field source"	ValueType = "FLOAT" Default="0" MinValue="gte 0" ValueUnit = "ELECFREQUENCY"/>
+			<Parameter Id="EMAGPLOT"  Type = "Standard" Name="EMAGPLOT, Generate contour plots" ValueType = "INT" Default="0" />
+			<Parameter Id="EMAGLIST"  Type = "Standard" Name="EMAGLIST, Generate text output" ValueType = "INT" Default="0" />
+			<Parameter Id="EFREQ" Type = "Standard" Name="EFREQ, EMAG results frequency"	ValueType = "INT" MinValue="gt 0" Default="1" />
+			<Parameter Id="ECALC"	Type = "Standard" Name="ECALC, Calculation frequency "		ValueType = "INT" MinValue="gt 0" Default="1" />
+		</Category>
+
+		  <!--Category Name = "Pour Control"		Visible = "1" File="PDAT">
+      			<Parameter Id="INLETADJ"	Type = "Standard" Name="INLETADJ, Inlet adjustment"	ValueType = "INT" MinValue="gte 0" MaxValue="lte 1" Default="0" />
+      			<Parameter Id="POURINGCUP"	Type = "Standard" Name="POURINGCUP, Pouring Cup"	ValueType = "INT" Default="0" />
+      			<Parameter Id="CUPUPPER"	Type = "Standard" Name="CUPUPPER, Upper Limit"		ValueType = "FLOAT" MinValue="gte 0" MaxValue="lte 100" Default=" " />
+     			<Parameter Id="CUPMIDDL"	Type = "Standard" Name="CUPMIDDL, Middle Limit"		ValueType = "FLOAT"	MinValue="gte 0" MaxValue="lte 100" Default=" " />
+     			 <Parameter Id="CUPLOWER"	Type = "Standard" Name="CUPLOWER, Lower Limit"		ValueType = "FLOAT"	MinValue="gte 0" MaxValue="lte 100" Default=" " />
+		 </Category-->
+
+		 <Category Name="APM"  Visible = "0" File="POROD" Solver="ProCAST|QuikCAST">
+		  </Category>
+		  
+		  <Category Name="APM-New"  Visible = "0" File="NAPMPOROD" Solver="ProCAST|QuikCAST">
+		  </Category>
+
+		  <Category Name="CAFE"  Visible = "0" File="MICAD" Solver="ProCAST">
+		  </Category>
+
+		<Category Name = "Miscellaneous"	Visible = "0" File="PDAT" Solver="ProCAST">
+		   <Parameter Id="ACTIVE_T"		Type = "Standard" Name="ACTIVE_T"			ValueType = "FLOAT"	Default="0" />
+		   <Parameter Id="ACTIVE_T1"		Type = "Standard" Name="ACTIVE_T1"			ValueType = "FLOAT"	Default="0" />	
+		   <Parameter Id="ACTIVE_T2"		Type = "Standard" Name="ACTIVE_T2"			ValueType = "FLOAT"	Default="0" />	
+		   <Parameter Id="ADVHIGH"		Type = "Standard" Name="ADVHIGH"			ValueType = "FLOAT"	Default="0" />
+		   <Parameter Id="BEMDEBUG"		Type = "Standard" Name="BEMDEBUG"			ValueType = "INT" Default="0" />	
+		   <Parameter Id="BEMITER"		Type = "Standard" Name="BEMITER"			ValueType = "INT" Default="0" />	
+		   <Parameter Id="BETA"		Type = "Standard" Name="BETA"			ValueType = "EXPO" Default="0" />
+		   <Parameter Id="BJACOBI"		Type = "Standard" Name="BJACOBI"			ValueType = "INT" Default="0" />	
+			<!--Parameter Id="CELLSZ"		Type = "Standard" Name="CELLSZ"			ValueType = "EXPO" Default="0" /-->
+		   <Parameter Id = "CINIT" Type = "Standard" Name = "CINIT"			ValueType = "EXPO" Default="0.3" />
+		   <Parameter Id="COARSEC"		Type = "Standard" Name="COARSEC"			ValueType = "FLOAT"	Default="0" />
+		   <Parameter Id="COARSEP"		Type = "Standard" Name="COARSEP"			ValueType = "FLOAT"	Default="0" />
+		   <Parameter Id="COMPRES"		Type = "Standard" Name="COMPRES"		ValueType = "INT" Default="0" />
+		   <Parameter Id="CONSRVOPT"		Type = "Standard" Name="CONSRVOPT"			ValueType = "INT" Default="0" />
+		   <Parameter Id="CONTAUG"		Type = "Standard" Name="CONTAUG"			ValueType = "INT" Default="0" />
+		   <Parameter Id="CPU"		Type = "Standard" Name="CPU"			ValueType = "INT" Default="0" />
+		   <Parameter Id = "CRELAX" Type = "Standard" Name = "CRELAX"			ValueType = "EXPO" Default="1" />
+		   <Parameter Id="CRTM"		Type = "Standard" Name="CRTM"			ValueType = "INT" Default="0" />
+		   <Parameter Id="CUREGEL"		Type = "Standard" Name="CUREGEL"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="CUREINIT"		Type = "Standard" Name="CUREINIT"			ValueType = "EXPO" Default="0" />
+		   <Parameter Id="CUREMAX"		Type = "Standard" Name="CUREMAX"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="CUREREACT"		Type = "Standard" Name="CUREREACT"			ValueType = "INT" Default="0" />
+		   <Parameter Id="DEBUG"		Type = "Standard" Name="DEBUG"			ValueType = "INT" Default="0" />
+		   <Parameter Id="DEBUGSTEP"		Type = "Standard" Name="DEBUGSTEP"			ValueType = "INT" Default="0" />
+		   <Parameter Id="DEBUGVAR"		Type = "Standard" Name="DEBUGVAR"			ValueType = "INT" Default="0" />
+		   <!--Parameter Id="DFINAL"		Type = "Standard" Name="DFINAL"			ValueType = "FLOAT" Default="0" /-->
+		   <Parameter Id="DTF_WRITE"		Type = "Standard" Name="DTF_WRITE"			ValueType = "INT" Default="0" />
+		   <Parameter Id="DTMAXOVRF"  Type = "Standard" Name="DTMAXOVRF, Overfilling Time Step" ValueType = "EXPO" ValueUnit = "TIME"  FuncUnit="TIME" Default="" />
+		   <Parameter Id="EISENSTAT"		Type = "Standard" Name="EISENSTAT"			ValueType = "INT" Default="0" />
+		   <Parameter Id="EMAX"		Type = "Standard" Name="EMAX"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="EMIN"		Type = "Standard" Name="EMIN"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="EMITER"		Type = "Standard" Name="EMITER"			ValueType = "INT" Default="0" />
+		   <Parameter Id="ERF"			Type = "Standard" Name="ERF"				ValueType = "INT" Default="0" />			
+		   <Parameter Id="ETA"		Type = "Standard" Name="ETA"			ValueType = "INT" Default="0" />
+		   <Parameter Id="FADD"		Type = "Standard" Name="FADD"			ValueType = "INT" Default="0" />
+		   <Parameter Id="FAN"		Type = "Standard" Name="FAN"			ValueType = "INT" Default="0" />
+		   <Parameter Id="FDEBUG"		Type = "Standard" Name="FDEBUG"			ValueType = "INT" Default="0" />
+		   <Parameter Id="FGROUP"		Type = "Standard" Name="FGROUP"			ValueType = "INT" Default="0" />
+		   <Parameter Id="FILTER1"		Type = "Standard" Name="FILTER1"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="FILTER2"		Type = "Standard" Name="FILTER2"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="FMOD"		Type = "Standard" Name="FMOD"			ValueType = "INT" Default="0" />
+		   <Parameter Id="FRONTA"		Type = "Standard" Name="FRONTA"			ValueType = "FLOAT" ValueUnit = "AREA" Default="0" />
+		   <Parameter Id="FVCELL"		Type = "Standard" Name="FVCELL"			ValueType = "INT" Default="0" />
+		   <Parameter Id="GLOADFS4"		Type = "Standard" Name="GLOADFS4"			ValueType = "FLOAT"	Default="0" />
+		   <Parameter Id="GMRES"		Type = "Standard" Name="GMRES"			ValueType = "INT" Default="0" />
+		   <Parameter Id="GRAVITY_ROBUST"		Type = "Standard" Name="GRAVITY_ROBUST, Gravity Robust option" ValueType = "INT" Default=" " />
+		   <Parameter Id="GTEMP"		Type = "Standard" Name="GTEMP"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="HLPA"		Type = "Standard" Name="HLPA"			ValueType = "INT" Default="0" />
+		   <Parameter Id="HOTSPOTSFSTOL"		Type = "Standard" Name="HOTSPOTSFSTOL"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="INVDBG"		Type = "Standard" Name="INVDBG"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="KMAX"		Type = "Standard" Name="KMAX"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="KMIN"		Type = "Standard" Name="KMIN"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="LPDC"		Type = "Standard" Name="LPDC"			ValueType = "INT" Default="0" />
+		   <Parameter Id="MAXPDIS"		Type = "Standard" Name="MAXPDIS"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="MAXSPEED"		Type = "Standard" Name="MAXSPEED"			ValueType = "INT" Default="0" />
+		   <Parameter Id="MAXTEMPDIFF"		Type = "Standard" Name="MAXTEMPDIFF"			ValueType = "FLOAT"  ValueUnit = "TEMPDIF" Default="0" />
+		   <Parameter Id="MDEBUG"		Type = "Standard" Name="MDEBUG"			ValueType = "INT" Default="0" />
+		   <Parameter Id="MICROCP"		Type = "Standard" Name="MICROCP"			ValueType = "INT" Default="0" />
+		   <Parameter Id = "MISRUN" Type = "Standard" Name = "MISRUN, Misrun model activation"			ValueType = "INT" Default="1" />
+		   <Parameter Id="ML"		Type = "Standard" Name="ML"			ValueType = "INT" Default="0" />
+		   <Parameter Id="MODBLOCK"		Type = "Standard" Name="MODBLOCK"			ValueType = "INT" Default="0" />
+		   <Parameter Id="MOVSCELL"		Type = "Standard" Name="MOVSCELL"			ValueType = "INT" Default="0" />
+		   <Parameter Id="MRELAX"		Type = "Standard" Name="MRELAX"			ValueType = "EXPO" Default="0" />
+		   <Parameter Id="NCORL"		Type = "Standard" Name="NCORL, Nb corrections for time step increase"			ValueType = "INT" Default="-1" />
+		   <Parameter Id="NCORU"		Type = "Standard" Name="NCORU, Nb corrections for time step decrease"			ValueType = "INT" Default="-1" />
+		   <Parameter Id="NEWT_RAPH_S"		Type = "Standard" Name="NEWT_RAPH_S"			ValueType = "INT" Default="0" />
+		   <Parameter Id="NFFSAF"		Type = "Standard" Name="NFFSAF"			ValueType = "INT" Default="0" />
+		   <Parameter Id="NFFWID"		Type = "Standard" Name="NFFWID"			ValueType = "INT" Default="0" />
+		   <Parameter Id="NMETHODE"		Type = "Standard" Name="NMETHODE"			ValueType = "INT" Default="0" />
+		   <Parameter Id="NMETHODF"		Type = "Standard" Name="NMETHODF"			ValueType = "INT" Default="1" />
+		   <Parameter Id="NMETHODK"		Type = "Standard" Name="NMETHODK"			ValueType = "INT" Default="0" />
+		   <Parameter Id="NOADV"		Type = "Standard" Name="NOADV"			ValueType = "INT" Default="0" />
+		   <Parameter Id="NWDGPT"		Type = "Standard" Name="NWDGPT"			ValueType = "INT" Default="0" />
+		   <Parameter Id="OPTOUT"		Type = "Standard" Name="OPTOUT"			ValueType = "INT" Default="0" />
+		   <Parameter Id="PATHCUTOFF"		Type = "Standard" Name="PATHCUTOFF"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="PCORR"		Type = "Standard" Name="PCORR"			ValueType = "INT" Default="0" />
+		   <Parameter Id="PNODE"		Type = "Standard" Name="PNODE"			ValueType = "INT" Default="0" />
+		   <Parameter Id="PORVOL"		Type = "Standard" Name="PORVOL"			ValueType = "INT" Default="0" />
+		   <Parameter Id="PRES_S"		Type = "Standard" Name="PRES_S"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="QCORR_POISEUILLE"		Type = "Standard" Name="QCORR_POISEUILLE"			ValueType = "INT" Default=" " />
+		   <Parameter Id="R_FACTOR"		Type = "Standard" Name="R_FACTOR"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_FACTOR1"		Type = "Standard" Name="R_FACTOR1"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_FACTOR2"		Type = "Standard" Name="R_FACTOR2"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_HEAT"		Type = "Standard" Name="R_HEAT"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_ORDER"		Type = "Standard" Name="R_ORDER"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_ORDERM"		Type = "Standard" Name="R_ORDERM"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_ORDERN"		Type = "Standard" Name="R_ORDERN"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_REFT"		Type = "Standard" Name="R_REFT"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_VISC1"		Type = "Standard" Name="R_VISC1"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="R_VISC2"		Type = "Standard" Name="R_VISC2"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="REDSTENCIL"		Type = "Standard" Name="REDSTENCIL"			ValueType = "INT" Default="0" />
+		   <Parameter Id="RESACTIVE"		Type = "Standard" Name="RESACTIVE"			ValueType = "INT" Default="0" />
+		   <Parameter Id="REUSEPC"		Type = "Standard" Name="REUSEPC"			ValueType = "INT" Default="0" />
+		   <Parameter Id="RLXINI"		Type = "Standard" Name="RLXINI"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="RLXMAX"		Type = "Standard" Name="RLXMAX"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="RLXMIN"		Type = "Standard" Name="RLXMIN"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="RTM"		Type = "Standard" Name="RTM"			ValueType = "INT" Default="0" />
+		   <Parameter Id="RTM_VOIDS_CAPILLARY_COEF"		Type = "Standard" Name="RTM_VOIDS_CAPILLARY_COEF"			ValueType = "EXPO" Default=" " />
+		   <Parameter Id="RTM_VOIDS_FUNC_TYPE_MACRO"		Type = "Standard" Name="RTM_VOIDS_FUNC_TYPE_MACRO"			ValueType = "INT" Default="0" />
+		   <Parameter Id="RTM_VOIDS_FUNC_TYPE_MICRO"		Type = "Standard" Name="RTM_VOIDS_FUNC_TYPE_MICRO"			ValueType = "INT" Default="0" />
+		   <Parameter Id="RTM_VOIDS_MACRO_A"		Type = "Standard" Name="RTM_VOIDS_MACRO_A"			ValueType = "EXPO" Default="" />
+		   <Parameter Id="RTM_VOIDS_MACRO_B"		Type = "Standard" Name="RTM_VOIDS_MACRO_B"			ValueType = "EXPO" Default=" " />
+		   <Parameter Id="RTM_VOIDS_MACRO_C"		Type = "Standard" Name="RTM_VOIDS_MACRO_C"			ValueType = "EXPO" Default=" " />
+		   <Parameter Id="RTM_VOIDS_MICRO_A"		Type = "Standard" Name="RTM_VOIDS_MICRO_A"			ValueType = "EXPO" Default="" />
+		   <Parameter Id="RTM_VOIDS_MICRO_B"		Type = "Standard" Name="RTM_VOIDS_MICRO_B"			ValueType = "EXPO" Default=" " />
+		   <Parameter Id="RTM_VOIDS_MICRO_C"		Type = "Standard" Name="RTM_VOIDS_MICRO_C"			ValueType = "EXPO" Default=" " />
+		   <Parameter Id="RTM_VOIDS_OPTI_MAX_ITER"		Type = "Standard" Name="RTM_VOIDS_OPTI_MAX_ITER"			ValueType = "INT" Default=" " />
+		   <Parameter Id="RTM_VOIDS_OPTI_TOL"		Type = "Standard" Name="RTM_VOIDS_OPTI_TOL"			ValueType = "EXPO" Default=" " />
+		   <Parameter Id="RTM_VOIDS_OPTIMAL_CAPIL"		Type = "Standard" Name="RTM_VOIDS_OPTIMAL_CAPIL"			ValueType = "FLOAT" Default=" " />
+		   <Parameter Id="RTM_VOIDS_OPTIMIZE"		Type = "Standard" Name="RTM_VOIDS_OPTIMIZE"			ValueType = "INT" Default="0" />
+		   <Parameter Id="RTM_VOIDS_OUTPUT"		Type = "Standard" Name="RTM_VOIDS_OUTPUT"			ValueType = "INT" Default="0" />
+		   <Parameter Id="SBAIJ"		Type = "Standard" Name="SBAIJ"			ValueType = "INT" Default="0" />
+		   <Parameter Id="SGS_CS"		Type = "Standard" Name="SGS_CS"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="SHARP"		Type = "Standard" Name="SHARP"			ValueType = "INT" Default="0" />
+		   <Parameter Id="SLDPTH"		Type = "Standard" Name="SLDPTH"			ValueType = "INT" Default="0" />
+		   <Parameter Id="SMOOTH_MESH"		Type = "Standard" Name="SMOOTH_MESH"			ValueType = "INT" Default="0" />
+		   <Parameter Id="SOLVEBLOCK"		Type = "Standard" Name="SOLVEBLOCK"			ValueType = "INT" Default="0" />
+		   <Parameter Id="SOLVER_LEV"		Type = "Standard" Name="SOLVER_LEV"			ValueType = "INT" Default="0" />
+		   <Parameter Id="STDEBUG"		Type = "Standard" Name="STDEBUG"			ValueType = "INT" Default="0" />
+		   <Parameter Id="STR_CONV"		Type = "Standard" Name="STR_CONV"			ValueType = "INT" Default="0" />
+		   <Parameter Id="STRESS_D_SOLVER"		Type = "Standard" Name="STRESS_D_SOLVER"			ValueType = "INT" Default="0" />
+		   <Parameter Id="SUBCGSOLV"		Type = "Standard" Name="SUBCGSOLV"			ValueType = "INT" Default="0" />
+		   <Parameter Id="TADVHIGH"		Type = "Standard" Name="TADVHIGH"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="TANGENT_CN"		Type = "Standard" Name="TANGENT_CN"			ValueType = "INT" Default="0" />
+		   <Parameter Id="TBADVHIGH"		Type = "Standard" Name="TBADVHIGH"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="TBLIMITER"		Type = "Standard" Name="TBLIMITER"			ValueType = "INT" Default="0" />
+		   <Parameter Id="TDEBUG"		Type = "Standard" Name="TDEBUG"			ValueType = "INT" Default="0" />
+		   <Parameter Id="TDOTOUT"		Type = "Standard" Name="TDOTOUT"			ValueType = "INT" Default="0" />
+		   <Parameter Id="TETFAST"		Type = "Standard" Name="TETFAST"			ValueType = "INT" Default="0" />
+		   <Parameter Id="TFILL"		Type = "Standard" Name="TFILL"			ValueType = "EXPO" Default="0" />
+		   <Parameter Id="TLIMITER"		Type = "Standard" Name="TLIMITER"			ValueType = "INT" Default="0" />
+		   <Parameter Id="TRANSIENT"		Type = "Standard" Name="TRANSIENT"			ValueType = "INT" Default="0" />
+		   <Parameter Id = "TRELAX"    Type = "Standard" Name = "TRELAX, Temperature relaxation parameter"	ValueType = "EXPO" MinValue="gte 0" MaxValue="lte 1" Default="1" Optimization="Yes"/>
+		   <Parameter Id="TVISCMAX"		Type = "Standard" Name="TVISCMAX"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="TVISCMIN"		Type = "Standard" Name="TVISCMIN"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="UPDATE"		Type = "Standard" Name="UPDATE"			ValueType = "INT" Default="0" />
+		   <Parameter Id="UPDOWN"		Type = "Standard" Name="UPDOWN"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="VADVHIGH"		Type = "Standard" Name="VADVHIGH"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="VCLOC"		Type = "Standard" Name="VCLOC"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="VCMATLC"		Type = "Standard" Name="VCMATLC"			ValueType = "INT" Default="0" />
+		   <Parameter Id="VCMATLF"		Type = "Standard" Name="VCMATLF"			ValueType = "INT" Default="0" />
+		   <Parameter Id="VCMAX"		Type = "Standard" Name="VCMAX"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="VCMIN"		Type = "Standard" Name="VCMIN"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="VCONTROL"		Type = "Standard" Name="VCONTROL"			ValueType = "INT" Default="0" />
+		   <Parameter Id="VCTEMP"		Type = "Standard" Name="VCTEMP"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="VCTOL"		Type = "Standard" Name="VCTOL"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="VLIMITER"		Type = "Standard" Name="VLIMITER"			ValueType = "INT" Default="0" />
+		   <Parameter Id="VNODE"		Type = "Standard" Name="VNODE"			ValueType = "INT" Default="0" />
+		   <Parameter Id="VPART"		Type = "Standard" Name="VPART"			ValueType = "INT" Default="0" />
+		   <Parameter Id="VRELAX"		Type = "Standard" Name="VRELAX"			ValueType = "EXPO" Default="1" />
+		   <Parameter Id="WALE_CS"		Type = "Standard" Name="WALE_CS"			ValueType = "FLOAT" Default="0" />
+		   <Parameter Id="WSOFF"		Type = "Standard" Name="WSOFF"			ValueType = "INT" Default="0" />
+		   <Parameter Id="WSUP"		Type = "Standard" Name="WSUP"			ValueType = "INT" Default="0" />
+		   <Parameter Id="YSHEAR"		Type = "Standard" Name="YSHEAR"			ValueType = "FLOAT" Default="0" />
+       <Parameter Id="CRTM_TOL"		Type = "Standard" Name="CRTM_TOL"			ValueType = "EXPO" ValueUnit = "LENGTH" Default="0" />
+       <Parameter Id="TOLER_SCALE"		Type = "Standard" Name="TOLER_SCALE"			ValueType = "EXPO" Default="0" />
+		</Category>
+
+		<Category Name="QCA General Parameters"  Visible = "0" File="QCA" Solver="QuikCAST">
+		</Category>
+		
+		<Category Name="QCA Thermal"  Visible = "0" File="ThermalQCA" Solver="QuikCAST">
+		</Category>
+		
+		<Category Name="QCA Flow"  Visible = "0" File="FlowQCA" Solver="QuikCAST">
+		</Category>
+		
+		<Category Name="QCA Cycling"  Visible = "0" File="CyclingQCA" Solver="QuikCAST">
+		</Category>
+	 
+	</RunParameter>
+
+  <Blocks  Name="POROD" DbFile="Gas.db">
+    <Block Id="APMSave" Name="APM parameters saving activation" Type="Standard" ValueType="INT"/>
+    <Block Name="" Type="Standard"/>
+    <Block Id="@region.number" Name="Selected Volumes" Button="VhmIdList" BlockName="calculation.param" Type="Standard" ValueType="OBJECT" />
+    <Block Id="Base" Name="Alloy" BlockName="alloy.param" Type="Standard" ValueType="APMAlloys"/>
+    <Block Name="" Type="Standard"/>
+    <Block Id="casting.type" Name="Casting Type" BlockName="pressure.param" Type="Standard" ValueType="Casting Type"/>
+    <Block Id="p.imposed" Name="Imposed Pressure" BlockName="pressure.param" Type="Standard" ValueType="CONSTTABLE" ValueUnit="PRESSURE" FuncUnit="TIME" ComboSelection="Casting Type->gravity | Casting Type->injection | Casting Type->continuous" />
+    <Block Id="@x.pressure.coordinate" Name="Pressure Coordinates:X" Button="VhmIdList" BlockName="pressure.param" Type="Standard" ValueType="EXPO" ValueUnit="LENGTH" ComboSelection="Casting Type->injection | Casting Type->continuous" />
+    <Block Id="y.pressure.coordinate" Name="Pressure Coordinates:Y" BlockName="pressure.param"  Type="Standard" ValueType="EXPO" ComboSelection="Casting Type->injection | Casting Type->continuous" />
+    <Block Id="z.pressure.coordinate" Name="Pressure Coordinates:Z" BlockName="pressure.param"  Type="Standard" ValueType="EXPO" ComboSelection="Casting Type->injection | Casting Type->continuous" />
+    <Block Id="p.level" Name="Pressure Level" BlockName="pressure.param" Type="Standard" ValueType="CONSTTABLE" ValueUnit="LENGTH" FuncUnit="TIME" ComboSelection="Casting Type->continuous"/>
+    <Block Name="" Type="Standard"/>
+    <Block Id="Gases" Name="$Gases" Type="Standard" ValueType="STRING"/>
+    <Block Id="Gases Elements" Name="Gaseous Elements" Type="Standard"/>
+    <Block Id="$" Name="$"  Button="information" BlockName="gas.param" Type="Standard" ValueType="EXPO" ValueUnit="ATFRACTIOM"/>
+    <Block Id="grid.spacing" Name="Grid Spacing" Button="HelpIcon" BlockName="grid.param" Type="Standard" ValueType="FLOAT" ValueUnit="LENGTH"/>
+    <Block Name= "Advanced" Type = "Toggle"/>
+    <Block Id="store.frequency" Name="Storage Frequency" BlockName="calculation.param" Type="Advanced" ValueType="INT"/>
+  </Blocks>
+  
+  <Blocks  Name="NAPMPOROD" DbFile="Gas.db">
+    <Block Id="NAPMSave" SubCategory="PRESSURE | CUTOFF" Name="APM parameters saving activation" Type="Standard" ValueType="INT"/>
+	<Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Standard"/>
+	<Block Id="napm.pressure.lost.model" SubCategory="PRESSURE | CUTOFF" Name="Porosity models" BlockName="porosity.model.param" Type="Standard" ValueType="NAPM Model" Default="1"/>
+    <Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Standard"/>
+    <Block Id="@napm.region.number" Name="Selected Volumes" SubCategory="PRESSURE | CUTOFF" Button="VhmIdList" BlockName="calculation.param" Type="Standard" ValueType="OBJECT" />
+    <Block Id="napm.zone.box.definition" Name="Zone - Box definition" SubCategory="PRESSURE | CUTOFF"  Button="SurfaceBox" BlockName="calculation.zone.param" Type="Standard"/>
+	<Block Id="napm.box.min.point" Name="  Min Point" SubCategory="PRESSURE | CUTOFF" BlockName="calculation.zone.param" Type="Standard" ValueType="VGPOINT3STR" Default="0"/>
+	<Block Id="napm.box.max.point" Name="  Max Point" SubCategory="PRESSURE | CUTOFF" BlockName="calculation.zone.param" Type="Standard" ValueType="VGPOINT3STR" Default="0"/>
+	<Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Standard"/>
+	<Block Id="napm.Base" Name="Alloy" BlockName="alloy.param" SubCategory="PRESSURE" Type="Standard" ValueType="APMAlloys"/>
+    <Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Standard"/>
+	<Block Id="napm.casting.process" Name="Casting Process" SubCategory="PRESSURE | CUTOFF" BlockName="pressure.param" Type="Standard" ValueType="Casting Process"/>
+    <Block Id="napm.p.imposed" Name="Imposed Pressure" SubCategory="PRESSURE" BlockName="pressure.param" Type="Standard" ValueType="CONSTTABLE" ValueUnit="PRESSURE" FuncUnit="TIME" ComboSelection="Casting Process->HPDC | Casting Process->gravity | Casting Process->centrifugal" />
+	<Block Id="@napm.x.pressure.coordinate" Name="Pressure Coordinates:X" SubCategory="PRESSURE" Button="VhmIdList" BlockName="pressure.param" Type="Standard" ValueType="EXPO" ValueUnit="LENGTH" ComboSelection="Casting Process->HPDC" />
+    <Block Id="napm.y.pressure.coordinate" Name="Pressure Coordinates:Y" SubCategory="PRESSURE" BlockName="pressure.param"  Type="Standard" ValueType="EXPO" ComboSelection="Casting Process->HPDC" />
+    <Block Id="napm.z.pressure.coordinate" Name="Pressure Coordinates:Z" SubCategory="PRESSURE" BlockName="pressure.param"  Type="Standard" ValueType="EXPO" ComboSelection="Casting Process->HPDC"/>
+	<Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Standard"/>
+    <Block Id="napm.Gases" Name="$Gases" SubCategory="PRESSURE" Type="Standard" ValueType="STRING"/>
+    <Block Id="napm.Gases Elements" Name="Gaseous Elements" SubCategory="PRESSURE" Type="Standard"/>
+    <Block Id="$" Name="$"  Button="information" SubCategory="PRESSURE" BlockName="gas.param" Type="Standard" ValueType="EXPO" ValueUnit="ATFRACTIOM"/>
+    <Block Id="napm.grid.spacing" Name="Grid Spacing" SubCategory="PRESSURE | CUTOFF" Button="HelpIcon" BlockName="grid.param" Type="Standard" ValueType="FLOAT" ValueUnit="LENGTH"/>
+	
+    <Block Name= "Advanced1" Type = "Toggle" SubCategory="PRESSURE | CUTOFF"/>
+    <Block Id="napm.store.frequency" Name="Storage Frequency" SubCategory="PRESSURE | CUTOFF" BlockName="calculation.param" Type="Advanced1" ValueType="INT" Default="10"/>
+	<Block Name="" SubCategory="PRESSURE" Type="Advanced1"/>
+	<Block Id="napm.coarsening.param" Name="Secondary dendrite arm spacing (SDAS)" SubCategory="PRESSURE" BlockName="coarsening.param" Type="Advanced1" ValueType="SDAS"/>
+	<Block Id="napm.coarsening.constant" Name="Coarsening Constant" SubCategory="PRESSURE" BlockName="coarsening.param" Type="Advanced1" ValueType="EXPO" ValueUnit="COARSENINGCONSTANT" Default="0" ComboSelection="Secondary dendrite arm spacing (SDAS)->Coarsening Constant"/>
+	<Block Id="napm.secondary.dendrite.arm.spacing" Name="Constant SDAS" SubCategory="PRESSURE" BlockName="coarsening.param" Type="Advanced1" ValueType="EXPO" ValueUnit="LENGTH" Default="5e-5" ComboSelection="Secondary dendrite arm spacing (SDAS)->Constant SDAS"/>
+	<Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Advanced1"/>
+	<Block Id="napm.mass.feeding.limit" Name="Mass feeding limit" SubCategory="PRESSURE | CUTOFF" BlockName="feeding.param" Type="Advanced1" ValueType="FLOAT" Default="0.3" MinValue="gte 0" MaxValue="lte 1" />
+	<Block Id="napm.gravity.draining.limit" Name="Gravity draining limit" SubCategory="PRESSURE | CUTOFF" BlockName="feeding.param" Type="Advanced1" ValueType="FLOAT" Default="0.6" MinValue="gte 0" MaxValue="lte 1" />
+	<Block Id="napm.interdendritic.feeding.limit" Name="Interdendritic feeding limit" SubCategory="CUTOFF" BlockName="feeding.param" Type="Advanced1" ValueType="FLOAT" Default="0.8" MinValue="gte 0" MaxValue="lte 1" />
+	<Block Id="napm.microshrinkage.concentration" Name="Microshrinkage concentration" SubCategory="PRESSURE | CUTOFF" BlockName="feeding.param" Type="Advanced1" ValueType="FLOAT" Default="10" MinValue="gte 0" MaxValue="lte 100" />
+	<Block Name="" SubCategory="PRESSURE" Type="Advanced1"/>
+	<Block Id="napm.gas.metal.surface.tension" Name="Gas-metal surface tension" SubCategory="PRESSURE" BlockName="nucleation.growth.param" Type="Advanced1" ValueType="FLOAT" ValueUnit="SURFTENS" Default="0.9" MinValue="gte 0" />
+	<Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Advanced1"/>
+	<Block Id="napm.time.increments.param" Name="NAPM time steps" SubCategory="PRESSURE | CUTOFF" BlockName="time.increments.param" Type="Advanced1" ValueType="NAPM time steps"/>
+	<Block Id="napm.time.increments" Name="User defined steps" SubCategory="PRESSURE | CUTOFF" BlockName="time.increments.param" Type="Advanced1" ValueType = "CONSTTABLE" FuncUnit="TIME" ValueUnit="TIME" MinValue="gte 0" Default="1" ComboSelection="NAPM time steps->User"/>
+	<Block Id="napm.automatic.mode" Name="Automatic steps based on solid fraction increment(%)" SubCategory="PRESSURE | CUTOFF" BlockName="time.increments.param" Type="Advanced1" ValueType="FLOAT" Default="1" MinValue="gte 0" MaxValue="lte 100" ComboSelection="NAPM time steps->Automatic"/>
+	<!--Block Name="" SubCategory="PRESSURE" Type="Advanced1"/-->
+	<!--Block Id="napm.pressure.grid.spacing" Name="Pressure grid spacing" SubCategory="PRESSURE" Button="HelpIcon" BlockName="grid.param" Type="Advanced1" ValueType="FLOAT" ValueUnit="LENGTH"/-->
+	
+	<Block Name = "Advanced2" Type = "Toggle" SubCategory="PRESSURE | CUTOFF"/>
+	<!--Block Id="napm.microshrinkage.activation" Name="Microshrinkage activation" SubCategory="PRESSURE | CUTOFF" BlockName="porosity.model.param" Type="Advanced2" ValueType="INT"/-->
+	<!--Block Id="napm.macroshrinkage.activation" Name="Macroshrinkage activation" SubCategory="PRESSURE | CUTOFF" BlockName="porosity.model.param" Type="Advanced2" ValueType="INT"/-->
+	<!--Block Name="" SubCategory="PRESSURE | CUTOFF" Type="Advanced2"/-->
+	<Block Id="napm.restart.time" Name="Restart time" SubCategory="PRESSURE | CUTOFF" BlockName="calculation.param" Type="Advanced2" ValueType="FLOAT" MinValue="gte 0" ValueUnit="TIME"/>
+	<Block Id="napm.restart.mode" Name="Restart mode" SubCategory="PRESSURE | CUTOFF" BlockName="calculation.param" Type="Advanced2" ValueType="INT"/>
+	<Block Name="" SubCategory="PRESSURE" Type="Advanced2"/>
+	<Block Id="napm.nucleation.radius" Name="Nucleation radius" SubCategory="PRESSURE" BlockName="nucleation.growth.param" Type="Advanced2" ValueType="EXPO" Default="1e-5" MinValue="gte 0" ValueUnit="LENGTH"/>
+	<Block Id="napm.pore.density" Name="Pore density" SubCategory="PRESSURE" BlockName="nucleation.growth.param" Type="Advanced2" ValueType="EXPO" Default="1e+9" MinValue="gte 0" ValueUnit="POREDENSITY"/>
+	<Block Id="napm.transition.solid.fraction" Name="Transition solid fraction" SubCategory="PRESSURE" BlockName="nucleation.growth.param" Type="Advanced2" ValueType="FLOAT" Default="0.5" MinValue="gte 0" MaxValue="lte 1"/>
+	<Block Id="napm.available.half.spacing" Name="Available half spacing" SubCategory="PRESSURE" BlockName="nucleation.growth.param" Type="Advanced2" ValueType="CONSTTABLE_FRACTIONSOLID" MinValue="gte 0"/>
+	<Block Name="" SubCategory="PRESSURE" Type="Advanced2"/>
+	<Block Id="napm.permeability.solid.fraction.cutoff" Name="Permeability solid fraction cutoff" SubCategory="PRESSURE" BlockName="feeding.param" Type="Advanced2" ValueType="FLOAT" Default="0.99" MinValue="gte 0" MaxValue="lte 1"/>
+	<!-- Block Id="napm.grid.orphan.search" Name="Grid orphan search" SubCategory="PRESSURE" BlockName="grid.param" Type="Advanced2" ValueType="INT" /-->
+	<Block Id="napm.viscosity" Name="Viscosity" SubCategory="PRESSURE" BlockName="viscosity.param" Type="Advanced2" ValueType="CONSTTABLE_TEMP" ValueUnit="VISC" FuncUnit="TEMP" MinValue="gte 0" />
+  </Blocks>
+
+  <Blocks  Name="MICAD">
+    <Block Id="CellSize" Name="Cell Size-microns-meters(51)" Type="Standard" ValueType="INT" Default="100"/>
+    <Block Name="Nb. Cells in a block(52)" Type="Label"/>
+    <Block Id="NbCellsX" Name="     X" Type="Standard" ValueType="INT" Default="10"/>
+    <Block Id="NbCellsY" Name="     Y" Type="Standard" ValueType="INT" Default="10"/>
+    <Block Id="NbCellsZ" Name="     Z" Type="Standard" ValueType="INT" Default="10"/>
+    <Block Id="ResFileProtect" Name="Result file protection(56)" Type="Standard" ValueType="INT" MinValue="gte 0" MaxValue="lte 1" />
+    <Block Id="ElBlockTable"  Name="Recal. El/blocks tables(56)" Type="Standard" ValueType="INT"  MinValue="gte 0" MaxValue="lte 1" Default="1"  />
+    <Block Name= "Advanced" Type = "Toggle"/>
+    <Block Id="StorageFreq" Name="Full map storage frequency(50)" Type="Advanced" ValueType="INT" Default="50"/>
+    <Block Id="WindowJoinPrec" Name="Precision for window joining(55)" Type="Advanced" ValueType="FLOAT" ValueUnit="LENGTH" Default="0.0001"/>
+    <Block Id="NbCrystalOrient" Name="Nb cristallographic orientation(57)" Type="Advanced" ValueType="INT" Default="5000"/>
+    <Block Id="SeedRandomNumber" Name="Seed random number generator(58)" Type="Advanced" ValueType="INT" Default="1"/>
+    <Block Id="CellRefFlag" Name="Algorithm for cell referencing(67)" Type="Advanced" ValueType="INT" MinValue="gte 0" MaxValue="lte 1" />
+    <Block Id="PrintoutLevel" Name="Print-out level(68)" Type="Advanced" ValueType="INT"  MinValue="gte 1" MaxValue="lte 3" Default="1"/>
+    <Block Id="AutoTimeStep" Name="Auto. time stepping(69)" Type="Advanced" ValueType="INT" MinValue="gte 0" MaxValue="lte 1" Default="1"/>
+    <Block Id="TimeStepFactor" Name="Time step factor(69)" Type="Advanced" ValueType="FLOAT" Default="0.8"/>
+    <Block Id="ElBlockTableDir" Name="El/blocks table file directory(79)" Button="open" Type="Advanced" ValueType="INT" MinValue="gte 0" MaxValue="lte 2" />
+    <Block Name="Gaussian decomposition parameters(80)" Type="Advanced"/>
+    <Block Id="GaussParamMin"   Name="      Min" Type="Advanced" ValueType="EXPO"  Default="5"/>
+    <Block Id="GaussParamMax"   Name="      Max" Type="Advanced" ValueType="EXPO"  Default="5"/>
+    <Block Id="GaussParamDelta" Name="      Delta" Type="Advanced" ValueType="EXPO"  Default="0.1"/>
+  </Blocks>
+
+  <Blocks  Name="QCA" DbFile="">
+	<Block Id="SimulationType" Name="Simulation type" BlockName="QCASimulationType" Type="Standard" ValueType="QCA Simulation Type"/>
+	<Block Id="Filling_CalculationType" Name="Calculation type" Type="Standard" BlockName="QCASimulationType" ValueType="INT" Default="0" ComboSelection="Simulation type->Flow"/>
+	<Block Id="Solidification_CalculationType" Name="Calculation type" Type="Standard" BlockName="QCASimulationType" ValueType="INT" Default="2" ComboSelection="Simulation type->Thermal"/>
+	<Block Id="Filling_Solidification_CalculationType" Name="Calculation type" Type="Standard" BlockName="QCASimulationType" ValueType="INT" Default="0" ComboSelection="Simulation type->Flow and Thermal"/>
+	<Block Id="Cycling_CalculationType" Name="Calculation type" Type="Standard" BlockName="QCASimulationType" ValueType="INT" Default="0" ComboSelection="Simulation type->Cycling"/>
+	<Block Id="SandCore_CalculationType" Name="Calculation type" Type="Standard" BlockName="QCASimulationType" ValueType="INT" Default="0" ComboSelection="Simulation type->Sand Core"/>
+	<Block Id="SandCore_Option" Name="Calculation Options" Type="Standard" ValueType="INT" Default="0" ComboSelection="Simulation type->Sand Core"/>
+	<Block Name="" Type="Standard"/>
+    <Block Id="AcceleratedFillingOption" Name="Accelerated filling option" Type="Standard" ValueType="INT" Default="1"/>
+    <Block Id="AcceleratedFilling" Name="Convection time step accelerator factor" Type="Standard" ValueType="INT" MinValue="gte 1" MaxValue="lte 4" Default="3"/>
+	<Block Name="" Type="Standard"/>
+	<Block Id="ThermalCalculation" Name="Thermal calculation during filling" Type="Standard" ValueType="INT" Default="1"/>
+	<Block Name="" Type="Standard"/>
+	<Block Id="Advacnced_EnthalpyTreatment" Name= "Advanced Enthalpy Treatment" Type="Standard" ValueType="INT" Default="1"/>
+	<Block Name="" Type="Standard"/>
+	<Block Id="TimeStepFirstHydraulic" Name="First hydraulic" Type="Standard" ValueType="EXPO" Default="1e-006"/>
+	<Block Id="TimeStepMinimumHydraulic" Name="Minimum hydraulic" Type="Standard" ValueType="EXPO" Default="1e-006"/>
+	<Block Id="TimeStepMaximumHydraulic" Name="Maximum hydraulic" Type="Standard" ValueType="FLOAT" Default="1"/>
+	<Block Id="TimeStepSolidificationMinimum" Name="Solidification minimum" Type="Standard" ValueType="FLOAT" Default="0.1"/>
+	<Block Id="TimeStepSolidificationMaximum" Name="Solidification maximum" Type="Standard" ValueType="FLOAT" Default="10"/>
+	<Block Name="" Type="Standard"/>
+	<Block Id="RelaxPlein" Name="End of Filling criteria" Type="Standard" ValueType="FLOAT" Default="0.95"/>
+	<Block Id="AlloyAlloyIntersection" Name="Alloy-Alloy Exchange Activation" Type="Standard" ValueType="INT" Default="0"/>
+	<Block Name="" Type="Standard"/>
+	<Block Id="HistoryPoints" Name="History Points" Button="VhmIdList" Type="Standard" ValueType="OBJECT" />
+	<Block Name="" Type="Standard"/>
+	<Block Id="TracingPoints" Name="Tracing Points" Button="VhmIdList" Type="Standard" ValueType="OBJECT" />
+	<Block Id="TimeIntervalToStartNewParticles" Name="Time Interval to start new particles" Type="Standard" ValueType="FLOAT" Default="0.1"/>
+  </Blocks>
+
+  <Blocks  Name="ThermalQCA" DbFile="">
+	<Block Id="Solidification_StopCriteria" Name="Stop Criteria" BlockName="SolidificationStopCriteria" Type="Standard" Default="1" ValueType="Solidification Stop Criteria"/>
+	<Block Id="Solidification_MaximumTime" Name="Maximum Time" Type="Standard" BlockName="SolidificationStopCriteria" ValueType="EXPO" ValueUnit="TIME" Default="1000" ComboSelection="Stop Criteria->Time only | Stop Criteria->Time and Temperature"/>
+	<Block Id="Solidification_MaximumTempValue" Name="Maximum Temperature" Type="Standard" BlockName="SolidificationStopCriteria" ValueType="EXPO" ValueUnit="TEMP" Default="811" ComboSelection="Stop Criteria->Time and Temperature"/>
+	<Block Name= "Advanced" Type = "Toggle"/>	
+	<Block Id="OutputSolidificationVariable" Name="Default variable" Type="Advanced" ValueType="STRING"/>
+	<Block Id="OutputSolidificationVariableList" Name="Additional variables" Button="VhmIdList" Type="Advanced" ValueType="STRING" Default="3"/>
+	<Block Name="" Type="Advanced"/>	
+	<Block Id="OutputSolidificationType" Name="Frequency type" BlockName="SolidificationFrequencytype" Type="Advanced" ValueType="QCA Thermal Frequency Type"/>
+	<Block Id="OutputSolidificationGraphics" Name="Graphics" BlockName="SolidificationFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="5"/>
+	<Block Id="OutputSolidificationHistory" Name="History Points" BlockName="SolidificationFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="1"/>
+	<Block Id="OutputSolidificationExecution" Name="Execution message" BlockName="SolidificationFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="1"/>
+	<Block Id="OutputSolidificationSaveResume" Name="Save/Resume" BlockName="SolidificationFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="5"/>
+	<Block Id="OutputSolidificationOverwriteResume" Name="Overwrite Resume File" BlockName="SolidificationFrequencytype" Type="Advanced" ValueType="INT" Default="1"/>
+	<Block Id="OutputSolidificationAutoSaveApm" Name="Save/APM" Type="Advanced" BlockName="SolidificationFrequencytype" ValueType="FLOAT" MinValue="gte 0" Default="1"/>
+	<Block Name="" Type="Advanced"/>
+	<Block Id="OutputSolidificationFrequencyRelease" Name= "Output Frequency Release" BlockName="OutputFrequencyRelease" Type="Advanced" Default="0" ValueType="OutputRelease" />	
+	<Block Id="OutputSolidificationFrequencyFromPer" Name="From Percentage or Time" BlockName="OutputFrequencyRelease" ValueType="FLOAT" Type="Advanced" ComboSelection="Output Frequency Release->ON"/>
+    	<Block Id="OutputSolidificationFrequencyRefinement" Name="Refinement Output" BlockName="OutputFrequencyRelease" ValueType="FLOAT" Type="Advanced" ComboSelection="Output Frequency Release->ON"/>
+	<Block Name="Metallurgical Tools" Type = "Toggle"/>
+	<Block Name="Niyama's Criteria Calculation" Type="Metallurgical Tools"/>
+	<Block Id="Met_Solid_Niyama_T1" Name="T1 ( Calculation at TSolidus + T1 )" Type="Metallurgical Tools" ValueType="EXPO" ValueUnit="TEMPDIF" Default="6.5" />
+	<Block Name="" Type="Metallurgical Tools"/>
+	<Block Name="DAS Calculation ( DAS = (a * tsolidus) ^ b )" Type="Metallurgical Tools"/>
+	<Block Id="Met_Solid_DAS_a" Name="a" Type="Metallurgical Tools" ValueType="FLOAT" Default="10" />
+	<Block Id="Met_Solid_DAS_b" Name="b" Type="Metallurgical Tools" ValueType="FLOAT" Default="0.33" />
+	<Block Id="Met_Solid_DAS_T2" Name="T2 ( Calculation at TSolidus - T2 )" Type="Metallurgical Tools" ValueType="EXPO" ValueUnit="TEMPDIF" Default="0" />
+	<Block Name="" Type="Metallurgical Tools"/>
+	<Block Name="Al HT T6/T7 Mechanical Properties Prediction" Type="Metallurgical Tools"/>
+	<Block Id="Al_Solid_T3" Name="T3 ( Calculation at TEutectic - T3 )" Type="Metallurgical Tools" ValueType="EXPO" ValueUnit="TEMPDIF" Default="2" />
+	<Block Name="Porosity Model" Type = "Toggle"/>
+	<Block Id="CutOffApproach" Name="Standard Cut-off Approach" Type="Porosity Model" Default="1" ValueType="Cut-0ff Approach"/>
+	<Block Id="MassFeedingLimit" Name="Mass Feeding Limit" Type="Porosity Model" Default="0.1" ValueType="FLOAT" ComboSelection = "Standard Cut-off Approach->Contraction Factor | Standard Cut-off Approach->Density" />
+	<!-- Block Id="GravityDrainingLimit" Name="Gravity Draining Limit" Type="Porosity Model" Default="0.1" ValueType="FLOAT" ComboSelection = "Standard Cut-off Approach->Density" /-->
+	<Block Id="InterdendriticLimit" Name="Interdendritic Feeding Limit" Type="Porosity Model" Default="0.5" ValueType="FLOAT" ComboSelection = "Standard Cut-off Approach->Density | Standard Cut-off Approach->Contraction Factor"/>
+	<Block Id="GraphiteExCoeff" Name="Graphite Expansion Coefficient" Type="Porosity Model" Default="0.0" ValueType="FLOAT" ComboSelection = "Standard Cut-off Approach->Contraction Factor" />
+	<Block Id="GravityDraining" Name="Include gravity draining" Type="Porosity Model" Default="0" ValueType="INT" ComboSelection = "Standard Cut-off Approach->Density" />
+	<Block Id="ThermalGradient" Name="Include thermal gradient effect" Type="Porosity Model" Default="0" ValueType="INT" ComboSelection = "Standard Cut-off Approach->Contraction Factor" />
+	<Block Name="" Type="Porosity Model"/>
+	<Block Id="GasMicroPorosity" Name="Gas micro porosity" Type="Porosity Model" Default="0" ValueType="INT" ComboSelection = "Standard Cut-off Approach->Contraction Factor | Standard Cut-off Approach->Density"/>
+	<Block Id="DensityOption" Name="Density under 80 mbar" Type="Porosity Model" Default="2.65" ValueType="FLOAT" ValueUnit="DENSITY" ComboSelection = "Standard Cut-off Approach->Contraction Factor | Standard Cut-off Approach->Density"/>
+  </Blocks>
+
+    <Blocks  Name="FlowQCA" DbFile="">
+	<Block Id="Filling_StopCriteria" Name="Stop Criteria" BlockName="FillingStopCriteria" Type="Standard" Default="1" ValueType="Filling Stop Criteria"/>
+	<Block Id="Filling_MaximumTime" Name="Maximum Time" Type="Standard" BlockName="FillingStopCriteria" ValueType="EXPO" ValueUnit="TIME" Default="60" ComboSelection="Stop Criteria->Time only | Stop Criteria->Time and % Fill"/>
+	<Block Id="Filling_PercentCavityValue" Name="Percent of Cavity filled" BlockName="FillingStopCriteria" Type="Standard" ValueType="FLOAT" MinValue="gte 0" MaxValue="lte 100" Default="100" ComboSelection="Stop Criteria->Time and % Fill"/>
+	<Block Name="" Type="Standard"/>
+	<Block Id="Filling_Option" Name="Calculation Options" Type="Standard" ValueType="INT" Default="-1"/>
+	<Block Name= "Advanced" Type = "Toggle"/>	
+	<Block Id="OutputFillingVariable" Name="Default variable" Type="Advanced" ValueType="STRING"/>
+	<Block Id="OutputFillingVariableList" Name="Additional variables" Button="VhmIdList" Type="Advanced" ValueType="STRING" Default="399"/>
+	<Block Name="" Type="Advanced"/>
+	<Block Id="OutputFillingType" Name="Frequency type" BlockName="FillingFrequencytype" Type="Advanced" ValueType="QCA Flow Frequency Type"/>
+	<Block Id="OutputFillingGraphics" Name="Graphics" BlockName="FillingFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="5"/>
+	<Block Id="OutputFillingHistory" Name="History Points" BlockName="FillingFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="5"/>
+	<Block Id="OutputFillingExecution" Name="Execution message" BlockName="FillingFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="0.1"/>
+	<Block Id="OutputFillingSaveResume" Name="Save/Resume" BlockName="FillingFrequencytype" Type="Advanced" ValueType="FLOAT" MinValue="gte 0" Default="10"/>
+	<Block Id="OutputFillingOverwriteResume" Name="Overwrite Resume File" BlockName="FillingFrequencytype" Type="Advanced" ValueType="INT" Default="1"/>
+	<Block Id="OutputFillingAutoSaveApm" Name="Save/APM" Type="Advanced" BlockName="FillingFrequencytype" ValueType="FLOAT" MinValue="gte 0" Default="1"/>
+	<Block Name="" Type="Advanced"/>
+	<Block Id="OutputFillingFrequencyRelease" Name= "Output Frequency Release" BlockName="OutputFrequencyRelease" Type="Advanced" Default="0" ValueType="OutputRelease" />	
+	<Block Id="OutputFillingFrequencyFromPer" Name="From Percentage or Time" BlockName="OutputFrequencyRelease" ValueType="FLOAT" Type="Advanced" ComboSelection="Output Frequency Release->ON"/>
+    	<Block Id="OutputFillingFrequencyRefinement" Name="Refinement Output" BlockName="OutputFrequencyRelease" ValueType="FLOAT" Type="Advanced" ComboSelection="Output Frequency Release->ON"/>
+  </Blocks>
+  
+    <Blocks  Name="CyclingQCA" DbFile="">
+	<Block Id="Cycling_InitialCycle" Name="Initial cycle" Type="Standard" ValueType = "INT" MinValue="gte 0" Default="1"/>
+	<Block Id="Cycling_LastCycle" Name="Last cycle" Type="Standard" ValueType = "INT" MinValue="gte 0" MaxValue="lt 100" Default="3"/>
+	<Block Id="Cycling_CycleDuration" Name="Cycle duration" Type="Standard" ValueType="EXPO" ValueUnit="TIME" Default="100"/>
+	<Block Id="Cycling_TimeStep" Name="Cycling time step" Type="Standard" ValueType="FLOAT" Default="1"/>
+	<Block Id="Cycling_Storage" Name="Output Storage" Type="Standard" ValueType="INT" Default="0"/>
+  </Blocks>
+	<!-- Save ordar of Parameters .... -->
+	<!-- Option 1 means param has unit
+	     Option 2 means param shouldn't be written in p.dat file if value is Zero.... -->
+	<SaveOrder>
+		<Parameter Id = "TUNITS"		/>
+		<Parameter Id = "VUNITS"		/>
+		<Parameter Id = "PUNITS"		/>
+		<Parameter Id = "QUNITS"		/>
+		<Parameter Id = "INILEV"		/>
+		<Parameter Id = "NSTEP"			/>
+		<Parameter Id = "NCYCLE"		/>
+		<Parameter Id = "NRSTAR"		/>
+		<Parameter Id = "TFREQ"			/>
+		<Parameter Id = "VFREQ"			/>
+		<Parameter Id = "QFREQ"			/>
+		<Parameter Id = "SFREQ"			/>
+		<Parameter Id = "RFREQ"			/>
+		<Parameter Id = "MFREQ"			/>
+		<Parameter Id = "FFREQ"			/>
+		<Parameter Id = "PFREQ"			/>
+		<Parameter Id = "STORAGETYPE"	/>
+		<Parameter Id = "STORAGETIME"	Unit = "1"/>
+		<Parameter Id = "STORAGEFILL"	/>
+		<Parameter Id = "STORAGEFS"		/>
+		<Parameter Id = "SCALC"			/>
+		<Parameter Id = "THERMAL"		/>
+		<Parameter Id = "MICRO"			/>
+		<Parameter Id = "MFSPATH"		/>
+		<Parameter Id = "CAFE"			/>
+		<Parameter Id = "TTTMIC"		/>
+		<Parameter Id = "MICCPL"		/>
+		<Parameter Id = "FLOW"			/>
+		<Parameter Id = "STRESS"		/>
+		<Parameter Id = "TURB"			/>
+		<Parameter Id = "HIVISC"		/>
+		<Parameter Id = "COMPRES"		/>
+		<Parameter Id = "COUPLED"		/>
+		<Parameter Id = "AVEPROP"		/>
+		<Parameter Id = "GAS"			/>
+		<Parameter Id = "FREESF"		/>
+		<Parameter Id = "FREESFOPT"		/>
+		<Parameter Id = "NNEWTON"		/>
+		<Parameter Id = "WALLF"			/>
+		<Parameter Id = "TPROF"			/>
+		<Parameter Id = "VPROF"			/>
+		<Parameter Id = "HEAD_ON"		/>
+		<Parameter Id = "WSHEAR"		/>
+		<Parameter Id = "PINLET"		/>
+		<Parameter Id = "PENETRATE"		/>
+		<Parameter Id = "CSD"			/>
+    <Parameter Id = "TOLER_SCALE"/>
+		<Parameter Id = "SDEBUG"		/>
+		<Parameter Id = "PRNLEV"		/>
+		<Parameter Id = "NPRFR"			/>
+		<Parameter Id = "RDEBUG"		/>
+		<Parameter Id = "CGSQ"			/>
+		<Parameter Id = "DIAG"			/>
+		<Parameter Id = "LUFAC"			/>
+		<Parameter Id = "NEWTONR"		/>
+		<Parameter Id = "LINSRC"		/>
+		<Parameter Id = "USER"			/>
+		<Parameter Id = "POROS"			/>
+		<Parameter Id = "ENCLID"		/>
+		<Parameter Id = "EMITER"		/>
+		<Parameter Id = "DT"			Unit = "1"/>
+		<Parameter Id = "DTMAX"			Unit = "1"/>
+    <Parameter Id = "DTMAXFILL"		Unit = "1"/>
+    <Parameter Id = "DTMAXOVRF"		Unit = "1"/>
+		<Parameter Id = "TFINAL"		Unit = "1"/>
+		<Parameter Id = "TENDFILL"		Unit = "1"/>
+		<Parameter Id = "TSTOP"			Unit = "1"/>
+		<Parameter Id = "TCYCLE"		Unit = "1"/>
+		<Parameter Id = "TFILL"			Unit = "1"/>	
+		<Parameter Id = "TOPEN"			Unit = "1"/>
+		<Parameter Id = "TCLOSE"		Unit = "1"/>
+		<Parameter Id = "TEJECT"		Unit = "1"/>
+		<Parameter Id = "TBSPRAY"		Unit = "1"/>
+		<Parameter Id = "TESPRAY"		Unit = "1"/>
+		<Parameter Id = "TBBLOW"		Unit = "1"/>
+		<Parameter Id = "TEBLOW"		Unit = "1"/>
+		<Parameter Id = "TMODS"			/>
+		<Parameter Id = "TMODR"			/>
+		<Parameter Id = "CONVT"			Unit = "1"/>
+		<Parameter Id = "CONVV"			/>
+		<Parameter Id = "PCONVTOL"	/>
+		<Parameter Id = "VCONVTOL"	/>
+		<Parameter Id = "RELVELF"		/>		
+		<Parameter Id = "CONVS"			/>
+		<Parameter Id = "CONVTOL"		/>
+		<Parameter Id = "COURANT"		/>
+		<Parameter Id = "LVSURF"		/>
+		<Parameter Id = "LVMASS"		Unit = "1"/>
+		<Parameter Id = "LVMASS_PART"	/>
+		<Parameter Id = "MACROFS"		/>
+		<Parameter Id = "PIPEFS"		/>
+		<Parameter Id = "FEEDLEN"		Unit = "1"/>
+		<Parameter Id = "MOLDRIG"		/>
+		<Parameter Id = "GRAPHITE"	/>
+		<Parameter Id = "MGTREAT"		Unit = "1"/>
+		<Parameter Id = "MOBILE"		/>
+		<Parameter Id = "PLIMIT"		Unit = "1"/>
+		<Parameter Id = "PREF"			Unit = "1"/>
+		<Parameter Id = "FLOWDEL"		Unit = "1"/>
+		<Parameter Id = "TSOFF"			Unit = "1"/>
+		<Parameter Id = "CINIT"			/>
+		<Parameter Id = "CMU"			/>
+		<Parameter Id = "SIGMAK"		/>
+		<Parameter Id = "SIGMAE"		/>
+		<Parameter Id = "CONE"			/>
+		<Parameter Id = "CTWO"			/>
+		<Parameter Id = "KAPPA"			/>
+		<Parameter Id = "VFTIME"		Unit = "1"/>
+    <Parameter Id = "VFDISP"		Unit = "1"/>
+    <Parameter Id = "CRTM_TOL"		Unit = "1"/>
+		<Parameter Id = "VFLIM"			/>
+		<Parameter Id = "EPTOL"			/>
+		<Parameter Id = "ANGTOL"		/>
+		<Parameter Id = "PENALTY"		/>
+		<!--Parameter Id = "CELLSZ"		Option = "1"/-->
+		<Parameter Id = "TRELAX"		/>
+		<Parameter Id = "TCONVTOL"	/>
+		<Parameter Id = "NMETHODT"	/>
+		<Parameter Id = "CRELAX"		/>
+		<Parameter Id = "PRELAX"		/>
+		<Parameter Id = "TBRELAX"		/>
+		<Parameter Id = "TBCONVTOL"	/>
+		<Parameter Id = "MRELAX"		/>
+		<Parameter Id = "ADVECTW"		/>
+		<Parameter Id = "BETA"			/>
+		<Parameter Id = "MLUMP"			/>
+		<Parameter Id = "CLUMP"			/>
+		<Parameter Id = "GAPMOD"		/>
+		<Parameter Id = "GAPHTC"		/>
+		<Parameter Id = "TRI2QUAD"		/>
+		<Parameter Id = "GATEFEED"		/>
+		<Parameter Id = "GATENODE"		/>
+		<Parameter Id = "GATEFS"		/>
+		<Parameter Id = "THMODULE"		/>
+		<Parameter Id = "HOTSPOTS"		/>
+		<Parameter Id = "ACCORDION"		/>
+		<Parameter Id = "FREESFBAL"		/>
+		<Parameter Id = "JUNCTION"		/>
+		<Parameter Id = "RELVEL"		/>
+		<Parameter Id = "USERHO"		/>
+		<Parameter Id = "CRITFS"		/>
+		<Parameter Id = "AVEPEN"		Unit = "1"/>
+		<Parameter Id = "PENRATIO"	/>
+		<Parameter Id = "FOAMHTC"		/>
+		<Parameter Id = "FOAMHTCMAX"	/>
+		<Parameter Id = "BURNZONE"		/>
+		<Parameter Id = "GASFRAC"		/>
+		<Parameter Id = "TOFRSF2"		/>
+		<Parameter Id = "MLDUPDT"		/>
+		<Parameter Id = "TOPFILL"		/>
+		<Parameter Id = "EQNMAX"		/>
+		<Parameter Id = "EQSTD"			/>
+		<Parameter Id = "EQUNDER"		/>
+		<Parameter Id = "EUNUCL"		/>
+		<Parameter Id = "EUPOWER"		/>
+		<Parameter Id = "EUGROW"		/>
+		<Parameter Id = "FADING"		/>		
+		<Parameter Id = "DETACHTOP"		/>	
+		<Parameter Id = "TILT"			/>
+		<Parameter Id = "LOADSCL"		/>
+		<Parameter Id = "HYPRE"			/>
+		<Parameter Id = "CYCLEF"		/>
+		<Parameter Id = "ENDFILL"		/>
+		<Parameter Id = "NIYAMA"		/>
+		<Parameter Id = "AMGSOLVER"		/>
+    <Parameter Id = "GRAVITY_ROBUST"		/>
+		<Parameter Id = "NMETHOD"		/>
+		<Parameter Id = "MACROSG"		/>
+	       <Parameter Id = "ACTIVE_T"	/>
+		<Parameter Id = "ACTIVE_T1"		/>
+		<Parameter Id = "ACTIVE_T2"		/>
+             <Parameter Id = "ADVHIGH"		/>
+		<Parameter Id = "BEMDEBUG"		/>
+		<Parameter Id = "BEMITER"		  />
+		<Parameter Id = "BINDERCB"		/>
+		<Parameter Id = "BINDEREB"		/>
+		<Parameter Id = "BINDERFRAC"	/>
+		<Parameter Id = "BJACOBI"		  />
+		<Parameter Id = "BURNON"		  />
+		<Parameter Id = "BURNONT"		  Unit ="1"/>
+		<Parameter Id = "CLAYERS"		  />
+		<Parameter Id = "COARSEC"		  />
+		<Parameter Id = "COARSEP"		  />
+		<Parameter Id = "COLORFLOW"		/>
+		<Parameter Id = "COLORFLOW_SF"		/>
+		<Parameter Id = "CONSRVOPT"		/>
+		<Parameter Id = "CONTAUG"		 />
+		<Parameter Id = "COREGASMOLWT"		 />
+		<Parameter Id = "CPU"		 />
+		<Parameter Id = "CRACK"		 />
+		<Parameter Id = "STRAIN_OUTPUT"		 />
+		<Parameter Id = "CUREGEL"		 />
+		<Parameter Id = "CUREMAX"		 />
+		<Parameter Id = "CUREREACT"		 />
+		<Parameter Id = "CUREINIT"		 />
+		<Parameter Id = "CYCLE_ALGM"		 />
+		<Parameter Id = "DEBUG"		 />
+		<Parameter Id = "DEBUGSTEP"		 />
+		<Parameter Id = "DEBUGVAR"		 />
+		<!--Parameter Id = "DFINAL"		 /-->
+		<Parameter Id = "DRAINFS"		 />
+		<Parameter Id = "DRAINTIME"		Unit = "1" />
+		<Parameter Id = "COURANTACC"	 />
+		<Parameter Id = "DTMAXACC"		Unit = "1" />
+		<Parameter Id = "DTF_WRITE"		 />
+		<Parameter Id = "EISENSTAT"		 />
+		<Parameter Id = "EMAX"		 />
+		<Parameter Id = "EMIN"		 />
+		<Parameter Id = "ETA"		 />
+		<Parameter Id = "FADD"		 />
+		<Parameter Id = "FAN"		 />
+		<Parameter Id = "FATIGUE_DATA"		 />
+		<Parameter Id = "FDEBUG"		 />
+		<Parameter Id = "FGROUP"		 />
+		<Parameter Id = "FILTER1"		 />
+		<Parameter Id = "FILTER2"		 />
+		<Parameter Id = "FMOD"		 />
+		<Parameter Id = "FRECK"		 />
+		<Parameter Id = "FRONTA"		Unit = "1" />
+		<Parameter Id = "FSEUTSTART"		 />
+		<Parameter Id = "FVCELL"		 />
+		<Parameter Id = "GLOAD"		 />
+		<Parameter Id = "GLOADFS"		 />
+		<Parameter Id = "GLOADFS4"		 />
+		<Parameter Id = "GMRES"		 />
+		<Parameter Id = "GRELAX"		 />
+		<Parameter Id = "TGAS"		Unit = "1" />
+		<Parameter Id = "GTEMP"		 />
+		<Parameter Id = "HLPA"		 />
+		<Parameter Id = "HOTSPOTSFSTOL"		 />
+		<Parameter Id = "INVDBG"		 />
+		<Parameter Id = "KMAX"		 />
+		<Parameter Id = "KMIN"		 />
+		<Parameter Id = "LPDC"		 />
+		<Parameter Id = "MAXCOR"		 />
+		<Parameter Id = "MAXPDIS"		 />
+		<Parameter Id = "MAXSPEED"		 />
+		<Parameter Id = "MDEBUG"		 />
+		<Parameter Id = "MICROCP"		 />
+		<Parameter Id = "ML"		 />
+		<Parameter Id = "MODBLOCK"		 />
+		<Parameter Id = "MOVSCELL"		 />
+		<Parameter Id = "NCORL"		 />
+		<Parameter Id = "NCORU"		 />
+		<Parameter Id = "NEWT_RAPH_S"		 />
+		<Parameter Id = "NFFSAF"		 />
+		<Parameter Id = "NFFWID"		 />
+		<Parameter Id = "NIYAMA_STAR"	 />
+		<Parameter Id = "NMETHODE"		 />
+		<Parameter Id = "NMETHODF"		 />
+		<Parameter Id = "NMETHODK"		 />
+		<Parameter Id = "NOADV"		 />
+		<Parameter Id = "NWDGPT"		 />
+		<Parameter Id = "NYS_ADJUST"	 />
+		<Parameter Id = "OPTOUT"		 />
+		<Parameter Id = "OXIDATION"		 />
+		<Parameter Id = "PATHCUTOFF"		 />
+		<Parameter Id = "PCORR"		 />
+		<Parameter Id = "PENMOD"		 />
+		<Parameter Id = "PERGROW"		 />
+		<Parameter Id = "FERGROW"		 />
+		<Parameter Id = "MET_T_SHIFT"		 />
+		<Parameter Id = "PERNUCL"		 />
+		<Parameter Id = "PISTON_PRES"		 />
+		<Parameter Id = "PNODE"		 />
+		<Parameter Id = "PORVOL"		 />
+		<Parameter Id = "PRES_S"		 />
+        <Parameter Id = "R_FACTOR"		 />
+		<Parameter Id = "R_FACTOR1"		 />
+		<Parameter Id = "R_FACTOR2"		 />
+		<Parameter Id = "R_HEAT"		 />
+		<Parameter Id = "R_ORDER"		 />
+		<Parameter Id = "R_ORDERM"		 />
+		<Parameter Id = "R_ORDERN"		 />
+		<Parameter Id = "R_REFT"		 />
+		<Parameter Id = "R_VISC1"		 />
+		<Parameter Id = "R_VISC2"		 />
+		<Parameter Id = "REDSTENCIL"		 />
+		<Parameter Id = "RESACTIVE"		 />
+		<Parameter Id = "REUSEPC"		 />
+		<Parameter Id = "RLXINI"		 />
+		<Parameter Id = "RLXMAX"		 />
+		<Parameter Id = "RLXMIN"		 />
+		<Parameter Id = "ROLLS"		 />
+		<Parameter Id = "SBAIJ"		 />
+        <Parameter Id = "SGS_CS"		 />
+		<Parameter Id = "SHARP"		 />
+		<Parameter Id = "SLDPTH"		 />
+		<Parameter Id = "SMOOTH_MESH"		 />
+		<Parameter Id = "SOLVEBLOCK"		 />
+		<Parameter Id = "SOLVER_LEV"		 />
+		<Parameter Id = "STDEBUG"		 />
+		<Parameter Id = "STR_CONV"		 />
+		<Parameter Id = "STRESS_D_SOLVER"		 />
+		<Parameter Id = "SUBCGSOLV"		 />
+		<Parameter Id = "TADVHIGH"		 />
+		<Parameter Id = "TANGENT_CN"		 />
+		<Parameter Id = "TBADVHIGH"		 />
+		<Parameter Id = "TBLIMITER"		 />
+		<Parameter Id = "TDEBUG"		 />
+		<Parameter Id = "TDOTOUT"		 />
+		<Parameter Id = "TETFAST"		 />
+		<Parameter Id = "TLIMITER"		 />
+		<Parameter Id = "TOP_UP"		 />
+		<Parameter Id = "TRANSIENT"		 />
+             <Parameter Id = "TVISCMAX"		 />
+		<Parameter Id = "TVISCMIN"		 />
+		<Parameter Id = "UPDATE"		 />
+		<Parameter Id = "UPDOWN"		 />
+		<Parameter Id = "VACUUM"		 />
+		<Parameter Id = "VADVHIGH"		 />
+		<Parameter Id = "VCLOC"		 />
+		<Parameter Id = "VCMATLC"		 />
+		<Parameter Id = "VCMATLF"		 />
+		<Parameter Id = "VCMAX"		 />
+		<Parameter Id = "VCMIN"		 />
+		<Parameter Id = "VCONTROL"		 />
+		<Parameter Id = "VCTEMP"		 />
+		<Parameter Id = "VCTOL"		 />
+		<Parameter Id = "RADFILL"		 />
+        <Parameter Id = "VLIMITER"		 />
+		<Parameter Id = "VNODE"		 />
+		<Parameter Id = "VPART"		 />
+		<Parameter Id = "VRELAX"		 />
+		<Parameter Id = "WALE_CS"		 />
+		<Parameter Id = "WSOFF"		 />
+		<Parameter Id = "WSUP"		 />
+		<Parameter Id = "YSHEAR"		 />
+		<Parameter Id = "MISRUN"		 />
+		<!-- Electromagnetic begin-->
+		<Parameter Id = "EM"		/>
+		<Parameter Id = "BEM"		/>
+		<Parameter Id = "CFREQ"		Unit = "1"/>
+		<Parameter Id = "EMAGPLOT"	/>
+		<Parameter Id = "EMAGLIST"	/>
+		<Parameter Id = "EFREQ"		/>
+		<Parameter Id = "ECALC"		/>
+		<!-- Electromagnetic end-->
+         <!-- pour control begin -->
+        <Parameter Id = "INLETADJ"	/>
+        <Parameter Id = "POURINGCUP"	/>
+        <Parameter Id = "CUPUPPER"	/>
+        <Parameter Id = "CUPMIDDL"	/>
+        <Parameter Id = "CUPLOWER"	/>
+	    <Parameter Id = "PISTON_DIAM"		Unit = "1" />
+		<Parameter Id = "MAXTEMPDIFF"		Unit = "1" />
+		<Parameter Id = "TRANSPHASE_NODE"	/>
+		<Parameter Id = "HPDC_PCONTROL" />
+		<Parameter Id = "HPDC_PRES"  Unit = "1"/>
+		<Parameter Id = "HPDC_A_TERM" />
+		<Parameter Id = "HPDC_B_TERM" />
+		<Parameter Id = "TSTOP_PART"	/>
+        <!-- pour control end -->
+		<Parameter Id = "ERF"		 />
+		<Parameter Id = "RTM"		 />
+		
+		<Parameter Id = "RTM_VOIDS_OPTIMIZE"		 />
+		<Parameter Id = "RTM_VOIDS_OUTPUT"		 />
+		
+		<Parameter Id = "RTM_VOIDS_FUNC_TYPE_MICRO"		 />
+		<Parameter Id = "RTM_VOIDS_FUNC_TYPE_MACRO"		 />
+		
+		<Parameter Id = "RTM_VOIDS_MICRO_A"		 />
+		<Parameter Id = "RTM_VOIDS_MICRO_B"		 />
+		<Parameter Id = "RTM_VOIDS_MICRO_C"		 />
+		
+		
+		<Parameter Id = "RTM_VOIDS_MACRO_A"		 />
+		<Parameter Id = "RTM_VOIDS_MACRO_B"		 />
+		<Parameter Id = "RTM_VOIDS_MACRO_C"		 />
+		
+		<Parameter Id = "RTM_VOIDS_CAPILLARY_COEF"		 />
+		<Parameter Id = "RTM_VOIDS_OPTIMAL_CAPIL"		 />
+		<Parameter Id = "RTM_VOIDS_OPTI_MAX_ITER"		 />
+      <Parameter Id = "RTM_VOIDS_OPTI_TOL"		 />
+      <Parameter Id = "QCORR_POISEUILLE"		 />
+	  <Parameter Id = "UFSPRAY"		/>
+	  <Parameter Id = "ENTHALPY_OUTPUT"	/>
+	  <Parameter Id = "STRESS_ROBUST"	/>
+	  <Parameter Id = "CRTM"	/>
+	</SaveOrder>
+   <Units Name ="TEMP">
+      <Unit>
+         K
+      </Unit>
+      <Unit>
+         C
+      </Unit>
+      <Unit>
+         F
+      </Unit>
+   </Units>
+
+    <Units Name ="TEMPDIF">
+      <Unit>
+         K
+      </Unit>
+      <Unit>
+         C
+      </Unit>
+      <Unit>
+         F
+      </Unit>
+   </Units>
+   <Units   Name="HEATFLUX">
+     <Unit>
+      W/m^2
+     </Unit>
+     <Unit>
+      Cal/cm^2-sec
+     </Unit>
+     <Unit>
+      Cal/mm^2-sec
+     </Unit>
+     <Unit>
+      Btu/ft^2-sec
+     </Unit>
+     <Unit>
+      Btu/in^2-sec
+     </Unit>
+     <Unit>
+      Cal/cm^2-min
+     </Unit>
+     <Unit>
+      Btu/ft^2-min
+     </Unit>
+     <Unit>
+      Btu/in^2-min
+     </Unit>
+   </Units>
+
+   <Units   Name="VELOCITY">
+      <Unit>
+         m/sec
+      </Unit>
+      <Unit>
+		cm/sec
+      </Unit>
+      <Unit>
+         mm/sec
+      </Unit>
+      <Unit>
+         ft/sec
+      </Unit>
+      <Unit>
+         in/sec
+      </Unit>
+      <Unit>
+         m/min
+      </Unit>
+      <Unit>
+		cm/min
+      </Unit>
+      <Unit>
+	    ft/min
+      </Unit>
+      <Unit>
+	    in/min
+      </Unit>
+   </Units>
+
+   <Units Name="PRESSURE">
+       <Unit>
+         N/m^2
+      </Unit>
+      <Unit>
+         Pa
+      </Unit>
+      <Unit>
+         KPa
+      </Unit>
+      <Unit>
+         MPa
+      </Unit>
+      <Unit>
+         bar
+      </Unit>
+      <Unit>
+         dyne/cm^2
+      </Unit>
+      <Unit>
+         atm
+      </Unit>
+      <Unit>
+         psi
+      </Unit>
+      <Unit>
+         lb/ft^2
+      </Unit>
+   </Units>
+
+   <Units Name="AREA">
+    <Unit>
+     m^2
+    </Unit>
+	<Unit>
+     cm^2
+    </Unit>
+	<Unit>
+     mm^2
+    </Unit>
+	<Unit>
+     ft^2
+    </Unit>
+	<Unit>
+     in^2
+    </Unit>
+   </Units>
+   
+   <Units Name="TIME">
+      <Unit>
+         sec
+      </Unit>
+      <Unit>
+         min
+      </Unit>
+   </Units>
+
+   <Units Name="LENGTH">
+      <Unit>
+         m 
+      </Unit>
+      <Unit>
+         cm
+      </Unit>
+      <Unit>
+         mm
+      </Unit>
+      <Unit>
+         ft
+      </Unit>
+      <Unit>
+         in
+      </Unit>
+   </Units>
+
+   <Units Name="SWITCH">
+      <Unit>
+         Off
+      </Unit>
+      <Unit>
+         On
+      </Unit>
+   </Units>
+
+   <Units Name="MICROOPTION">
+      <Unit>
+        -1
+      </Unit>
+      <Unit>
+        0
+      </Unit>
+      <Unit>
+        1
+      </Unit>
+   </Units>
+
+   <Units Name="ATFRACTIOM">
+      <Unit>
+        (at)
+      </Unit>
+   </Units>
+	
+	<Units Name="SURFTENS">
+      <Unit>
+        J/m^2 
+      </Unit>
+	  <Unit>
+        N/m
+      </Unit>
+	  <Unit>
+        dyne/cm
+      </Unit>
+	  <Unit>
+        lb/ft
+      </Unit>
+	  <Unit>
+        lb/in
+      </Unit>
+   </Units>
+   
+   <Units Name="DENSITY">
+      <Unit>
+        kg/m^3 
+      </Unit>
+	  <Unit>
+        g/cc
+      </Unit>
+	  <Unit>
+        g/mm^3
+      </Unit>
+	  <Unit>
+        lb/ft^3
+      </Unit>
+	  <Unit>
+        lb/in^3
+      </Unit>
+   </Units>
+   
+   <Units Name="VISC">
+	  <Unit>
+        Pa.s
+      </Unit>
+      <Unit>
+        N.s/m^2
+      </Unit>
+      <Unit>
+        centipoise
+      </Unit>
+	  <Unit>
+        poise
+      </Unit>
+	  <Unit>
+        lb/sec-ft
+	  </Unit>
+	  <Unit>
+        lb/min-ft
+      </Unit>
+	  <Unit>
+        lb/hr-ft
+      </Unit>
+   </Units>
+   <Units Name="COARSENINGCONSTANT">
+	  <Unit>
+        m^3/s
+      </Unit>
+   </Units>
+    <Units Name="POREDENSITY">
+      <Unit>
+        m^-3
+      </Unit>
+    </Units>
+
+	<Units Name="ELECFREQUENCY">
+      <Unit>
+        Hz
+      </Unit>
+      <Unit>
+        kHz
+      </Unit>
+      <Unit>
+        MHz
+      </Unit>
+    </Units>
+   
+   <Units Name ="MASS">
+      <Unit>
+         kg
+      </Unit>
+      <Unit>
+         g
+      </Unit>
+      <Unit>
+         lb
+      </Unit>
+   </Units>
+   
+   <ValueTypes Name ="INT">
+      <ValueType>
+         Int
+      </ValueType>
+   </ValueTypes>
+
+   <ValueTypes Name="EXPO">
+      <ValueType>
+         Expo
+      </ValueType>
+   </ValueTypes>
+
+   <ValueTypes Name="FLOAT">
+      <ValueType>
+         Float
+      </ValueType>
+   </ValueTypes>
+   
+    <ValueTypes Name="VGPOINT3STR">
+      <ValueType>
+         VgPoint3Str
+      </ValueType>
+   </ValueTypes>
+
+   <ValueTypes Name="CONSTTABLE">
+      <ValueType>
+         Const.
+      </ValueType>
+      <ValueType>
+         F(t)
+      </ValueType>
+   </ValueTypes>
+   
+   <ValueTypes Name="CONSTTABLE_TEMP">
+      <ValueType>
+         Const.
+      </ValueType>
+      <ValueType>
+         F(T)
+      </ValueType>
+   </ValueTypes>
+   <ValueTypes Name="CONSTTABLE_FRACTIONSOLID">
+      <ValueType>
+         Const.
+      </ValueType>
+      <ValueType>
+         F(fs)
+      </ValueType>
+   </ValueTypes>
+
+   <ValueTypes Name="CONSTINT_TABLE">
+      <ValueType>
+         ConstInt.
+      </ValueType>
+      <ValueType>
+         Table
+      </ValueType>
+   </ValueTypes>
+
+   <ValueTypes Name="MicroAlloys">
+     <ValueType>
+     </ValueType>
+     <ValueType>
+      Al Alloy
+     </ValueType>
+     <ValueType>
+      Mg Alloy
+     </ValueType>
+     <ValueType>
+      Ni Alloy
+     </ValueType>
+     <ValueType>
+      Ti Alloy
+     </ValueType>
+     <ValueType>
+      Carbon Steel
+     </ValueType>
+     <ValueType>
+      Ductile Iron
+     </ValueType>
+     <ValueType>
+      Gray Iron	
+     </ValueType>
+   </ValueTypes>
+
+  <ValueTypes Name= "APMAlloys">
+    <ValueType>
+    </ValueType>
+    <ValueType>
+      Al
+    </ValueType>
+    <ValueType>
+      Fe
+    </ValueType>
+    <ValueType>
+      Ni
+    </ValueType>
+    <ValueType>
+      Cu
+    </ValueType>
+    <ValueType>
+      Ti
+    </ValueType>
+    <ValueType>
+      Mg
+    </ValueType>
+  </ValueTypes>
+    
+  <ValueTypes Name ="STRING">
+    <ValueType>
+      String
+    </ValueType>
+  </ValueTypes>
+
+  <ValueTypes Name ="OBJECT">
+    <ValueType>
+      Object
+    </ValueType>
+  </ValueTypes>
+
+  <ValueTypes Name ="Casting Type">
+    <ValueType>
+      gravity
+    </ValueType>
+    <ValueType>
+      injection
+    </ValueType>
+    <ValueType>
+      continuous
+    </ValueType>
+  </ValueTypes>
+  
+    <ValueTypes Name ="QCA Flow Frequency Type">
+    <ValueType>
+      By Percent (%)
+    </ValueType>
+    <ValueType>
+      By Time (s)
+    </ValueType>
+    <ValueType>
+      By Piston displacement (mm)
+    </ValueType> 
+  </ValueTypes>
+  
+   <ValueTypes Name ="QCA Thermal Frequency Type">
+      <ValueType>
+        By Percent (%)
+      </ValueType>
+      <ValueType>
+        By Time (s)
+      </ValueType>
+    </ValueTypes>
+  
+     <ValueTypes Name ="Solidification Stop Criteria">
+    <ValueType>
+      Time only
+    </ValueType>
+    <ValueType>
+      Time and Temperature
+    </ValueType>
+  </ValueTypes>
+  
+   <ValueTypes Name ="Filling Stop Criteria">
+    <ValueType>
+      Time only
+    </ValueType>
+    <ValueType>
+      Time and % Fill
+    </ValueType>
+  </ValueTypes>
+  
+  <ValueTypes Name ="Cut-0ff Approach">
+    <ValueType>
+      None
+    </ValueType>
+    <ValueType>
+      Density
+    </ValueType>
+    <ValueType>
+      Contraction Factor
+    </ValueType>
+   </ValueTypes>
+  <ValueTypes Name ="QCA Simulation Type">
+    <ValueType>
+      Thermal
+    </ValueType>
+    <ValueType>
+      Flow
+    </ValueType>
+	<ValueType>
+      Flow and Thermal
+    </ValueType>
+	<ValueType>
+      Cycling
+    </ValueType>
+    <ValueType>
+      Sand Core
+    </ValueType>
+  </ValueTypes>
+  
+  <ValueTypes Name ="NAPM Model">
+  <ValueType>
+      Cut off model
+	</ValueType> 
+    <ValueType>
+      Pressure model
+    </ValueType>     
+  </ValueTypes>
+  
+  <ValueTypes Name ="OutputRelease">
+  <ValueType>
+      OFF
+	</ValueType> 
+    <ValueType>
+      ON
+    </ValueType>     
+  </ValueTypes>
+  
+  <ValueTypes Name ="SDAS">
+    <ValueType>
+      Constant SDAS
+    </ValueType>
+    <ValueType>
+      Coarsening Constant
+    </ValueType>  
+  </ValueTypes>
+  <ValueTypes Name ="NAPM time steps">
+    <ValueType>
+      Stored
+    </ValueType>
+    <ValueType>
+      User
+	</ValueType>
+	<ValueType>
+      Automatic
+	</ValueType>
+  </ValueTypes>
+  
+  <ValueTypes Name ="Casting Process">
+    <ValueType>
+      gravity
+    </ValueType>
+    <ValueType>
+      centrifugal
+    </ValueType>
+    <ValueType>
+      HPDC
+    </ValueType>
+  </ValueTypes>
+  
+   <Headers Name = "RunParamHeader" >
+          <Header Name = "Parameter"  ColumnPos = "0"  Width = "70" />
+	  <!--This column is used for showing description but the colmn heading is not shown-->
+	  <Header Name = " "  ColumnPos = "1"  Width = "110" />
+	  <!--This column is used for showing icons-->
+	  <Header Name = "Icon"  ColumnPos = "2"  Width = "2" />
+	  <Header Name = "Type"  ColumnPos = "3"  Width = "50" />
+	  <Header Name = "Value"  ColumnPos = "4"  Width = "95" />
+	  <Header Name = "Value Unit" ColumnPos = "5 "  Width = "40" />
+	  <Header Name = "F(t) Unit" ColumnPos = "6"  Width = "15" />
+  </Headers>
+
+   <Headers Name = "APMHeader" >
+         <Header Name = "Name"  ColumnPos = "0"  Width = "150" />
+	  <!--This column is used for showing description but the colmn heading is not shown-->
+	  <Header Name = " "  ColumnPos = "1"  Width = "10" />
+	  <!--This column is used for showing icons-->
+	  <Header Name = "Icon"  ColumnPos = "2"  Width = "2" />
+	  <Header Name = "Type"  ColumnPos = "3"  Width = "50" />
+	  <Header Name = "Value"  ColumnPos = "4"  Width = "100" />
+	  <Header Name = "Value Unit" ColumnPos = "5"  Width = "20" />
+    <Header Name = "F(t) Unit"  ColumnPos = "6"  Width = "15" />
+  </Headers>
+   <Headers Name = "CAFEHeader" >
+         <Header Name = "Name"  ColumnPos = "0"  Width = "200" />
+	  <!--This column is used for showing description but the colmn heading is not shown-->
+	  <Header Name = " "  ColumnPos = "1"  Width = "10" />
+	  <!--This column is used for showing icons-->
+	  <Header Name = "Icon"  ColumnPos = "2"  Width = "2" />
+	  <Header Name = " "  ColumnPos = "3"  Width = "10" />
+	  <Header Name = "Value"  ColumnPos = "4"  Width = "100" />
+	  <Header Name = "Value Unit" ColumnPos = "5"  Width = "20" />
+  </Headers>
+     <Headers Name = "QCAHeader" >
+         <Header Name = "Name"  ColumnPos = "0"  Width = "150" />
+	  <!--This column is used for showing description but the colmn heading is not shown-->
+	  <Header Name = " "  ColumnPos = "1"  Width = "5" />
+	  <!--This column is used for showing icons-->
+	  <Header Name = "Icon"  ColumnPos = "2"  Width = "2" />
+	  <Header Name = "Type"  ColumnPos = "3"  Width = "100" />
+	  <Header Name = "Value"  ColumnPos = "4"  Width = "90" />
+	  <Header Name = "Value Unit" ColumnPos = "5"  Width = "20" />
+  </Headers>
+</RunParameters>

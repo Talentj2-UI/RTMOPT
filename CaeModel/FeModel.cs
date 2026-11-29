@@ -1057,6 +1057,12 @@ namespace CaeModel
             //
             ImportMesh(mesh, GetReservedPartNames(), true, false);
         }
+        public void ImportMeshFromVdbFile(string fileName)
+        {
+            FeMesh mesh = FileInOut.Input.VdbFileReader.Read(fileName);
+            if (mesh == null) throw new CaeException("Failed to import mesh from VDB file.");
+            ImportMesh(mesh, GetReservedPartNames(), true, false);
+        }
         //
         private string[] ImportGeometry(FeMesh mesh, ICollection<string> reservedPartNames)
         {

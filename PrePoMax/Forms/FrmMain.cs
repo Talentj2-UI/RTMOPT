@@ -1039,7 +1039,7 @@ namespace PrePoMax
                         //
                         if (extension == ".pmx" || extension == ".pmh" || extension == ".frd" ||
                             extension == ".hdf5" || extension == ".erfh5" || extension == ".h5" ||
-                            extension == ".foam")
+                            extension == ".foam" || extension == ".vdb")
                             await Task.Run(() => OpenAsync(fileName, _controller.Open));
                         else if (importExtensions.Contains(extension))
                         {
@@ -1829,7 +1829,7 @@ namespace PrePoMax
                     // Debugger attached
                     if (System.Diagnostics.Debugger.IsAttached)
                     {
-                        openFileDialog.Filter = "All files|*.pmx;*.pmh;*.frd;*.dat;*.foam;*.dtf;*.hdf5;*.erfh5;*.h5" +
+                        openFileDialog.Filter = "All files|*.pmx;*.pmh;*.frd;*.dat;*.foam;*.dtf;*.hdf5;*.erfh5;*.h5;*.vdb" +
                                                 "|PrePoMax files|*.pmx" +
                                                 "|PrePoMax history|*.pmh" +
                                                 "|Calculix result files|*.frd" +
@@ -1837,20 +1837,22 @@ namespace PrePoMax
                                                 "|Open DtfFiles|*.dtf" +
                                                 "|OpenFoam files|*.foam" +
                                                 "|HDF5 result files|*.hdf5;*.h5" +
-                                                "|ERFH5 result files|*.erfh5";
+                                                "|ERFH5 result files|*.erfh5" +
+                                                "|ESI Visual-RTM VDB files|*.vdb";
 
                     }
                     // No dedugger
                     else
                     {
-                        openFileDialog.Filter = "All files|*.pmx;*.pmh;*.frd;*.foam;*.dtf;*.hdf5;*.erfh5;*.h5" +
+                        openFileDialog.Filter = "All files|*.pmx;*.pmh;*.frd;*.foam;*.dtf;*.hdf5;*.erfh5;*.h5;*.vdb" +
                                                 "|PrePoMax files|*.pmx" +
                                                 "|PrePoMax history|*.pmh" +
                                                 "|Calculix result files|*.frd" +
                                                 "|Open DtfFiles|*.dtf" +
                                                 "|OpenFoam files|*.foam" +
                                                 "|HDF5 result files|*.hdf5;*.h5" +
-                                                "|ERFH5 result files|*.erfh5";
+                                                "|ERFH5 result files|*.erfh5" +
+                                                "|ESI Visual-RTM VDB files|*.vdb";
                     }
 
                     //
@@ -8049,7 +8051,7 @@ namespace PrePoMax
         {
             if (onlyMaterials) return "Abaqus/Calculix inp files|*.inp";
             //
-            string filter = "All supported files|*.stp;*.step;*.igs;*.iges;*.brep;*.stl;*.unv;*.vol;*.inp;*.mesh"
+            string filter = "All supported files|*.stp;*.step;*.igs;*.iges;*.brep;*.stl;*.unv;*.vol;*.inp;*.mesh;*.vdb"
                             + "|Step files|*.stp;*.step"
                             + "|Iges files|*.igs;*.iges"
                             + "|Brep files|*.brep"
@@ -8057,7 +8059,8 @@ namespace PrePoMax
                             + "|Universal files|*.unv"
                             + "|Netgen files|*.vol"
                             + "|Abaqus/Calculix inp files|*.inp"
-                            + "|Mmg mesh files|*.mesh";
+                            + "|Mmg mesh files|*.mesh"
+                            + "|ESI Visual-RTM VDB files|*.vdb";
             return filter;
         }
         private HashSet<string> GetFileImportExtensions()

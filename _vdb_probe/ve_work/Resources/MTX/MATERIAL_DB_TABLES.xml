@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mattables name="MTX" version="1.0">
+  <table name="Material" path="Materials/Material,Records/Record" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="ID" type="key" size="128" path="ID" xmltype="attribute"  unique="true" find="Material"/>
+    <column name="Encrypt" type="varchar" size="128" path="Encrypt" xmltype="attribute"/>
+    <column name="ClassIDref" type="varchar" size="128" path="ClassIDref" xmltype="attribute"/>
+    <column name="RecordTable" type="reference"/>
+    <column name="SecureString" type="varchar" size="128" path="SecureString" xmltype="attribute"/>
+    <column name="Metadata" type="sequence"/>
+    <column name="Metadata_Count" type="integer"/>
+    <column name="Datasets" type="sequence"/>
+    <column name="MatModels" type="sequence"/>
+    <column name="ChildMaterials" type="sequence"/>
+    <column name="EncryptedData" type="sequence"/>
+  </table>
+  <table name="Materials" path="Materials,Records" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="FolderName" type="key" size="128" path="FolderName" xmltype="attribute" unique="false"/>
+    <column name="ClassIDref" type="varchar" size="128" path="ClassIDref" xmltype="attribute"/>
+    <column name="RecordsMetadata" type="sequence"/>
+    <column name="Materials" type="sequence"/>
+    <column name="Materials_Count" type="integer"/>
+    <column name="Material" type="sequence"/>
+    <column name="Material_Count" type="integer"/>
+  </table>
+  <table name="Datasets" path="Datasets" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Dataset" type="sequence"/>
+    <column name="Dataset_Count" type="integer"/>
+    <column name="Material" type="reference"/>
+  </table>
+  <table name="Metadata" path="Metadata" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Name" type="varchar" size="128" path="Name" xmltype="textnode"/>
+    <column name="ShortName" type="varchar" size="128" path="ShortName" xmltype="textnode"/>
+    <column name="OtherName" type="sequence"/>
+    <column name="OtherName_Count" type="integer"/>
+    <column name="Location" type="sequence"/>
+    <column name="Description" type="varchar" size="4000" path="Description" xmltype="textnode" find="Description"/>
+    <column name="Classification" type="varchar" size="128" path="Classification/IsOfClass" xmltype="attribute"/>
+    <column name="OwnerName" type="varchar" size="128" path="OwnerName" xmltype="textnode"/>
+    <column name="Source" type="varchar" size="128" path="Source" xmltype="textnode"/>
+    <column name="AnalysisType" type="varchar" size="128" path="AnalysisType" xmltype="textnode"/>
+    <column name="LastModifiedBy" type="varchar" size="128" path="LastModifiedBy" xmltype="textnode"/>
+    <column name="ReasonToModify" type="varchar" size="1024" path="ReasonToModify" xmltype="textnode"/>
+    <column name="VersionInfo" type="varchar" size="128" path="VersionInfo" xmltype="textnode"/>
+    <column name="LastModified" type="varchar" size="128" path="LastModified" xmltype="textnode"/>
+    <column name="Material" type="reference"/>
+    <column name="SSTTag" type="varchar" size="256" path="SSTTag" xmltype="textnode" find="SSTTag"/>
+  </table>
+  <table name="Location" path="Metadata/Location" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Path" type="varchar" size="256" path="Path" xmltype="attribute"/>
+    <column name="DatabaseName" type="varchar" size="128" path="DatabaseName" xmltype="attribute"/>
+    <column name="Metadata" type="reference"/>
+  </table>
+  <table name="OtherName" path="Metadata/OtherName" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Name" type="varchar" size="128" path="Name" xmltype="attribute"/>
+    <column name="Authority" type="varchar" size="128" path="Authority" xmltype="attribute" index="yes" find="Country"/>
+    <column name="Metadata" type="reference"/>
+	<column name="Material" type="reference"/>
+  </table>
+  <table name="MatModels" path="Material/MatModels,Record/Models" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="MatModel" type="sequence"/>
+    <column name="MatModel_Count" type="integer"/>
+    <column name="Material" type="reference"/>
+  </table>
+  <table name="MatModel" path="MatModel,Model" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="IDref" type="varchar" size="128" path="IDref" xmltype="attribute" index="yes" find="Property Model" findtype="Name"/>
+    <column name="Active" type="varchar" size="128" path="Active" xmltype="attribute"/>
+    <column name="Dataset" type="sequence"/>
+    <column name="Dataset_Count" type="integer"/>
+    <column name="Constituents" type="sequence"/>
+    <column name="SubModels" type="sequence"/>
+	<column name="InstanceID" type="varchar" size="128" path="InstanceID" xmltype="attribute" unique="true"/>
+    <column name="UserDefined" type="varchar" size="128" path="UserDefined" xmltype="attribute"/>
+    <column name="Condition" type="varchar" size="128" path="Condition" xmltype="attribute"/>
+  </table>
+  <table name="SubModels" path="SubModels" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="MatModel" type="sequence"/>
+    <column name="MatModel_Count" type="integer"/>
+    <column name="MatModel" type="reference"/>
+  </table>
+  <table name="ChildMaterials" path="Material/ChildMaterials,Record/ChildRecords" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="FolderName" type="varchar" size="128" path="FolderName" xmltype="attribute"/>
+    <column name="Material" type="sequence"/>
+    <column name="Material_Count" type="integer"/>
+    <column name="Material" type="reference"/>
+  </table>
+  <table name="Dataset" path="Dataset" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="IDref" type="varchar" size="128" path="IDref" xmltype="attribute" index="yes" find="Property" findtype="Name"/>"
+    <column name="DatasetID" type="varchar" size="128" path="DatasetID" xmltype="attribute"/>
+    <column name="Metadata" type="sequence"/>
+    <column name="Metadata_Count" type="integer"/>
+    <column name="Float" type="sequence"/>
+    <column name="Integer" type="sequence"/>
+    <column name="String" type="sequence"/>
+    <column name="Boolean" type="sequence"/>
+    <column name="Link" type="sequence"/>
+	<column name="Link_Count" type="integer"/>
+    <column name="Material" type="reference"/>
+	<column name="StringList" type="sequence"/>
+	<column name="FloatList" type="sequence"/>
+    <column name="PyVar" type="varchar" size="256" path="PyVar" xmltype="attribute"/>
+    <column name="ModuleIDPath" type="varchar" size="256" path="ModuleIDPath" xmltype="attribute"/>
+    <column name="UserDefined" type="varchar" size="128" path="UserDefined" xmltype="attribute"/>
+    <column name="Condition" type="varchar" size="4000" path="Condition" xmltype="attribute"/>
+  </table>
+  <table name="Float" path="Dataset/Float" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Constant" type="sequence"/>
+	  <column name="Constant_Count" type="integer"/>
+    <column name="Curve" type="sequence"/>
+    <column name="Curve_Count" type="integer"/>
+    <column name="Function" type="sequence"/>
+    <column name="Function_Count" type="integer"/>
+    <column name="Cloud" type="sequence"/>
+    <column name="Cloud_Count" type="integer"/>
+    <column name="Dataset" type="reference"/>
+	  <column name="Active" type="varchar" size="128" path="Active" xmltype="attribute"/>
+    <column name="LookupMetadata" type="sequence"/>
+  </table>
+  <table name="ValueList" path="ValueList" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Value" type="sequence"/>
+    <column name="Value_Count" type="integer"/>
+	<column name="Material" type="reference"/>
+	<column name="Dataset" type="reference"/>
+  </table>
+  <table name="Value" path="ValueList/Value" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Value" type="float" size="128" path="Value" xmltype="textnode" find="Curve Value"/>
+  </table>
+  <table name="Integer" path="Dataset/Integer" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Value" type="integer" size="16" path="Value" xmltype="textnode" find="Integer Value"/>
+    <column name="Dataset" type="reference"/>
+  </table>
+  <table name="String" path="Dataset/String" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Value" type="varchar" size="4000" path="Value" xmltype="textnode" find="String Value"/>
+    <column name="Dataset" type="reference"/>
+  </table>
+  <table name="Boolean" path="Dataset/Boolean" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Value" type="varchar" size="16" path="Value" xmltype="textnode"/>
+    <column name="Dataset" type="reference"/>
+  </table>
+  <table name="Constituents" path="Constituents" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="InheritFromModel" type="varchar" size="16" path="InheritFromModel/IDref" xmltype="textnode"/>
+    <column name="Element" type="sequence"/>
+    <column name="Element_Count" type="integer"/>
+    <column name="SelectRec" type="sequence"/>
+    <column name="SelectRec_Count" type="integer"/>
+    <column name="MatModel" type="reference"/>
+  </table>
+  <table name="Element" path="Constituents/Element" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Symbol" type="varchar" size="128" path="Symbol" xmltype="attribute"/>
+    <column name="GroupIDref" type="varchar" size="128" path="GroupIDref" xmltype="attribute"/>
+    <column name="Dataset" type="sequence"/>
+    <column name="Dataset_Count" type="integer"/>
+    <column name="Constituents" type="reference"/>
+  </table>
+  <table name="Curve" path="Float/Curve" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Label" type="varchar" size="128" path="Label" xmltype="attribute" find="Curve Label"/>
+    <column name="DataAxis" type="sequence"/>
+    <column name="DataAxis_Count" type="integer"/>
+    <column name="ParameterAxis" type="sequence"/>
+    <column name="ParameterAxis_Count" type="integer"/>
+    <column name="ParameterFixed" type="sequence"/>
+    <column name="ParameterFixed_Count" type="integer"/>
+    <column name="Float" type="reference"/>
+    <column name="ParameterFixedGroup" type="sequence"/>
+    <column name="ParameterFixedGroup_Count" type="integer"/>
+    <column name="ID" type="integer" path="ID" xmltype="attribute" find="Curve ID"/>
+	  <column name="CurveInfo" type="sequence"/>
+  </table>
+  <table name="CurveInfo" path="Curve/CurveInfo" xmltype="element">
+    <column name="auto_index" type="auto"/>
+	  <column name="Name" type="varchar" size="256" path="Name" xmltype="textnode" find="Curve Name"/>
+    <column name="ScaleX" type="float" path="ScaleX" xmltype="textnode"/>
+    <column name="ScaleY" type="float" path="ScaleY" xmltype="textnode"/>
+    <column name="ShiftX" type="float" path="ShiftX" xmltype="textnode"/>
+    <column name="ShiftY" type="float" path="ShiftY" xmltype="textnode"/>
+	<column name="Description" type="varchar" size="1024" path="Description" xmltype="textnode" find="Curve Description"/>
+	  <column name="Curve" type="reference"/>
+  </table>
+  <table name="LookupMetadata" path="Float/LookupMetadata" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Name" type="varchar" size="256" path="Name" xmltype="textnode" find="Lookup Name"/>
+    <column name="Description" type="varchar" size="1024" path="Description" xmltype="textnode" find="Lookup Description"/>
+    <column name="Axis" type="sequence"/>
+    <column name="Axis_Count" type="integer"/>
+    <column name="Float" type="reference"/>
+  </table>
+  <table name="Axis" path="LookupMetadata/Axis" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="IDref" type="varchar" size="128" path="IDref" xmltype="attribute"/>
+    <column name="Interpolation" type="varchar" size="128" path="Interpolation" xmltype="textnode"/>
+    <column name="LowerExtrapolation" type="varchar" size="128" path="LowerExtrapolation" xmltype="textnode"/>
+    <column name="UpperExtrapolation" type="varchar" size="128" path="UpperExtrapolation" xmltype="textnode"/>
+  </table>
+  <table name="Cloud" path="Float/Cloud" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Label" type="varchar" size="128" path="Label" xmltype="attribute"/>
+    <column name="DataAxis" type="sequence"/>
+    <column name="DataAxis_Count" type="integer"/>
+    <column name="ParameterAxis" type="sequence"/>
+    <column name="ParameterAxis_Count" type="integer"/>
+    <column name="Float" type="reference"/>
+  </table>
+  <table name="Function" path="Float/Function" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Expression" type="varchar" size="4000" path="Expression/DefaultValue" xmltype="attribute"/>
+    <column name="Label" type="varchar" size="128" path="Label" xmltype="attribute"/>
+    <column name="Parameter" type="sequence"/>
+    <column name="Parameter_Count" type="integer"/>
+    <column name="MathConstant" type="sequence"/>
+	<column name="MathConstant_Count" type="integer"/>
+    <column name="Float" type="reference"/>
+  </table>
+  <table name="Parameter" path="Function/Parameter" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="IDref" type="varchar" condition="not null" size="128" path="IDref" xmltype="attribute"/>
+    <column name="NameInExpression" type="varchar" size="128" path="NameInExpression" xmltype="attribute"/>
+    <column name="Float" type="reference"/>
+  </table>
+  <table name="Constant" path="Constant" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Value" type="float" size="128" path="Value" xmltype="textnode" find="Const.Value"/>
+    <column name="Units" type="sequence"/>
+    <column name="Units_Count" type="integer"/>
+    <column name="Float" type="reference"/>
+	<column name="Dataset" type="reference"/>
+    <column name="ParameterFixed" type="sequence"/>
+    <column name="ParameterFixed_Count" type="integer"/>
+  </table>
+  <table name="DataAxis" path="Curve/DataAxis" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="ValueList" type="sequence"/>
+    <column name="ValueList_Count" type="integer"/>
+    <column name="Units" type="sequence"/>
+    <column name="Units_Count" type="integer"/>
+    <column name="CSVList" type="blob" path="CSVList" xmltype="textnode"/>
+  </table>
+  <table name="ParameterAxis" path="Curve/ParameterAxis" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="IDref" type="varchar" size="128" path="IDref" xmltype="attribute"/>
+    <column name="ValueList" type="sequence"/>
+    <column name="ValueList_Count" type="integer"/>
+    <column name="Units" type="sequence"/>
+    <column name="Units_Count" type="integer"/>
+    <column name="Dataset" type="reference"/>
+    <column name="CSVList" type="blob" path="CSVList" xmltype="textnode"/>
+  </table>
+  <table name="ParameterFixed" path="ParameterFixed" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="IDref" type="varchar" size="128" path="IDref" xmltype="attribute"/>
+    <column name="Value" type="varchar" size="128" path="Value" xmltype="textnode"/>
+    <column name="Units" type="sequence"/>
+    <column name="Units_Count" type="integer"/>
+    <column name="Dataset" type="reference"/>
+  </table>
+  <table name="ParameterFixedGroup" path="ParameterFixedGroup" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="ParameterFixed" type="sequence"/>
+    <column name="ParameterFixed_Count" type="integer"/>
+  </table>
+  <table name="Units" path="Units" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Unit" type="sequence"/>
+    <column name="Unit_Count" type="integer"/>
+  </table>
+  <table name="Unit" path="Units/Unit" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Name" type="varchar" size="128" path="Name" xmltype="attribute"/>
+    <column name="Power" type="varchar" size="128" path="Power" xmltype="attribute"/>
+  </table>
+  <table name="Tables" path="Tables" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="RecordTable" type="sequence"/>
+    <column name="RecordTable_Count" type="integer"/>
+  </table>
+  <table name="RecordTable" compare="no" path="Tables/Table" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="ID" type="key" size="128" path="ID" xmltype="attribute" unique="false"/>
+    <column name="TableTypeIDref" type="varchar" size="128" path="TableTypeIDref" xmltype="attribute"/>
+    <column name="TableMetadata" type="sequence"/>
+    <column name="Materials" type="sequence"/>
+    <column name="Materials_Count" type="integer"/>
+  </table>
+  <table name="TableMetadata" compare="no" path="Table/Metadata" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Name" type="varchar" size="128" path="Name" xmltype="textnode"/>
+    <column name="Read" type="varchar" size="128" path="RWrights/Read" xmltype="textnode"/>
+    <column name="Write" type="varchar" size="128" path="RWrights/Write" xmltype="textnode"/>
+    <column name="RecordTable" type="reference"/>
+  </table>
+  <table name="RecordsMetadata" compare="no" path="Materials/Metadata,Records/Metadata" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Name" type="varchar" size="128" path="Name" xmltype="textnode"/>
+    <column name="ActAsClass" type="sequence"/>
+    <column name="ActAsClass_Count" type="integer"/>
+    <column name="Protected" type="varchar" size="16" path="Protected" xmltype="textnode"/>
+    <column name="Materials" type="reference"/>
+  </table>
+  <table name="ActAsClass" path="Metadata/ActAsClass" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="ActAsClass" type="varchar" size="16" path="ActAsClass" xmltype="textnode"/>
+  </table>
+  <table name="Link" path="Dataset/Link" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="RecordIDref" type="varchar" size="128" path="RecordIDref" xmltype="attribute"/>
+    <column name="ModelIDref" type="varchar" size="128" path="ModelIDref" xmltype="attribute"/>
+    <column name="AttributeIDref" type="varchar" size="128" path="AttributeIDref" xmltype="attribute"/>
+    <column name="DatasetIDref" type="varchar" size="128" path="DatasetIDref" xmltype="attribute"/>
+    <column name="Dataset" type="reference"/>
+  </table>
+  <table name="FreeDatasets" path="FreeDatasets" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="Dataset" type="sequence"/>
+    <column name="Dataset_Count" type="integer"/>
+  </table>
+  <table name="SelectRec" compare="no" path="Constituents/SelectMat,Constituents/SelectRec" xmltype="list">
+    <column name="auto_index" type="auto"/>
+    <column name="ID" type="key" size="128" path="ID" xmltype="attribute" unique="false"/>
+    <column name="IDref" type="varchar" size="128" path="IDref" xmltype="attribute"/>
+    <column name="GroupIDref" type="varchar" size="128" path="GroupIDref" xmltype="attribute"/>
+    <column name="Dataset" type="sequence"/>
+    <column name="Dataset_Count" type="integer"/>
+  </table>
+  <table name="MathConstant" compare="no" path="Function/Coefficient" xmltype="list">
+	<column name="auto_index" type="auto"/>
+	<column name="Name" type="varchar" size="128" path="Name" xmltype="attribute"/>
+	<column name="Editable" type="varchar" size="128" path="Editable" xmltype="attribute"/>
+    <column name="Description" type="varchar" size="512" path="Description" xmltype="textnode"/>
+    <column name="Value" type="float" size="512" path="Value" xmltype="textnode"/>
+  </table>
+  <table name="StringList" path="Dataset/StringList" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="ItemValue" type="sequence"/>
+    <column name="ItemValue_Count" type="integer"/>
+    <column name="Dataset" type="reference"/>
+    <column name="Material" type="reference"/>
+  </table>
+  <table name="ItemValue" path="StringList/ItemValue" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="ItemValue" type="varchar" size="4000" path="ItemValue" xmltype="textnode"/>
+  </table>
+  <table name="FloatList" path="Dataset/FloatList" xmltype="element">
+	<column name="auto_index" type="auto"/>
+    <column name="FloatItem" type="sequence"/>
+    <column name="FloatItem_Count" type="integer"/>
+    <column name="Dataset" type="reference"/>
+    <column name="Material" type="reference"/>
+    <column name="ParameterFixed" type="sequence"/>
+    <column name="ParameterFixed_Count" type="integer"/>
+  </table>
+  <table name="FloatItem" compare="no" path="FloatList/Item" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Constant" type="sequence"/>
+	<column name="Constant_Count" type="integer"/>
+	<column name="Function" type="sequence"/>
+	<column name="Function_Count" type="integer"/>
+	<column name="Curve" type="sequence"/>
+	<column name="Curve_Count" type="integer"/>
+	<column name="Cloud" type="sequence"/>
+	<column name="Cloud_Count" type="integer"/>
+	<column name="Dataset" type="reference"/>
+	<column name="Active" type="varchar" size="128" path="Active" xmltype="attribute"/>
+  </table>
+  <table name="User" path="Group/User" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="ID" type="key" size="256" path="ID" xmltype="attribute" unique="false"/>
+    <column name="Password" type="varchar" size="256" path="Password" xmltype="attribute"/>
+    <column name="Name" type="varchar" size="256" path="Name" xmltype="attribute"/>
+    <column name="Details" type="varchar" size="256" path="Details" xmltype="attribute"/>
+    <column name="ExpiryDate" type="varchar" size="256" path="ExpiryDate" xmltype="attribute"/>
+  </table>
+  <table name="UserGroup" path="Group" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="ID" type="key" size="256" path="ID" xmltype="attribute" unique="false"/>
+    <column name="Name" type="varchar" size="256" path="Name" xmltype="attribute"/>
+    <column name="User" type="sequence"/>
+    <column name="User_Count" type="integer"/>
+  </table>
+  <table name="DBInfo" path="DBInfo" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="Version" type="key" size="256" path="Version" xmltype="attribute"  unique="true"/>
+  </table>
+  <table name="EncryptedData" path="EncryptedData" xmltype="element">
+    <column name="auto_index" type="auto"/>
+    <column name="CipherValue" type="varchar" size="4000" path="CipherData/CipherValue" xmltype="textnode"/>
+	  <column name="Material" type="reference"/>
+  </table>
+</mattables>
